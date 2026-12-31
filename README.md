@@ -1,15 +1,15 @@
 # Web app của Hoàng Boss
 
-**Đây là nơi chính của trang chủ Hoàng Boss và các web app:** https://v5boss.github.io/hoangbosss/ . Đẩy file lên nhánh main là trang tự đổi theo, khoảng một phút. chat60 và Quản trị thuộc phía Cloudflare (chat60.vn).
+**Đây là nơi chính của trang chủ Hoàng Boss và các web app:** https://hoangboss.com/ . Đẩy file lên nhánh main là trang tự đổi theo, khoảng một phút. chat60 và Quản trị thuộc phía Cloudflare (chat60.vn).
 
 | Trang | File | Link |
 |---|---|---|
-| Trang chủ Hoàng Boss | [index.html](index.html) | https://v5boss.github.io/hoangbosss/ |
-| TCX vàng | [tcx2.html](tcx2.html) | https://v5boss.github.io/hoangbosss/tcx2.html |
-| remiX | [remix.html](remix.html) | https://v5boss.github.io/hoangbosss/remix.html |
-| videX | [video.html](video.html) | https://v5boss.github.io/hoangbosss/video.html |
-| cameraX | [camera.html](camera.html) | https://v5boss.github.io/hoangbosss/camera.html |
-| TCX trắng (không hiện ở trang chủ) | [tcx.html](tcx.html) | https://v5boss.github.io/hoangbosss/tcx.html |
+| Trang chủ Hoàng Boss | [index.html](index.html) | https://hoangboss.com/ |
+| TCX vàng | [tcx2.html](tcx2.html) | https://hoangboss.com/tcx2.html |
+| remiX | [remix.html](remix.html) | https://hoangboss.com/remix.html |
+| videX | [video.html](video.html) | https://hoangboss.com/video.html |
+| cameraX | [camera.html](camera.html) | https://hoangboss.com/camera.html |
+| TCX trắng (không hiện ở trang chủ) | [tcx.html](tcx.html) | https://hoangboss.com/tcx.html |
 
 Bản sao để cất, không phải nơi chính: chat60.html, quantri.html, và thư mục [WEB APP](WEB%20APP) chép từ TCX_MaNguon/WEB APP trên Mac ngày 31/12/2026.
 
