@@ -20,4 +20,6 @@ Các file .png là icon, .webmanifest là file cài đặt khi thêm vào Màn h
 
 Icon remiX, videX, cameraX trong kho này màu xanh K1 (`#2F8F42`). Web thật trên Cloudflare vẫn dùng icon vàng. Bản vàng cũ nằm ở commit 83f7516.
 
+Trang chủ ở đây chỉ hiện TCX vàng, remiX, videX, cameraX. File chat60, Quản trị, TCX trắng vẫn còn; đừng xoá tcx.html vì TCX vàng lấy địa chỉ database từ trang đó.
+
 Web thật chạy trên Cloudflare, đóng gói từ thư mục TCX_MaNguon trên Mac. Sửa file trong kho này không làm web thật đổi theo.

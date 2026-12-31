@@ -25,7 +25,7 @@ a.tcx:active .ic{transform:scale(.94)}a.tcx .ic{width:84px;height:84px;border-ra
 .ic{flex:none;width:54px;height:54px;border-radius:12.5px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
 .ic svg{width:30px;height:30px}
 .tx{flex:none;min-width:0}.tx b{display:block;font-size:17px;font-weight:600}.tx span{display:block;font-size:13px;color:#5F6B62}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 24px));display:flex;justify-content:space-around;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:10px 6px 8px;z-index:10}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(320px,calc(100% - 24px));display:flex;justify-content:space-around;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:10px 6px 8px;z-index:10}
 a.dk{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
 a.dk small{font-size:11px;color:#3D4A40}
 a.dk:active .ic{transform:scale(.92)}
@@ -39,8 +39,8 @@ body{background:linear-gradient(#2E9E4F,#17673A) fixed}
 a.tcx .tx b{color:#fff}a.tcx .tx span{color:rgba(255,255,255,.8)}
 .dock{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.12)}
 a.dk small{color:#fff}
-/* 31/12 · hai bản TCX ngang nhau: trắng = phiên bản 1 (/tcx), vàng = giống Android (/tcx2) */
-.hai{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:340px;align-self:center}.hai a.tcx{align-self:start}.hai .tx{white-space:nowrap}
+/* 31/12 · bản GitHub: chỉ còn TCX vàng, dock còn remiX, videX, cameraX · giữ tcx.html vì TCX vàng lấy địa chỉ database từ đó */
+.hai{display:grid;grid-template-columns:1fr;justify-items:center;width:100%;max-width:340px;align-self:center}.hai a.tcx{align-self:start}.hai .tx{white-space:nowrap}
 a.vang .ic{background:linear-gradient(#FFD23F,#FFB300)!important;color:#231A05!important}
 </style>
 </head>
@@ -51,8 +51,8 @@ a.vang .ic{background:linear-gradient(#FFD23F,#FFB300)!important;color:#231A05!i
     <div id="gio">--:--</div>
     <h1 id="ngay">Hôm nay</h1>
   </section>
-  <div class="hai"><a class="the tcx" href="TCX trắng.html"><span class="ic" style="background:linear-gradient(#5BD27A,#1F9A45);font-weight:700;font-size:14px">TcX</span><span class="tx"><b>Tài Chính Xanh</b><span>Mở sổ khách</span></span></a><a class="the tcx vang" href="TCX vàng.html"><span class="ic" style="font-weight:700;font-size:14px">TcX</span><span class="tx"><b>Tài Chính Xanh</b><span>Giống Android</span></span></a></div>
-  <nav class="dock" aria-label="Ứng dụng"><a class="the dk" target="_blank" rel="noopener" href="chat60.html" aria-label="chat60"><span class="ic icImg"><img src="icon/icon60-180.png" alt="chat60"></span><small>chat60</small></a><a class="the dk" target="_blank" rel="noopener" href="remiX.html" aria-label="remiX"><span class="ic icImg"><img src="icon/remix-180.png?v=4" alt="remiX"></span><small>remiX</small></a><a class="the dk" target="_blank" rel="noopener" href="videoX.html" aria-label="videX"><span class="ic icImg"><img src="icon/video-180.png?v=4" alt="videX"></span><small>videX</small></a><a class="the dk" target="_blank" rel="noopener" href="cameraX.html" aria-label="cameraX"><span class="ic icImg"><img src="icon/camera-180.png?v=4" alt="cameraX"></span><small>cameraX</small></a><a class="the dk" href="Quản trị.html" aria-label="Quản trị"><span class="ic icImg"><img src="icon/khien-180.png" alt="Quản trị"></span><small>Quản trị</small></a></nav>   <!-- 17/12 V185 · mẫu D: đồng hồ lớn + TCX + dock đáy -->
+  <div class="hai"><a class="the tcx vang" href="TCX vàng.html"><span class="ic" style="font-weight:700;font-size:14px">TcX</span><span class="tx"><b>Tài Chính Xanh</b><span>Giống Android</span></span></a></div>
+  <nav class="dock" aria-label="Ứng dụng"><a class="the dk" target="_blank" rel="noopener" href="remiX.html" aria-label="remiX"><span class="ic icImg"><img src="icon/remix-180.png?v=4" alt="remiX"></span><small>remiX</small></a><a class="the dk" target="_blank" rel="noopener" href="videoX.html" aria-label="videX"><span class="ic icImg"><img src="icon/video-180.png?v=4" alt="videX"></span><small>videX</small></a><a class="the dk" target="_blank" rel="noopener" href="cameraX.html" aria-label="cameraX"><span class="ic icImg"><img src="icon/camera-180.png?v=4" alt="cameraX"></span><small>cameraX</small></a></nav>   <!-- 17/12 V185 · mẫu D: đồng hồ lớn + TCX + dock đáy -->
 </main>
 <script>
 (function(){
