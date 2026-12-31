@@ -1,0 +1,18 @@
+# Web app của Hoàng Boss
+
+Bản sao các trang đang chạy trên web thật, lấy ngày 31/12/2026.
+
+| Trang | File | Web thật |
+|---|---|---|
+| Trang chủ Hoàng Boss | [index.html](index.html) | https://tcx-v5.0368179837hoang.workers.dev |
+| TCX trắng | [tcx.html](tcx.html) | https://tcx-v5.0368179837hoang.workers.dev/tcx |
+| TCX vàng | [tcx2.html](tcx2.html) | https://tcx-v5.0368179837hoang.workers.dev/tcx2 |
+| chat60 | [chat60.html](chat60.html) | https://tcx-v5.0368179837hoang.workers.dev/chat60 |
+| remiX | [remix.html](remix.html) | https://tcx-v5.0368179837hoang.workers.dev/remix |
+| videX | [video.html](video.html) | https://tcx-v5.0368179837hoang.workers.dev/video |
+| cameraX | [camera.html](camera.html) | https://tcx-v5.0368179837hoang.workers.dev/camera |
+| Quản trị | [quantri.html](quantri.html) | https://tcx-v5.0368179837hoang.workers.dev/quantri |
+
+Các file .png là icon, .webmanifest là file cài đặt khi thêm vào Màn hình chính.
+
+Web thật chạy trên Cloudflare, đóng gói từ thư mục TCX_MaNguon trên Mac. Sửa file trong kho này không làm web thật đổi theo.
