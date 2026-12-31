@@ -247,7 +247,10 @@ window.__khungTcx=function(w){if(w!==L){L=w;dat()}};addEventListener('resize',da
     var d = document.createElement('div'); d.id = 'dnWeb'; d.innerHTML = '<form><img class="lg" src="tcxmac-192.png" alt="TCX"><b>Tài Chính Xanh</b><span class="sdt">0961.390.340</span><input type="password" inputmode="none" autocomplete="off" placeholder="Mật khẩu" aria-label="Mật khẩu"><p role="status"></p><div class="bp">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'v'].map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === 'x' ? ' class="x" aria-label="Xoá một số">⌫' : k === 'v' ? ' class="v" aria-label="Vào">✓' : '>' + k) + '</button>'; }).join('') + '</div></form>'; document.body.appendChild(d);
     var cham = matchMedia('(pointer: coarse)').matches, vo = window.parent !== window && window.parent.document.body, mau = document.querySelector('meta[name="theme-color"]'), mauCu = mau && mau.content;
     if (mau) mau.content = '#F2F8F3'; if (vo) vo.style.background = '#F2F8F3';
-    nutTat(document.querySelector('.tt')); nutTat(d);
+    nutTat(document.querySelector('.tt'));
+    // màn đăng nhập: nút lùi xanh góc dưới trái, về trang chủ (Boss 31/12 23:20)
+    var l = document.createElement('button'); l.type = 'button'; l.className = 'lui'; l.setAttribute('aria-label', 'Lùi lại, về trang chủ');
+    l.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; l.onclick = veNha; d.appendChild(l);
     var f = d.querySelector('form'), i = f.querySelector('input'), p = f.querySelector('p');
     // bàn phím số của trang, không bật bàn phím iPhone · máy có bàn phím thật vẫn gõ được
     i.readOnly = cham; i.onclick = function () { d.classList.add('phim'); };
@@ -1193,13 +1196,14 @@ input,textarea,[contenteditable]{touch-action:pan-x pan-y!important}
 #dnWeb .bp button{height:52px;border:1px solid #CFE3D4;border-radius:12px!important;background:#fff;color:#1B6B34;font-size:22px;font-weight:500;touch-action:manipulation}
 #dnWeb .bp button:active{background:#E3F1E6}#dnWeb .bp .x{color:#888}#dnWeb .bp .v{background:#2E9E4F;border-color:#2E9E4F;color:#fff}
 #dnWeb.cho input,#dnWeb.cho .bp{visibility:hidden}
+#dnWeb .lui{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;border-radius:50%!important;background:#2E9E4F;color:#fff;touch-action:manipulation}#dnWeb .lui:active{background:#1B6B34}#dnWeb .lui svg{width:26px;height:26px;margin-left:-2px}
 #dnWeb p{margin:4px 0 0;min-height:20px;text-align:center;font-size:14px;color:#5E8B67}#dnWeb p.loi{color:#C0392B}
 /* hộp Đã xoá: gạch đen ngang hàng khách, như app Mac 31/12 16:55 */
 .xhA p{position:relative}.xhA p::after{content:"";position:absolute;left:5px;right:5px;top:12px;height:2px;background:#111}
 /* nút tắt góc trên trái, về trang chủ · 📷2, 📷3 ẩn dời theo một nút */
 .tt .tatWeb{flex:none;width:40px;padding:0!important;display:grid;place-items:center;border:0!important;background:linear-gradient(#EE5A4E,#C62A20)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff55,0 0 0 1px #9E1F17,0 2px 5px #9E1F1759!important}.tatWeb:active{filter:brightness(.88)}
 .tt .k.cam[data-cam="2"]{left:92px}.tt .k.cam[data-cam="3"]{left:138px}
-#dnWeb .tatWeb{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;background:#C62A20;color:#fff}#dnWeb .tatWeb svg{width:24px;height:24px}#dnWeb.cho .tatWeb{visibility:visible}
+
 </style></head><body>
 <div class="app" id="app"><div class="khungapp">
  <div class="tt">

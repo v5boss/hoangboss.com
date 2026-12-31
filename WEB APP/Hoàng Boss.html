@@ -64,7 +64,8 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
   // 31/12 · GitHub cho máy nhớ trang 10 phút: mở trang hay quay lại là so với bản trên mạng, khác thì tải lại (cách nhau ít nhất 1 phút)
   function tai(c){ return fetch(location.href.split("#")[0],{cache:c}).then(function(r){ return r.ok?r.text():Promise.reject(); }); }
   function moiNhat(){ return tai("reload").catch(function(){ return null; }); }
-  function soBan(){ if(dangMo) return; tai("force-cache").then(function(cu){ return moiNhat().then(function(moi){
+  function soBan(){ if(dangMo) return; ["tcx.html","remix.html","video.html","camera.html"].forEach(function(u){ fetch(u,{cache:"no-cache"}).catch(function(){}); });   /* hỏi trước bản mới của 4 app, bấm vào là có ngay */
+     tai("force-cache").then(function(cu){ return moiNhat().then(function(moi){
     var l=+sessionStorage.getItem("nhaTai")||0; if(moi&&moi!==cu&&Date.now()-l>6e4){ sessionStorage.setItem("nhaTai",Date.now()); location.reload(); } }); }).catch(function(){}); }
   if(/^http/.test(location.protocol)){ soBan(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) soBan(); }); }
   // 13/12 V136 · remiX / videX / cameraX mở trong khung ngay trên trang chủ (không chuyển trang)
