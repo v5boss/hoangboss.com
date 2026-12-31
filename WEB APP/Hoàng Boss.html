@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hoàng Boss">
+<meta name="theme-color" content="#2E9E4F">
+<title>Hoàng Boss</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon/boss-180.png">
+<link rel="icon" type="image/png" sizes="128x128" href="icon/boss-tab.png"><link rel="icon" type="image/png" sizes="512x512" href="icon/boss-512.png">
+<style>
+/* 17/12 V185 · mẫu D */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#EAF3EC;color:#1F2328;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100%}
+main{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.dau{text-align:center;margin:8vh 0 6vh}
+#gio{font-size:72px;font-weight:300;color:#1B6B34;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+h1{font-size:15px;font-weight:500;color:#3B6D11;margin:8px 0 0;cursor:pointer}
+a.the{text-decoration:none;color:inherit}
+a.tcx{display:flex;flex-direction:column;align-self:center;align-items:center;gap:8px;padding:6px}
+a.tcx:active .ic{transform:scale(.94)}a.tcx .ic{width:84px;height:84px;border-radius:19px;font-size:22px!important}a.tcx .tx{text-align:center}a.tcx .tx b{font-size:16px}a.tcx .tx span{font-size:12px}
+.ic{flex:none;width:54px;height:54px;border-radius:12.5px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
+.ic svg{width:30px;height:30px}
+.tx{flex:none;min-width:0}.tx b{display:block;font-size:17px;font-weight:600}.tx span{display:block;font-size:13px;color:#5F6B62}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 24px));display:flex;justify-content:space-around;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:10px 6px 8px;z-index:10}
+a.dk{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px}
+a.dk small{font-size:11px;color:#3D4A40}
+a.dk:active .ic{transform:scale(.92)}
+.icImg{background:transparent!important;overflow:hidden;padding:0}.icImg img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+#nenKhung{position:fixed;inset:0;z-index:49;display:none}html.moKhung #nenKhung{display:block}.khung{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#000;z-index:50;display:none}.khung.on{display:block}html.moKhung,html.moKhung body{overflow:hidden}   /* 13/12 V136 */
+/* 17/12 V188 · mẫu C: nền xanh lá, chữ trắng, icon trắng hình xanh */
+html,body{background:#17673A;color:#fff}
+body{background:linear-gradient(#2E9E4F,#17673A) fixed}
+#gio{color:#fff}h1{color:rgba(255,255,255,.85)}
+.ic{background:#fff!important;color:#1F9A45!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+a.tcx .tx b{color:#fff}a.tcx .tx span{color:rgba(255,255,255,.8)}
+.dock{background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.12)}
+a.dk small{color:#fff}
+/* 31/12 · hai bản TCX ngang nhau: trắng = phiên bản 1 (/tcx), vàng = giống Android (/tcx2) */
+.hai{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:340px;align-self:center}.hai a.tcx{align-self:start}.hai .tx{white-space:nowrap}
+a.vang .ic{background:linear-gradient(#FFD23F,#FFB300)!important;color:#231A05!important}
+</style>
+</head>
+<body>
+<div id="nenKhung"></div>
+<main>
+  <section class="dau">
+    <div id="gio">--:--</div>
+    <h1 id="ngay">Hôm nay</h1>
+  </section>
+  <div class="hai"><a class="the tcx" href="TCX trắng.html"><span class="ic" style="background:linear-gradient(#5BD27A,#1F9A45);font-weight:700;font-size:14px">TcX</span><span class="tx"><b>Tài Chính Xanh</b><span>Mở sổ khách</span></span></a><a class="the tcx vang" href="TCX vàng.html"><span class="ic" style="font-weight:700;font-size:14px">TcX</span><span class="tx"><b>Tài Chính Xanh</b><span>Giống Android</span></span></a></div>
+  <nav class="dock" aria-label="Ứng dụng"><a class="the dk" target="_blank" rel="noopener" href="chat60.html" aria-label="chat60"><span class="ic icImg"><img src="icon/icon60-180.png" alt="chat60"></span><small>chat60</small></a><a class="the dk" target="_blank" rel="noopener" href="remiX.html" aria-label="remiX"><span class="ic icImg"><img src="icon/remix-180.png" alt="remiX"></span><small>remiX</small></a><a class="the dk" target="_blank" rel="noopener" href="videoX.html" aria-label="videX"><span class="ic icImg"><img src="icon/video-180.png" alt="videX"></span><small>videX</small></a><a class="the dk" target="_blank" rel="noopener" href="cameraX.html" aria-label="cameraX"><span class="ic icImg"><img src="icon/camera-180.png" alt="cameraX"></span><small>cameraX</small></a><a class="the dk" href="Quản trị.html" aria-label="Quản trị"><span class="ic icImg"><img src="icon/khien-180.png" alt="Quản trị"></span><small>Quản trị</small></a></nav>   <!-- 17/12 V185 · mẫu D: đồng hồ lớn + TCX + dock đáy -->
+</main>
+<script>
+(function(){
+  var T=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
+  function ve(){ var d=new Date(), p=function(n){return String(n).padStart(2,"0");};
+    document.getElementById("ngay").textContent=T[d.getDay()]+", "+p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();
+    document.getElementById("gio").textContent=p(d.getHours())+":"+p(d.getMinutes()); }   // V185 · đồng hồ lớn
+  ve(); setInterval(ve,5000);
+  // 16/12 V168 · bấm ngày tháng = tải lại trang
+  var ng=document.getElementById("ngay"); ng.style.cursor="pointer"; ng.title="Tải lại"; ng.addEventListener("click",function(){ location.reload(); });
+  // 13/12 V136 · remiX / videX / cameraX mở trong khung ngay trên trang chủ (không chuyển trang)
+  //   → iPhone chỉ hỏi quyền camera 1 lần mỗi lần mở web; khung giữ sống (nhạc vẫn phát) khi về trang chủ
+  // khung chừa tai thỏ + vạch đáy (trong khung iPhone không báo vùng an toàn) · nền 2 dải theo màu app
+  var KH={}, dangMo=null, MAU={"/remix":"#141317","/video":"#111613","/camera":"#000"};
+  function moApp(duong){ var k=KH[duong];
+    if(!k){ k=document.createElement("iframe"); k.className="khung"; k.src=duong;
+      k.setAttribute("allow","camera; microphone; geolocation; autoplay; fullscreen; clipboard-write; web-share");
+      document.body.appendChild(k); KH[duong]=k; }
+    else { try{ k.contentWindow.postMessage({tcxHien:1},location.origin); }catch(e){} }
+    document.getElementById("nenKhung").style.background=MAU[duong]; k.classList.add("on"); document.documentElement.classList.add("moKhung"); dangMo=k; try{ k.focus(); }catch(e){} }
+  function veNha(){ if(!dangMo) return; try{ dangMo.contentWindow.postMessage({tcxAn:1},location.origin); }catch(e){}
+    dangMo.classList.remove("on"); document.documentElement.classList.remove("moKhung"); dangMo=null; ve(); }
+  [].forEach(function(d){   /* V189 · dock mở tab mới, không mở khung trên trang chủ nữa */   // 14/12 V141 · remiX chuyển hẳn sang /remix (phím tắt XoaNhac / MoTep cần trang chính) var a=document.querySelector('a.the[href="'+d+'"]');
+    if(a) a.addEventListener("click",function(e){ e.preventDefault(); moApp(d); }); });
+  window.addEventListener("message",function(e){ if(e.origin===location.origin&&e.data&&e.data.tcxNha) veNha(); }); document.addEventListener("visibilitychange",function(){ if(!document.hidden) ve(); });
+})();
+</script>
+</body>
+</html>

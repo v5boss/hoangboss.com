@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="vi">
+<head><script>(()=>{const N="chat60",U=(/^(chat60\.vn|localhost|127\.0\.0\.1)$/.test(location.hostname)?"":"https://chat60.vn")+"/nguon/dung",F=window.fetch;let l=Date.now();const x=async g=>{if(document.hidden||Date.now()-l<g)return;l=Date.now();try{const r=await F(U,{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(!j.id||j.id===N)return;const t=()=>{const a=document.activeElement;a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value?setTimeout(t,5e3):location.reload()};t()}catch(e){}};setInterval(()=>x(17e4),3e4);document.addEventListener("visibilitychange",()=>x(6e4));window.fetch=async(...a)=>{const r=await F(...a);if(r.status>=400&&/\/rest\/v1\//.test(String(a[0]&&a[0].url||a[0])))x(1e4);return r}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quản trị chat60</title>
+<!-- 18/12 V251 · icon khiên khi Thêm vào MH chính -->
+<meta name="apple-mobile-web-app-title" content="Quản trị"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F6F7F9">
+<link rel="apple-touch-icon" sizes="180x180" href="icon/khien-180.png"><link rel="icon" type="image/png" sizes="128x128" href="icon/khien-tab.png"><link rel="manifest" href="icon/quantri.webmanifest">
+<style>
+/* 29/12 · Boss: tắt thanh cuộn toàn bộ web, vẫn cuộn bình thường */*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html,body{margin:0;background:#F6F7F9;-webkit-text-size-adjust:100%}
+/* 17/12 V177 · 🛡 Quản trị chat60 trong TCX (tablet · nick · hẹn giờ · hàng chờ · vùng nguy hiểm) */
+#khay #nutQt{color:#534AB7}#khay #nutQt.on{background:#EEEDFE}
+#qtBang{position:fixed;z-index:61;inset:0;width:100%;height:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#F6F7F9;font:14px -apple-system,system-ui,sans-serif;color:#1F2328;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+#qtBang .qH,#qtBang>#qtNd{max-width:720px;margin-left:auto;margin-right:auto}
+#qtBang .qH{display:flex;align-items:center;gap:8px;margin-top:2px;margin-bottom:10px}#qtBang .qH b{flex:1;font-size:16px;font-weight:600;color:#3C3489}
+#qtBang .qH small{color:#59636E;font-size:12px}
+#qtBang .qC{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:10px 12px;margin-bottom:9px}
+#qtBang .qT{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:4px}#qtBang .qT .qR{margin-left:auto}
+#qtBang .qW{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 0;border-top:1px solid #EEF0F2}
+#qtBang .qW>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#qtBang .qM{color:#59636E}#qtBang .qP{font-size:12px;padding:2px 8px;border-radius:7px;white-space:nowrap}
+#qtBang .ok{background:#EAF3DE;color:#27500A}#qtBang .er{background:#FCEBEB;color:#791F1F}#qtBang .ch{background:#FAEEDA;color:#633806}
+#qtBang button{border:1px solid #D0D5DB;background:#fff;color:#1F2328;border-radius:8px;padding:4px 10px;font-size:12px;white-space:nowrap}
+#qtBang button:active{background:#F0F1F3}#qtBang button.do{color:#A32D2D;border-color:#F09595}
+#qtBang .qG{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+#qtBang .qS{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:8px 12px}#qtBang .qS small{display:block;color:#59636E;font-size:12px}#qtBang .qS b{font-size:22px;font-weight:600}
+#qtBang .qF{display:grid;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid #EEF0F2}
+#qtBang .qF input,#qtBang .qF select,#qtBang .qF textarea{font-size:16px;padding:6px 8px;border:1px solid #D0D5DB;border-radius:8px;width:100%;box-sizing:border-box;margin:0}
+#qtBang .qF textarea{height:54px;resize:vertical}#qtBang .qF .qL{display:flex;gap:6px}
+#qtBang .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#qtBang .qNg{border-color:#F09595}
+#qtBang @keyframes qMo{from{opacity:0;transform:translateY(-5px);max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}to{opacity:1;transform:none;max-height:260px}}@keyframes qDong{from{opacity:1;max-height:260px}to{opacity:0;transform:translateY(-5px);max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}}
+.qi{animation:qMo .22s cubic-bezier(.2,.8,.2,1);overflow:hidden}.qi.dong{animation:qDong .16s ease-in forwards;pointer-events:none}#qtBang .xN:has(#xThuNd),#qtBang .xN:has(.xSua){animation:qMo .22s cubic-bezier(.2,.8,.2,1)}   /* 20/12 · Boss: inline mở / đóng mượt */
+.qi{background:#fff;border:1px solid #CFD6DE;border-radius:10px;padding:10px 12px;margin:2px 0 8px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+#qtBang .qi .qiMsg{font-size:13px;color:#1F2328;line-height:1.45;margin-bottom:9px;white-space:pre-line}
+#qtBang .qi .qiInp{width:100%;box-sizing:border-box;height:42px;border:1px solid #D0D5DB;border-radius:9px;padding:0 11px;font-size:16px;outline:none;margin-bottom:9px}
+#qtBang .qi .qiInp:focus{border-color:#2E9E4F}
+#qtBang .qi .qiBt{display:flex;gap:8px}#qtBang .qi .qiBt button{flex:1;height:38px;border-radius:9px;font-size:14px;font-weight:600;border:1px solid #D0D5DB;background:#fff;color:#1F2328}
+#qtBang .qi.hang{display:flex;align-items:center;gap:8px;padding:8px 10px}#qtBang .qi.hang .qiMsg{flex:1;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}#qtBang .qi.hang .qiBt{flex:none;gap:6px}#qtBang .qi.hang .qiBt button{flex:none;height:32px;padding:0 14px}   /* 19/12 V309 · hỏi xoá 1 hàng */
+#qtBang .qNk .qMa{flex:none;font:12px ui-monospace,Menlo,monospace;color:#1F2328;margin-left:5px}#qtBang .qNk .qMs{flex:none;font:11.5px ui-monospace,Menlo,monospace;background:#EEF0F2;border-radius:5px;padding:1px 5px;margin-left:6px;color:#1F2328}
+#qtBang .qi .qiBt button,#qtBang .qi.hang .qiBt button,#qtBang .qi.gon .qiBt button{height:var(--qiH,30px);font-size:13px;border-radius:7px}#qtBang .qi.trong{padding:0;border:0;box-shadow:none;background:none;margin:4px 0}#qtBang .qi .qiOk.do:only-child{flex:1}   /* 19/12 · nút xác nhận cao bằng nút đã bấm */
+#qtBang .qi.gl{padding:6px}#qtBang .qi.gl .qiBt{flex:1}#qtBang .qi.gl .qiBt .qiOk{flex:1!important}#qtBang .qi.gl .qiHuy{display:none}
+#qtBang .qi .qiBt .qiOk{background:#2E9E4F;color:#fff;border-color:#2E9E4F}#qtBang .qi .qiBt .qiOk.do{background:#A32D2D;border-color:#A32D2D}
+#qtBang .qi.gon{display:flex;align-items:center;gap:8px;padding:6px 10px}#qtBang .qi.gon .qiMsg{margin:0;flex:1;font-size:13px;white-space:normal}#qtBang .qi.gon .qiBt{margin:0;flex:0 0 auto;gap:6px}#qtBang .qi.gon .qiBt button{flex:0 0 auto;height:28px;padding:0 14px;font-size:13px}
+#qtToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:#1C1C1E;color:#fff;font-size:13px;padding:10px 15px;border-radius:10px;z-index:90;opacity:0;transition:.2s;pointer-events:none;max-width:88%;text-align:center;white-space:pre-line}
+#qtToast.hien{opacity:1;transform:translateX(-50%) translateY(0)}
+#qtNhap{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:20px}
+#qtNhap .qnBox{background:#fff;border-radius:14px;padding:16px;width:min(320px,100%);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#qtNhap .qnMsg{font-size:14px;color:#1F2328;margin-bottom:10px;line-height:1.4}
+#qtNhap .qnInp{width:100%;box-sizing:border-box;height:44px;border:1px solid #D0D5DB;border-radius:10px;padding:0 12px;font-size:17px;letter-spacing:2px;text-transform:uppercase;font-family:ui-monospace,Menlo,monospace;outline:none;margin-bottom:12px}
+#qtNhap .qnInp:focus{border-color:#2E9E4F}
+#qtNhap .qnBt{display:flex;gap:8px}#qtNhap .qnBt button{flex:1;height:40px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid #D0D5DB;background:#fff;color:#1F2328}
+#qtNhap .qnBt .do{background:#A32D2D;color:#fff;border-color:#A32D2D}
+/* 17/12 V191 · bảng 🛡 gọn */
+#qtBang{font-size:13px}#qtBang .qH{margin-bottom:6px;gap:6px}#qtBang .qH b{font-size:15px}
+#qtBang .qC{padding:6px 9px;margin-bottom:6px;border-radius:10px}
+#qtBang .qT{font-size:13px;margin:0;min-height:26px}#qtBang .qW{padding:3px 0;font-size:13px;gap:6px}
+#qtBang button{padding:2px 8px;font-size:12px;border-radius:7px}#qtBang .qP{padding:1px 7px;font-size:11.5px}
+#qtBang .qL1{display:flex;align-items:center;gap:6px}#qtBang .qL1 button{margin-left:auto}#qtBang .qL2{font-size:12px;margin-top:3px}
+#qtBang .qNho{font-weight:400;font-size:12px;margin-left:4px}
+#qtBang .qBoss{padding:4px 8px;margin:2px 0 3px}#qtBang .qNh{gap:4px}#qtBang .qNh label{padding:3px 6px;font-size:12.5px}
+#qtBang .qNh{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}#qtBang .qNh label{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;padding:5px 7px;border:1px solid #E3E6EA;border-radius:8px;white-space:nowrap;overflow:hidden}#qtBang .qNh input{width:15px!important;height:15px!important;min-width:0!important;margin:0!important;padding:0!important;flex:none}
+#qtBang .qBoss{background:#EEEDFE;border:1px solid #CECBF6;border-radius:10px;padding:8px 10px;margin:4px 0 6px}#qtBang .qBoss+.qW{border-top:none}
+#qtBang .qMay{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 0 5px 16px;margin-top:-2px}#qtBang .qMd{font-size:11px;color:#59636E;white-space:nowrap}#qtBang .qMd code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1F2328;background:#EEF0F2;padding:1px 5px;border-radius:5px;user-select:all}
+#qtBang .qTag{font-size:11px;font-weight:600;background:#534AB7;color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}#qtBang .qNg .qT{color:#A32D2D}
+/* 17/12 V228 · dòng nick: tên | mã máy [↻ MK] [Xoá] · màn khoá · tab Khác */
+#qtBang .qNk{justify-content:flex-start}#qtBang .qNk .qTn{flex:0 1 auto;min-width:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#qtBang .qNk .qMm{flex:none;color:#59636E;font-size:12px;white-space:nowrap}#qtBang .qNk .qMm code{font:12px ui-monospace,Menlo,monospace;color:#1F2328;user-select:all;-webkit-user-select:all}
+#qtBang .qNk .qNu{margin-left:auto;flex:none;display:flex;gap:5px}
+#qtBang .xYc{border-top:1px solid #EEF0F2;padding:8px 2px}
+#qtBang .qOn{width:100%;border-collapse:collapse;font-size:13px}#qtBang .qOn th{text-align:left;font-size:11px;font-weight:700;color:#8A9099;padding:4px 4px;border-bottom:1px solid #E6E8EB}#qtBang .qOn td{padding:6px 4px;border-bottom:1px solid #F0F1F3;white-space:nowrap}#qtBang .qOn td:last-child,#qtBang .qOn th:last-child{text-align:right}#qtBang .qOn th,#qtBang .qOn td{width:1%;padding-left:0;padding-right:10px}#qtBang .qOn{width:auto}#qtBang .qOn th{white-space:nowrap}#qtBang .qOn th:first-child,#qtBang .qOn td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:6px 0 6px -6px rgba(0,0,0,.18)}#qtBang .qOn tr.muon td:first-child{background:#FDECEA}#qtBang .qOn .qMoTr td,#qtBang .qOn .qiTr td{position:static;box-shadow:none}#qtBang .qOn th,#qtBang .qOn td{padding-right:12px}#qtBang .qOnW{overflow-x:auto;-webkit-overflow-scrolling:touch}#qtBang .qOn th.sap{cursor:pointer;user-select:none}#qtBang .qOn th.sap.on{color:#534AB7}#qtBang .qOn td.nmo{cursor:pointer}#qtBang .qOn td.onl{color:#3B7D11;font-weight:600}#qtBang .qOn td.lc{font-variant-numeric:tabular-nums}#qtBang .qOn .qMaO{width:52px}#qtBang .qOn .qMoTr td{background:#F7F8FA;white-space:normal}#qtBang .qOn .qMoTr .qMay{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:2px 0}#qtBang .qOn th:last-child,#qtBang .qOn td:last-child{padding-right:0;text-align:left}#qtBang .qOn td.nu{display:flex;gap:4px}#qtBang .qOn td.nu button{padding:2px 7px;font-size:12px;height:26px}#qtBang .qOn .qiTr td{padding:0;border:0;background:none!important;display:table-cell;width:auto}#qtBang .qOn .mo{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#5F6670}#qtBang .qOn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#639922;margin-right:6px}#qtBang .qOn tr.muon td{background:#FDECEA;color:#B3261E;font-weight:700}#qtBang .qOn tr.muon .mo{color:#B3261E}#qtBang .qOn tr.muon .dot{background:#D93025}
+#qtBang .qCanh{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px;animation:qMo .22s ease-out}#qtBang .qCh{display:flex;align-items:center;gap:8px;border-radius:9px;padding:7px 8px 7px 10px;font-size:12.5px;line-height:1.35}#qtBang .qCh span{flex:1;min-width:0}#qtBang .qCh.do{background:#FDECEA;color:#8E1F17}#qtBang .qCh.vang{background:#FFF6D6;color:#6B5200}#qtBang .qCh button{flex:none;height:26px;padding:0 10px;border-radius:7px;border:0;background:#fff;font-weight:700;font-size:12px;color:inherit;cursor:pointer}#qtBang .xYc:first-of-type{border-top:0}#qtBang .xYc.xong{opacity:.7}
+#qtBang .xH{display:flex;align-items:center;gap:8px}#qtBang .xAv{width:28px;height:28px;border-radius:50%;background:#2E7D3F;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}#qtBang .xH b{font-size:14px}#qtBang .xH i{font-style:normal;font-size:11px;color:#777}#qtBang .xH b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#qtBang .xB{margin-left:auto;display:flex;gap:6px;flex:none}#qtBang .xIc{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;border:0;font-size:12px;font-weight:700;cursor:pointer}#qtBang .xIc:disabled{opacity:.4}#qtBang .xIc.xg{background:#E6F3E9;color:#2E7D3F}#qtBang .xIc.xv{background:#FFF6D6;color:#B07A00}
+#qtBang .xM{margin:5px 0 0 36px;font-size:13px;color:#333}#qtBang .xM code{font:700 13px ui-monospace,Menlo,monospace;color:#1B7F39;background:#EAF5EC;border-radius:5px;padding:1px 5px}#qtBang .xM q{display:block;color:#666;font-size:12.5px;margin-top:3px;quotes:"“" "”"}
+#qtBang .xN input~button{flex:none;width:auto;padding:0 9px;font-size:12.5px}#qtBang .xN input{flex:1 1 auto}   /* 20/12 · Boss: Gửi/Huỷ/Lưu gọn tối đa, ô nhắn dài ra */
+#qtBang .xN .xThuB{flex:0 0 38px;display:grid;place-items:center;padding:0;background:#FFF8DC;border-color:#F1DE9B}#qtBang .xN .xThu{font:14px -apple-system,system-ui,sans-serif}#qtBang .xNh{margin-top:4px;font-size:12.5px;color:#7A5B00}
+#qtBang .xBao{margin:5px 0 0 36px;font-size:12px;color:#A32D2D}
+#qtBang .xN{display:flex;gap:6px;margin:7px 0 0 36px}#qtBang .xN button{flex:1;height:30px;border-radius:7px;font-weight:600;font-size:13px;border:1px solid #D0D5DB;background:#fff;color:#1F2328}#qtBang .xN button:disabled{opacity:.4}
+#qtBang .xN .xXanh{background:#2E9E4F;color:#fff;border-color:#2E9E4F}#qtBang .xN .xDo{background:#A32D2D;color:#fff;border-color:#A32D2D}#qtBang .xN input{flex:1;min-width:0;height:30px;border:1px solid #D0D5DB;border-radius:7px;padding:0 8px;font:700 14px ui-monospace,Menlo,monospace}
+#qtBang .qTab button[data-tab="xin"]{white-space:nowrap}
+#qtBang .qTab{display:flex;gap:5px;margin-bottom:6px}#qtBang .qTab button{flex:1 1 auto;text-align:center;padding:6px 3px;border-radius:8px;font-size:12px;font-weight:600}#qtBang .qTab button.on{background:#534AB7;color:#fff;border-color:#534AB7}
+#qtBang #qtTim{width:100%;box-sizing:border-box;height:34px;border:1px solid #D0D5DB;border-radius:8px;padding:0 10px;font-size:16px;margin:3px 0 5px;outline:none;background:#fff;color:#1F2328}#qtBang #qtTim:focus{border-color:#534AB7}
+#qtBang .qKhoa{max-width:320px;margin:12vh auto 0;padding:18px 16px;text-align:center}#qtBang .qKhoa b{display:block;font-size:16px;color:#3C3489;margin-bottom:10px}
+#qtBang .qKhoa input{width:100%;box-sizing:border-box;height:44px;border:1px solid #D0D5DB;border-radius:10px;padding:0 12px;font-size:17px;text-align:center;outline:none}#qtBang .qKhoa input:focus{border-color:#534AB7}
+#qtBang .qKhoa .qKl{color:#A32D2D;font-size:12.5px;min-height:18px;margin:6px 0}#qtBang .qKhoa button{width:100%;height:42px;border-radius:10px;font-size:15px;font-weight:600;background:#534AB7;color:#fff;border-color:#534AB7}#qtBang .qKhoa button:disabled{opacity:.5}
+#qtBang #qtC60{display:block;width:30px;height:30px;flex:none;border-radius:8px;overflow:hidden}#qtBang #qtC60 img{width:100%;height:100%;display:block}   /* 18/12 V252 */
+#qtBang .qKhoa input.qKt{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:.01;pointer-events:none}   /* 18/12 V254 · có ô tên thì iPhone mới hỏi Lưu mật khẩu → mở ở đâu cũng điền bằng Face ID */
+/* 19/12 · bảng nick có tiêu đề cột: Nick | Tên hiển thị | Mã máy | Thao tác */
+#qtBang .qNk.qBg{display:grid;grid-template-columns:20px 70px minmax(0,1fr) 50px 74px;min-height:38px;column-gap:6px;column-gap:8px;align-items:center}
+#qtBang .qNk.qBg .qTn{font:12.5px ui-monospace,Menlo,monospace;color:#1F2328}#qtBang .qNk.qBg .qTh{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#qtBang .qNk.qBg .qMs{font:12px ui-monospace,Menlo,monospace;white-space:nowrap;justify-self:start;margin:0}#qtBang .qNk.qBg .qNu{gap:4px}#qtBang .qNk .qSt{font-size:11.5px;color:#8A939C;text-align:right;font-variant-numeric:tabular-nums}#qtBang .qNk.qBg .dot{width:7px;height:7px;min-width:7px;border-radius:50%;flex:none;margin-right:6px}#qtBang [data-dong]:nth-child(odd)>.qNk.qBg{background:#F7F9FA}#qtBang [data-dong]>.qNk.qBg{border-radius:7px;padding-left:4px;padding-right:4px}#qtBang .qNk.qBg .qMm{font-size:11.5px;color:#A0A7AE}#qtBang .qNk .qRac{display:inline-grid;place-items:center;width:30px;padding:0}#qtBang .qNk .qRac svg{display:block}#qtBang .qNk.qBg .qNu{margin-left:0;justify-self:end}
+#qtBang .qDau{min-height:0;padding-top:2px;padding-bottom:4px}#qtBang .qDau span{font-size:11px;font-weight:600;color:#8A939C;white-space:nowrap}#qtBang .qDau .qNu{display:block;text-align:right}
+#qtBang .qNk.qBg .qTn.qMa{overflow:visible;text-overflow:clip;display:flex;align-items:center}#qtBang .qMaO{width:54px;flex:none;min-width:0;border:0;background:none;outline:none;padding:0;font:inherit;color:inherit;text-transform:lowercase}#qtBang .qMaO:focus{box-shadow:inset 0 -1.5px 0 #534AB7}#qtBang .qMaO:focus::placeholder{color:#B3B3B3}   /* 19/12 · bấm mã để đổi (chỉ Boss) */
+#qtTai{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#FCEBEB;color:#A32D2D;font-size:12.5px;line-height:1.45}   /* 19/12 · báo quá tải */#qtTai.yen{background:#fff;color:#3A4048;box-shadow:inset 0 0 0 1px #E3E5E8}#qtTai .ngR{display:flex;align-items:center;gap:8px;height:44px;border-top:1px solid rgba(163,45,45,.16)}#qtTai .tCh:not(:empty)+.tNg .ngR:first-child{margin-top:7px}#qtTai.yen .ngR{border-color:#EEF0F2}#qtTai.yen .ngR:first-child{border-top:0}#qtTai .ngR>span{flex:1;min-width:0}#qtTai .ngR b{display:block;font-size:13.5px;font-weight:600;line-height:17px;color:#2B2F36}#qtTai .ngR small{display:block;font-size:11.5px;line-height:15px;color:#6B7178;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#qtTai .ngR .qBt{flex:none}#qtTai .ngR small.kh{color:#A32D2D}#qtTai .nwR>div:first-child .ngR{border-top:0}#qtTai .nwG{border:0;background:none;color:#A32D2D;font-size:12.5px;padding:10px 6px}#qtTai .nwT{border:0;background:none;padding:0;height:42px;flex:1;text-align:left;font-size:13.5px;font-weight:600;color:#2E7D45}#qtTai .nwT i{font-style:normal;margin-right:7px}#qtTai .nwP{padding:2px 0 12px}#qtTai .nwP p{margin:0 0 7px;font-size:12.5px;line-height:17px;color:#3A4048}#qtTai .nwP p.do{color:#A32D2D}#qtTai .nwP a{color:#0A59F7}#qtTai .nwP input{display:block;width:100%;box-sizing:border-box;height:42px;border:1px solid #D0D5DB;border-radius:9px;padding:0 11px;font-size:16px;margin:0 0 8px;background:#fff;color:#1F2328;outline:none}#qtTai .nwP input:focus{border-color:#2E9E4F}#qtTai .nwN{display:flex;gap:8px;margin-top:8px}#qtTai .nwN button{flex:1;height:38px;border-radius:9px;font-size:13.5px;font-weight:600;border:1px solid #D0D5DB;background:#fff;color:#1F2328}#qtTai .nwN .chinh{background:#2E8B4A;border-color:#2E8B4A;color:#fff}#qtTai .nwN .xau{color:#A32D2D;border-color:#E3B9B9}#qtTai .nwN button:disabled{opacity:.5}#qtTai .nwC{display:block;width:100%;text-align:left;background:#fff;border:1px solid #E3E5E8;border-radius:9px;padding:6px 11px;margin:0 0 6px;color:#2B2F36}#qtTai .nwC b,#qtTai .nwC small{display:block}#qtTai .nwC small{color:#6B7178;font-size:11.5px}#qtTai .nwC:disabled{opacity:.55}#qtTai .nwB{height:6px;border-radius:3px;background:#E3E5E8;overflow:hidden;margin:0 0 8px}#qtTai .nwB i{display:block;height:100%;background:#2E9E4F;transition:width .3s}#qtTai [data-ngmo]{cursor:pointer}#qtTai .ngV{display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid #6B7178;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .22s}#qtTai [aria-expanded="true"] .ngV{transform:translateY(3px) rotate(225deg)}#qtTai .ngDs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,.8,.2,1)}#qtTai .ngDs.mo{grid-template-rows:1fr}#qtTai .ngDs>div{overflow:hidden;min-height:0}#qtTai .ngT{display:flex;align-items:center;height:42px}#qtTai .ngT button{border:0;background:none;padding:0;font:inherit;color:inherit;height:42px;cursor:pointer}#qtTai .ngT button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left}#qtTai .ngT button>span{min-width:0}#qtTai .ngT i{flex:none;box-sizing:border-box;width:16px;height:16px;border-radius:50%;border:1.6px solid #A9B0B8;background:#fff}#qtTai .ngT.on i{border:5px solid #2E9E4F}#qtTai .ngT i.cg{border:0;background:none;font:400 17px/16px system-ui;text-align:center;color:#2E9E4F}#qtTai .ngT b{display:block;font-size:13px;font-weight:500;line-height:16px;color:#2B2F36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#qtTai .ngT small{display:block;font-size:11.5px;line-height:15px;color:#6B7178}#qtTai .ngT small.kh{color:#A32D2D}#qtTai .ngT .ngG{padding:0 4px 0 12px;font-size:12.5px;color:#A32D2D}#qtTai .ngR .qBt:disabled{opacity:.6}
+#qtBang .qZin{display:flex;gap:4px;padding:4px 10px;border-top:1px solid #ECE9FB}#qtBang .qZin button[hidden]{display:none}#qtBang .qZin:not(.tb) button{flex:0 0 calc((100% - 24px)/7)!important}#qtBang .qZin button{flex:1;min-width:0;height:30px;line-height:15px;white-space:nowrap;border-radius:7px;border:1px solid #534AB7;background:#fff;color:#534AB7;font-weight:700;font-size:12.5px;padding:0}#qtBang .qZin button:active{background:#EEEDFE}#qtBang .qZin button.on{background:#534AB7;color:#fff}/* 22/12 · Boss: hàng vàng = máy 2 */#qtBang .qZin.m2{border-top:0;padding-top:0}#qtBang .qZin.m2 button{background:#FFD43B;border-color:#D9A900;color:#1F1A00}#qtBang .qZin.m2 button:active{background:#F2C200}#qtBang .qZin.m2 button.on{background:#1F1A00;border-color:#1F1A00;color:#FFD43B}/* 22/12 · Boss: hàng xanh dương = tạo thông báo cho chuông, áp dụng cả 2 máy */#qtBang .qZin.tb{border-top:0;padding-top:0}#qtBang .qZin.tb button{background:#1769E0;border-color:#1257BD;color:#fff}#qtBang .qZin.tb button:active{background:#0F4BA3}#qtBang .qZin.tb button:disabled{opacity:.55}
+#qtReset,#qtXoaWeb,#qtMau,#qtDt{padding:4px 2px!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 19/12 · 3 nút vừa 1 hàng */
+.qHang{font:600 12px inherit;border:1px solid #D6DCD7;border-radius:7px;padding:2px 4px;background:#fff;color:#2E7D3F}.qH-bac{background:linear-gradient(135deg,#f4f6f8,#c9d0d6);color:#26303a;border-color:#aab3bb}.qH-vang{background:linear-gradient(135deg,#f7d774,#d4a017);color:#3a2400;border-color:#b8860b}
+
+/* 21/12 · Boss: Quản trị ngành nghề · thêm / sửa / ẩn / xoá, ảnh tự cắt vuông → WebP 1080 + 256, JPEG 256 */
+#qtBang .qNg{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #EEF0F2}#qtBang .qNg:first-of-type{border-top:0}
+#qtBang .qNg .qNa{width:38px;height:38px;border-radius:10px;flex:none;background:var(--n,#EAF5EC) center/cover no-repeat;display:grid;place-items:center;font-size:18px}
+#qtBang .qNg .qNt{flex:1;min-width:0}#qtBang .qNg .qNt b{display:block;font-size:14px;color:var(--c,#2E7D3F)}#qtBang .qNg .qNt small{display:block;font-size:11.5px;color:#7a7f87}
+#qtBang .qNg.an{opacity:.55}#qtBang .qNg .qNb{display:flex;gap:4px;flex:none}#qtBang .qNg .qNb button{padding:3px 8px;font-size:12px}
+#qtBang .qNc{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px 46px}#qtBang .qNc span{display:inline-flex;align-items:center;gap:3px;padding:2px 4px 2px 9px;border-radius:99px;background:#F1F3F5;font-size:12px}#qtBang .qNc span.an{opacity:.5}#qtBang .qNc span button{border:0;background:none;padding:0 4px;font-size:12px;color:#888;min-width:0;width:auto}#qtBang .qNc>button{padding:2px 9px;font-size:12px;border-radius:99px}
+#qtBang .qNf{display:grid;grid-template-columns:112px 1fr;gap:8px;align-items:start;margin:4px 0 8px;padding:10px;border-radius:12px;background:#F7F8FA;animation:qNfMo .2s ease-out}@keyframes qNfMo{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#qtBang .qNf .qNk{width:112px;height:112px;border-radius:16px;background:#E9ECEF center/cover no-repeat;display:grid;place-items:center;color:#888;font-size:12px;text-align:center;cursor:grab;touch-action:none;position:relative;overflow:hidden}#qtBang .qNf .qNk.co{color:transparent}
+#qtBang .qNf .qNr{display:grid;gap:6px}#qtBang .qNf input[type=text]{font-size:16px;padding:6px 8px;border:1px solid #D0D5DB;border-radius:8px;width:100%;box-sizing:border-box;margin:0}
+#qtBang .qNf .qNl{display:flex;gap:6px;align-items:center;font-size:12px;color:#666}#qtBang .qNf input[type=color]{width:38px;height:30px;padding:0;border:1px solid #D0D5DB;border-radius:7px;background:none}
+#qtBang .qNf .qNbt{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}#qtBang .qNf .qNbt button{padding:5px 14px}#qtBang .qNf .qNbt .luu{background:#2E9E4F;color:#fff;border-color:#2E9E4F}
+#qtBang .qNf .qNg2{font-size:11px;color:#888;grid-column:1/-1;margin-top:-2px}
+/* 29/12 · Boss: mỗi giao diện đúng 1 hàng, Vòng bạn bè nằm cạnh công tắc · giao diện đang bật nổi hẳn: nền xanh, vạch xanh, tên đậm; đang tắt thì mờ */#qtBang .gdH{display:flex;align-items:center;gap:8px;height:42px;margin:0 -9px;padding:0 9px;box-sizing:border-box;border-top:1px solid #EEF0F2;font-size:14px;color:#6B7178;transition:background .25s,box-shadow .25s,color .25s}#qtBang .gdH.on{background:#E6F4E9;box-shadow:inset 4px 0 0 #40944D;color:#1C5B28}#qtBang .gdH:last-child{border-radius:0 0 9px 9px;margin-bottom:-6px}#qtBang .gdH>b{flex:none;font-weight:500;white-space:nowrap;transition:font-weight .2s}#qtBang .gdH.on>b{font-weight:700}#qtBang .gdM{flex:none;width:18px;height:26px;margin-left:4px;border-radius:5px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);background:linear-gradient(var(--g,#9AA0A6) 9px,var(--n,#fff) 9px) border-box no-repeat;opacity:.55;transition:opacity .25s}#qtBang .gdH.on .gdM{opacity:1}#qtBang .gdVb{margin-left:auto;min-width:0;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .2s,transform .25s,visibility 0s .25s}#qtBang .gdVb.mo{opacity:1;visibility:visible;transform:none;transition:opacity .25s .05s,transform .25s .05s}@media(max-width:374px){#qtBang .gdH{gap:6px}#qtBang .gdM{margin-left:2px}}#qtBang .gdVb label{display:flex;align-items:center;gap:6px;height:42px;white-space:nowrap;font-size:13px;color:#2B4A32;cursor:pointer}#qtBang .gdVb input{flex:none;width:20px;height:20px;margin:0;accent-color:#2F7D3B}#qtBang .gdH .qBt{margin:0;flex:none;width:102px;box-sizing:border-box}#qtBang .gdH .qBt:not(.on){background:none;border-color:transparent;color:#8A9097;font-weight:500}#qtBang .qBt{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:6px;padding:3px 10px 3px 4px;border-radius:99px;font-size:12px;font-weight:600;color:#666;background:#F1F3F5;border:1px solid #D0D5DB}#qtBang .qBt i{width:30px;height:18px;border-radius:99px;background:#C9CDD2;position:relative;transition:background .2s}#qtBang .qBt i:after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}#qtBang .qBt.on{color:#1B7F39;background:#EAF5EC;border-color:#BFDCC6}#qtBang .qBt.on i{background:#2E9E4F}#qtBang .qBt.on i:after{transform:translateX(12px)}#qtBang .qBt+.qR{margin-left:0}
+#qtBang button[hidden]{display:none!important}
+/* 28/12 · Boss: ô mật khẩu ở Quản trị: bàn phím số ngang như chat60 */
+#qtBang .pSo[hidden]{display:none!important}#qtBang .pSo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 6px;margin:10px 0 2px;animation:qNfMo .2s ease-out}#qtBang .pSo.pSo button{width:auto;min-width:0;height:42px;margin:0;padding:0;border:0;border-radius:10px;background:#F1F2F5;color:#1C1C1E;font-size:22px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(0,0,0,.16)}#qtBang .pSo.pSo button:active{transform:scale(.97)}#qtBang .pSo.pSo button[data-p=xoa]{background:none;box-shadow:none}#qtBang .pSo.pSo button.ok{background:#534AB7;color:#fff}#qtBang .pSo.pSo button.pSoA{grid-column:1/-1;justify-self:end;height:auto;padding:3px 6px;background:none;box-shadow:none;color:#8A8A8E;font-size:12px}
+/* 21/12 · Boss: đăng nhập gọn 2 hàng · tiêu đề / Tên + Mật khẩu + → · báo lỗi chỉ hiện khi có */
+#qtBang .qKhoa{max-width:360px;padding:12px}#qtBang .qKhoa b{font-size:15px;margin-bottom:8px}
+#qtBang .qKh{display:flex;gap:6px}#qtBang .qKh input{flex:1 1 0;min-width:0;width:auto;height:42px;padding:0 8px;font-size:16px}
+#qtBang .qKhoa .qKh button{flex:0 0 46px;width:46px;height:42px;padding:0;display:flex;align-items:center;justify-content:center}
+#qtBang .qKhoa .qKl{min-height:0;height:24px;line-height:26px;margin:0;overflow:hidden;transition:height .18s ease}#qtBang .qKhoa .qKl:empty{height:0}
+</style>
+</head>
+<body>
+<script>
+/* 17/12 V177 · 🛡 Quản trị chat60 · Supabase 60D (khoá anon công khai, như chat60.html) · lệnh boss cần mật khẩu boss (nhớ trong máy này) */
+(()=>{
+const Q={url:"https://gfiitrbwtvetxyrarrve.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmaWl0cmJ3dHZldHh5cmFycnZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0Nzk5ODIsImV4cCI6MjExMDA1NTk4Mn0.UmQ0HRinTFHgXlZm3K3ssJII6b_5A-9CULyr1v9qoyU"};
+const K_QMK="qt60_mk", K_QTEN="qt60_ten", BOSS="Boss", MAC_THAT=/^that:/.test(window.__macNguon||""), K_THE="mac_nguon_the";   /* 21/12 · Boss: Quản trị có tên + mật khẩu riêng, không dùng chung với nick chat */
+const tenQt=()=>localStorage.getItem(K_QTEN)||"Boss";
+const laPho=()=>!!(D.qt&&D.qt.vai==="pho");   /* 21/12 · phó quản trị: ẩn nút không được dùng (máy chủ vẫn chặn thật) */
+const luuMk=(m,ten)=>{ localStorage.setItem(K_QMK,m); if(ten) localStorage.setItem(K_QTEN,ten); }, xoaMk=()=>localStorage.removeItem(K_QMK);
+const g=id=>document.getElementById(id), es=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(n).padStart(2,"0"), gio=t=>{ if(!t) return "—"; const d=new Date(t); return p2(d.getHours())+":"+p2(d.getMinutes())+" "+p2(d.getDate())+"/"+p2(d.getMonth()+1); };
+const truoc=t=>{ if(!t) return "chưa"; const s=Math.round((Date.now()-new Date(t))/1e3); return s<60?s+" giây trước":s<3600?Math.round(s/60)+" phút trước":s<86400?Math.round(s/3600)+" giờ trước":gio(t); };
+async function qa(path,opt={}){ const r=await fetch(Q.url+"/rest/v1/"+path,Object.assign({},opt,{cache:"no-store",headers:Object.assign({apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":"application/json"},opt.headers||{})}));
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){}
+  if(!r.ok) throw new Error((j&&j.message)||("HTTP "+r.status)); return j; }
+async function bam(ten,pin){ const d=new TextEncoder().encode(ten.toLowerCase()+"|"+pin+"|chat60"); const h=await crypto.subtle.digest("SHA-256",d); return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+async function mk(){ const m=coMk(); if(!m) veKhoa(""); return m; }
+let doiMk=null;   /* đang đổi mật khẩu: lần tải nền chạy bằng số cũ thì chờ rồi thử lại, không bị đẩy ra */
+async function rpc(ham,du){ const m=await mk(); if(!m) throw new Error("Chưa đăng nhập");
+  try{ return await qa("rpc/"+ham,{method:"POST",body:JSON.stringify(Object.assign({p_ten:tenQt(),p_pin:await bam(tenQt(),m)},du||{}))}); }
+  catch(e){ if(/Sai mật khẩu/i.test(e.message)){ if(doiMk) await doiMk; if(coMk()&&coMk()!==m) return rpc(ham,du); xoaMk(); } throw e; } }
+/* 18/12 V249 · file hết dùng do máy chủ báo → xoá khỏi kho ngay */
+async function xoaTep(ds){ if(!Array.isArray(ds)) return; for(let i=0;i<ds.length;i+=100) try{ await fetch(Q.url+"/storage/v1/object/chat60",{method:"DELETE",headers:{apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:ds.slice(i,i+100)})}); }catch(e){} }
+const lenh=(l,du)=>rpc("chat60_boss",{p_lenh:l,p_du:du||{}});
+const TB_GIA=["dọn sạch chuông","tin nhắn mới","mời kết bạn","bình luận bài","thích bài","có người theo dõi","người lạ mượn máy"];
+/* hỏi 2 máy giả lập đang đăng nhập nick nào (hai_may.html gom lại rồi trả về) */
+const hoiMay=()=>new Promise(ok=>{ const h=setTimeout(()=>{ removeEventListener("message",f); ok([]); },1500), f=e=>{ if(e.source!==window.parent||!e.data||!Array.isArray(e.data.gpNick)) return; clearTimeout(h); removeEventListener("message",f); ok(e.data.gpNick); }; addEventListener("message",f); window.parent.postMessage({gpHoi:1},"*"); });
+let ZIN_NAY={1:"",2:""};
+const zinToi=m=>ZIN_NAY[m]===""?0:Math.min(6,+ZIN_NAY[m]+1);   /* 22/12 · Boss: nút Zin hiện lần lượt · bấm Zin n mới hiện Zin n+1 */   /* 21/12 · nút Zin vừa bấm (tô tím) */
+const QT_GL=/^(localhost|127\.0\.0\.1|.*\.localhost|bosss-macbook\.local)$/i.test(location.hostname);   /* 19/12 · nút Giả Lập chỉ có trên Mac */
+const MAC_QT=false;   /* 19/12 · Boss: bỏ nút Dữ liệu mẫu (Xoá sạch đã tự tạo lại dữ liệu mẫu) */
+const lenhQt=(l,du)=>rpc("chat60_quantri",{p_lenh:l,p_du:du||{}});   /* V180 · lệnh quản trị khoá thật ở máy chủ */
+/* 19/12 · đổi mã cá nhân tại chỗ: bấm → chữ cũ xoá, gõ mã mới, Enter lưu; bỏ trống = giữ mã cũ */
+/* 29/12 · Boss: id60 có phí tự chọn, tới 15 ký tự · ô mã rộng theo chữ */
+const qMaR=n=>Math.max(54,Math.ceil(n*9.2)), qMaRong=o=>{ o.style.width=qMaR((o.value||o.placeholder).length)+"px"; };
+document.addEventListener("input",e=>{ const o=e.target; if(o.classList&&o.classList.contains("qMaO")) qMaRong(o); });
+document.addEventListener("focusin",e=>{ const o=e.target; if(!o.classList||!o.classList.contains("qMaO")) return; o.dataset.cu=o.value; o.placeholder=o.value; o.value=""; });
+document.addEventListener("keydown",e=>{ const o=e.target; if(o.classList&&o.classList.contains("qMaO")&&e.key==="Enter") o.blur(); });
+document.addEventListener("focusout",async e=>{ const o=e.target; if(!o.classList||!o.classList.contains("qMaO")) return;
+  const cu=o.dataset.cu||"", v=o.value.trim().toLowerCase(); o.placeholder=""; if(!v||v===cu){ o.value=cu; qMaRong(o); return; }
+  if(!/^(?=.{5,15}$)[a-z]+\d+$/.test(v)){ o.value=cu; qMaRong(o); baoNhe("Mã gồm chữ trước, số sau, 5 đến 15 ký tự, ví dụ xehoi8899"); return; }   /* 23/12 · Boss: mã luôn 2 chữ cái + 4 số */
+  try{ await lenhQt("dat_ma",{nick:o.dataset.dm,ma:v}); baoNhe("Đã đổi mã "+o.dataset.dm+" → "+v); await ve(); }catch(x){ o.value=cu; baoNhe(x.message); } });
+
+const NHEN_NGAN=["Tin mới → đọc","Gặm ảnh hết giờ","Chờ người gõ","Nhảy khi thả cảm","Chạm → giật mình","Ngủ khuya","Chào người mới","Chân đổi màu","Chỉ ai nhắc tên","Bắn tơ"];   /* V183 · tên ngắn, giữ tên dài ở title */
+const NHEN_MUC=[[1,"Có tin mới → chạy tới đọc"],[2,"Ảnh hết giờ → bò tới gặm"],[3,"Đang gõ → ngồi chờ cạnh ô nhập"],[4,"Thả biểu cảm → nhảy lên tin, mắt đổi màu"],[5,"Chạm vào nhện → giật mình chạy"],[6,"Khuya (23h–6h) chat im → ngủ zZz"],[7,"Người mới vào → thả tơ chào"],[8,"Chân đổi màu theo nick vừa nhắn"],[9,"Tin nhắc tên mình → chạy tới chỉ"],[10,"Thỉnh thoảng bắn tơ vô tin nhắn"]];
+function taoMk(){ return String(crypto.getRandomValues(new Uint32Array(1))[0]%1e4).padStart(4,"0"); }
+let hoiMo=false, qiAnchor=null;   /* 17/12 V206 · hộp hỏi hiện ngay dưới mục bấm, không nổi giữa */
+function _qiRow(){ const t=qiAnchor; return (t&&t.closest&&(t.closest(".qOn tbody tr")||t.closest(".qW")||t.closest(".qF")||t.closest(".qC")))||t; }
+function _qiBox(){ const cu=g("qtInline"); if(cu) cu.remove(); document.querySelectorAll(".qiTr").forEach(x=>x.remove()); const row=_qiRow(); if(!row||!row.insertAdjacentElement) return null;
+  const b=document.createElement("div"); b.id="qtInline"; b.className="qi";
+  if(row.tagName==="TR"){ const tr=document.createElement("tr"), td=document.createElement("td"); tr.className="qiTr"; td.colSpan=row.children.length; td.appendChild(b); tr.appendChild(td); row.insertAdjacentElement("afterend", tr); }   /* 20/12 · bảng Online: inline nằm ngay dưới dòng được bấm */
+  else row.insertAdjacentElement("afterend", b); { const k=(qiAnchor&&qiAnchor.closest&&qiAnchor.closest("button"))||row, h=Math.round(k.getBoundingClientRect().height)||30; b.style.setProperty("--qiH", Math.min(Math.max(h,24),36)+"px"); }   /* 19/12 · hàng inline cao bằng hàng được bấm */ hoiMo=true; return b; }
+function chon2(msg, a, b2){ return new Promise(res=>{ const b=_qiBox(); if(!b){ res(0); return; } b.className="qi hang"+(msg?"":" gl");   /* 20/12 · 1 hàng: 2 lựa chọn (không chữ thì chỉ 2 nút xanh, bấm lại nút gốc là đóng) */
+  b.innerHTML='<div class="qiMsg"></div><div class="qiBt"><button class="qiOk" data-c="1"></button><button class="qiOk" data-c="2"></button><button class="qiHuy" data-c="0" aria-label="Huỷ">✕</button></div>';
+  b.querySelector(".qiMsg").textContent=msg; if(!msg) b.querySelector(".qiMsg").remove(); const n=b.querySelectorAll(".qiBt button"); n[0].textContent=a; n[1].textContent=b2; b.scrollIntoView({block:"nearest"});
+  n.forEach(x=>x.onclick=e=>{ e.stopPropagation(); _qiXong(b,()=>res(+x.dataset.c)); }); }); }
+function _qiXong(b, cb){ hoiMo=false; if(b){ b.id=""; b.classList.add("dong"); setTimeout(()=>{ const tr=b.closest(".qiTr"); (tr||b).remove(); },170); } cb(); }   /* 20/12 · Boss: đóng inline mượt */
+function xacNhan(msg, nhan, gon, hang, huyTrai){ return new Promise(res=>{
+  const b=_qiBox(); if(!b){ res(false); return; }
+  if(gon) b.className="qi gon"; if(hang) b.className="qi hang";   /* V309 */
+  b.innerHTML=huyTrai?'<div class="qiMsg"></div><div class="qiBt"><button class="qiHuy">Huỷ</button><button class="qiOk do"></button></div>':'<div class="qiMsg"></div><div class="qiBt"><button class="qiOk do"></button><button class="qiHuy">Huỷ</button></div>';   /* 19/12 · Boss: Huỷ nằm bên phải */
+  b.querySelector(".qiMsg").textContent=msg; if(!msg){ b.querySelector(".qiMsg").remove(); b.classList.add("trong"); } b.querySelector(".qiOk").textContent=nhan||"Đồng ý";   /* 19/12 · không ghi chú → chỉ còn 2 nút */ b.scrollIntoView({block:"nearest"});
+  b.querySelector(".qiHuy").onclick=e=>{e.stopPropagation();_qiXong(b,()=>res(false));}; b.querySelector(".qiOk").onclick=e=>{e.stopPropagation();_qiXong(b,()=>res(true));};
+});}
+/* 28/12 · Boss: mọi ô mật khẩu: bàn phím số ngang tự hiện, laptop gõ bình thường, không bật bàn phím điện thoại · ABC = mật khẩu có chữ */
+function soGan(o, neo, xong){ const cam=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0, k=document.createElement("div"); k.className="pSo";
+  k.innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-p="${n}">${n}</button>`).join("")+'<button type="button" data-p="xoa" aria-label="Xoá"><svg width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8z"/><path d="M12 7l6 6M18 7l-6 6"/></svg></button><button type="button" data-p="ok" class="ok" aria-label="Vào"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="pSoA" aria-label="Mật khẩu có chữ">ABC</button>';
+  const khoa=b=>{ if(!cam) return; o.readOnly=b; b?o.setAttribute("inputmode","none"):o.removeAttribute("inputmode"); }, ghi=v=>{ if(v==="xoa") o.value=o.value.slice(0,-1); else if(o.maxLength<0||o.value.length<o.maxLength) o.value+=v; o.dispatchEvent(new Event("input",{bubbles:true})); };
+  o.autocomplete="off"; o.setAttribute("autocapitalize","off"); o.setAttribute("autocorrect","off"); khoa(true); neo.after(k); k.addEventListener("pointerdown",e=>e.preventDefault());
+  k.addEventListener("click",e=>{ e.stopPropagation(); if(e.target.closest(".pSoA")){ khoa(false); k.hidden=true; o.blur(); o.focus(); return; } const b=e.target.closest("[data-p]"); if(!b) return; b.dataset.p==="ok"?xong():ghi(b.dataset.p); });
+  o.addEventListener("keydown",e=>{ if(!o.readOnly||e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==="Backspace"){ e.preventDefault(); ghi("xoa"); } else if(e.key.length===1&&e.key!==" "){ e.preventDefault(); ghi(e.key); } });
+  o.addEventListener("focus",()=>{ if(o.readOnly||!cam) k.hidden=false; }); return k; }
+function nhapChu(msg, ph, mac, so){ return new Promise(res=>{
+  const b=_qiBox(); if(!b){ res(null); return; }
+  b.innerHTML='<div class="qiMsg"></div><input class="qiInp" autocomplete="off" spellcheck="false"><div class="qiBt"><button class="qiHuy">Huỷ</button><button class="qiOk">Xác nhận</button></div>';
+  b.querySelector(".qiMsg").textContent=msg; const inp=b.querySelector(".qiInp"); inp.placeholder=ph||""; if(mac) inp.value=mac; b.scrollIntoView({block:"nearest"}); setTimeout(()=>inp.focus(),50); if(so){ inp.maxLength=8; soGan(inp,inp,()=>_qiXong(b,()=>res(inp.value))); b.scrollIntoView({block:"nearest"}); }
+  b.querySelector(".qiHuy").onclick=e=>{e.stopPropagation();_qiXong(b,()=>res(null));}; b.querySelector(".qiOk").onclick=e=>{e.stopPropagation();_qiXong(b,()=>res(inp.value));};
+  inp.onkeydown=e=>{ if(e.key==="Enter")_qiXong(b,()=>res(inp.value)); if(e.key==="Escape")_qiXong(b,()=>res(null)); };
+});}
+function baoNhe(msg){ let o=g("qtToast"); if(!o){ o=document.createElement("div"); o.id="qtToast"; document.body.appendChild(o); } o.textContent=msg; o.classList.add("hien"); clearTimeout(o._t); o._t=setTimeout(()=>o.classList.remove("hien"),3000); return Promise.resolve(); }
+let moForm="", nhMo=false, qtTab="nick", qtNickMo="", qtTimChu="", khoa=false, lanTai=0, dangTai=0;   /* V192 · thẻ nhện gập sẵn */
+let D={ns:[],ms:[],nhen:null,ph:[],hen:[],ra:[]};   /* V228 · dữ liệu lần tải gần nhất: đổi tab vẽ ngay, khỏi chờ mạng */
+const coMk=()=>localStorage.getItem(K_QMK);
+function veKhoa(loi){ const nd=g("qtNd"); if(!nd) return; khoa=true; hoiMo=false; moForm=""; D={ns:[],ms:[],nhen:null,ph:[],hen:[],ra:[]};   /* V228 · chưa đúng mật khẩu Boss = không hiện gì */
+  nd.innerHTML=`<form class="qC qKhoa" id="qtKhoa"><b>🔒 Đăng nhập Quản trị</b><div class="qKh"><input id="qtKTen" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="Tên" aria-label="Tên" value="${es(localStorage.getItem(K_QTEN)||"")}"><input id="qtKMk" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="8" placeholder="Mật khẩu" aria-label="Mật khẩu"><button id="qtKVao" type="submit" aria-label="Vào" title="Vào"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="qKl">${es(loi||"")}</div></form>`;
+  const f=g("qtKhoa"), o=g("qtKMk"), ot=g("qtKTen"); soGan(o,f.querySelector(".qKh"),()=>f.requestSubmit?f.requestSubmit():g("qtKVao").click()); (ot.value?o:ot).focus(); D.sk=null; veTai();
+  f.onsubmit=async e=>{ e.preventDefault(); const m=o.value.trim(), ten=ot.value.trim(); if(!ten) return ot.focus(); if(!m) return o.focus(); const n=g("qtKVao"), l=f.querySelector(".qKl"); n.disabled=true; l.textContent="";
+    try{ await qa("rpc/chat60_ql_ds",{method:"POST",body:JSON.stringify({p_ten:ten,p_pin:await bam(ten,m)})}); luuMk(m,ten); khoa=false; g("qtNd").innerHTML='<div class="qC qM">Đang tải…</div>'; await ve(); }
+    catch(err){ n.disabled=false; l.textContent=/Sai mật khẩu/i.test(err.message)?"Sai tên hoặc mật khẩu":"Lỗi: "+err.message; o.select(); } }; }
+const dangGo=()=>{ const t=document.activeElement; return !!(moForm||g("qtInline")||(t&&(t.id==="qtTim"||t.classList.contains("qMaO")))); };   /* đang gõ / đang hỏi → tự cập nhật không vẽ đè */
+async function ve(tuDong){ if(!g("qtNd")) return; if(!coMk()) return veKhoa("");
+  const lan=++lanTai, khac=qtTab==="khac"; dangTai++;
+  try{ const [d,ph,hen,ra,sk,xin]=await Promise.all([rpc("chat60_ql_ds"), [],
+      khac?qa("chat60_hen?select=*&order=luc_gui.asc"):D.hen, khac?qa("chat60_ra?select=*&order=id.desc&limit=8"):D.ra, rpc("chat60_suc_khoe").catch(()=>null), rpc("chat60_xin_ma_ds").catch(()=>D.xin||[])]);
+    if(lan!==lanTai||!coMk()) return;
+    const ns=(d&&d.nguoi)||[], b=ns.find(n=>n.ten===BOSS);
+    D={ns,ms:(d&&d.may)||[],nhen:b&&Array.isArray(b.nhen)?b.nhen.map(Number):null,ph:ph||[],hen:hen||[],ra:ra||[],sk,xin:Array.isArray(xin)?xin:[],khoa:(d&&d.khoa)||[],muon:(d&&d.muon)||[],ng:(d&&d.nganh)||[],ngBat:!(d&&d.nganh_bat===false),qt:(d&&d.qt)||{}};
+    if(tuDong&&dangGo()) return; veRa("");
+  }catch(e){ if(lan!==lanTai) return; if(/Sai mật khẩu/i.test(e.message)||!coMk()) return veKhoa("Đăng nhập lại nhé"); if(!(tuDong&&dangGo())) veRa(e.message); }
+  finally{ dangTai--; } }
+/* 20/12 · Boss: thẻ Yêu cầu · người dùng xin mã số đẹp */
+const IC_RS='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>', IC_OK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const MB='<svg viewBox="0 0 24 24" width="14" height="14" fill="#FFD43B" stroke="#B07A00" stroke-width="1.8" stroke-linejoin="round"><path d="M22 2 2 9l9 4 4 9 7-20Z"/><path d="M22 2 11 13" fill="none"/></svg>';   /* 20/12 · icon tin nhắn: máy bay giấy vàng */
+/* 20/12 · Boss: cảnh báo bảo mật · nick bị khoá (sai mật khẩu 3 lần) · nick mượn máy của nick khác */
+function veCanh(){ const k=D.khoa||[], m=(D.muon||[]).filter(x=>!x.da_xem), gio=t=>{ const d=new Date(t); return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")+" "+d.getDate()+"/"+(d.getMonth()+1); };
+  if(!k.length) return "";
+  return `<div class="qCanh">`+k.map(x=>`<div class="qCh do"><span>🔒 <b>${es(x.ten_hien)}</b> bị khoá tới ${gio(x.den)} · sai mật khẩu 3 lần</span><button data-mokhoa="${es(x.ten)}">Mở</button></div>`).join("")
+    +`</div>`; }
+/* 20/12 · Boss: ghi chú cạnh nick: máy gốc / đang dùng máy của nick khác */
+/* 20/12 · Boss: bảng Nick · bấm tiêu đề cột để sắp xếp (bấm lại đảo chiều) */
+const qtSap={nick:{k:"",h:1}};   /* 29/12 · Boss: bỏ chức năng online */
+/* 20/12 · bảng kéo ngang: tự làm mới không làm mất chỗ đang kéo */
+let qtSl=0; document.addEventListener("scroll",e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains("qOnW")) qtSl=t.scrollLeft; },true);
+new MutationObserver(()=>{ const w=document.querySelector("#qtNd .qOnW"); if(w&&qtSl&&w.scrollLeft!==qtSl) w.scrollLeft=qtSl; }).observe(document.documentElement,{childList:true,subtree:true});
+/* 21/12 · Boss: hạng thành viên · Tự động (Bạc khi dùng ≥30 ngày, nghỉ >60 ngày tụt) hoặc Boss đặt tay */
+const HANG_TEN={thuong:"Thường",bac:"Bạc",vang:"Vàng"};
+function tdHang(n){ if(laPho()) return `<td>${n.hang==="boss"?"♛ Boss":HANG_TEN[n.hang||"thuong"]}</td>`; if(n.hang==="boss") return `<td><b style="color:#8a6416">♛ Boss</b></td>`; const h=n.hang||"thuong", tay=n.hang_tay&&(!n.hang_den||new Date(n.hang_den)>new Date())?n.hang_tay:"tu_dong";
+  const den=tay!=="tu_dong"&&n.hang_den?` title="tới ${new Date(n.hang_den).toLocaleDateString("vi-VN")}"`:"";
+  return `<td><select class="qHang qH-${h}" data-hg="${es(n.ten)}"${den} aria-label="Hạng của ${es(n.ten_hien||n.ten)}">`+[["tu_dong","Tự động · "+HANG_TEN[tay==="tu_dong"?h:"thuong"]],["thuong","Thường"],["bac","◆ Bạc"],["vang","♛ Vàng"]].map(([v,t])=>`<option value="${v}"${v===tay?" selected":""}>${t}</option>`).join("")+`</select></td>`; }
+document.addEventListener("change",async e=>{ const o=e.target; if(!o.classList||!o.classList.contains("qHang")) return;
+  try{ await lenhQt("dat_hang",{nick:o.dataset.hg,hang:o.value}); baoNhe("Đã đặt hạng "+o.options[o.selectedIndex].text); await ve(); }catch(x){ baoNhe(x.message); await ve(); } });
+function veBang(loai,ds,may,nutMk){ const nick=loai==="nick", s=qtSap[loai];
+  const tt=n=>{ const m=may(n.ten)[0]||{}; return {m, n:may(n.ten).length, muon:!!(m.nick_goc&&m.nick_goc!==n.ten), tb:String(m.thiet_bi||"").split(/[·(]/)[0].trim()}; };
+  const khoa={ten:n=>String(n.ten_hien||n.ten).toLowerCase(), id:n=>String(n.ma||"").toLowerCase(), mm:n=>String((tt(n).m.ma_may)||"").slice(-8), may:n=>{const x=tt(n);return x.m.ma_may?(x.muon?0:1):2;}, tb:n=>tt(n).tb.toLowerCase(), hang:n=>-({vang:3,bac:2,thuong:1}[n.hang]||0)};
+  let r=ds; if(s.k&&khoa[s.k]) r=[...r].sort((a,b)=>{ const x=khoa[s.k](a), y=khoa[s.k](b); return (x<y?-1:x>y?1:0)*s.h; });
+  const cot=[["ten","Tên"],["id","ID"]].concat(nick?[["hang","Hạng"]]:[]).concat([["mm","Mã máy"],["may","Máy"]]).concat(nick?[["tb","Thiết bị"]]:[]);
+  const th=cot.map(([k,t])=>`<th data-sap="${loai}:${k}" class="sap${s.k===k?" on":""}">${t}${s.k===k?(s.h>0?" ▲":" ▼"):""}</th>`).join("")+`<th>Thao tác</th>`;
+  const dong=r.map(n=>{ const x=tt(n), m=x.m, mo=nick&&qtNickMo===n.ten;
+    const tdId=nick&&!laPho()?`<td class="mo"><input class="qMaO" data-dm="${es(n.ten)}" value="${es(n.ma||"")}" style="width:${qMaR(String(n.ma||"").length)}px" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mã cá nhân của ${es(n.ten_hien||n.ten)}"></td>`:`<td class="mo">${es(String(n.ma||"").toLowerCase())}</td>`;
+    return `<tr class="${x.muon?"muon":""}" data-dong="${es(n.ten+" "+(n.ma||"")+" "+(n.ten_hien||""))}"><td${nick?` class="nmo" data-nmo="${es(n.ten)}"`:""}>${x.muon?`<span class="dot" style="background:#D93025"></span>`:""}${es(n.ten_hien||n.ten)}</td>${tdId}${nick?tdHang(n):""}<td class="mo" title="${es(m.ma_may||"")}">${m.ma_may?es(String(m.ma_may).slice(-8)):`<span class="qMm">chưa có</span>`}</td><td>${m.ma_may?(x.muon?"⚠ mượn":"gốc"):""}</td>`
+      +(nick?`<td>${es(x.tb||"—")}${x.n>1?` <span class="qMm">+${x.n-1}</span>`:""}</td>`:"")
+      +`<td class="nu">${laPho()&&n.ten===BOSS?"":nutMk(n.ten)}<button${n.ten===BOSS||laPho()?" hidden":""} class="do qRac" data-xn="${es(n.ten)}" title="Xoá nick" aria-label="Xoá nick ${es(n.ten_hien||n.ten)}">Xoá</button></td></tr>`
+      +(mo?`<tr class="qMoTr"><td colspan="${cot.length+1}"><div class="qMay">`+(n.sdt?`<span class="qMd">Zalo <code>${es(n.sdt)}</code></span>`:"")+may(n.ten).map(d=>`<span class="qMd"><code>${es(d.ma_may)}</code> ${es(d.thiet_bi||"máy")}${d.nick_goc&&d.nick_goc!==n.ten?" · ⚠ máy của "+es(((D.ns||[]).find(k=>k.ten===d.nick_goc)||{}).ten_hien||d.nick_goc):""}</span>`).join("")+(may(n.ten).length&&laPho()&&n.ten===BOSS?"":may(n.ten).length?`<button data-ra="${es(n.ten)}" style="padding:1px 7px;font-size:11.5px">Đẩy ra</button>`:`<span class="qMd">chưa có máy</span>`)+`</div></td></tr>`:""); }).join("");
+  return `<div class="qOnW"><table class="qOn${nick?" nk":""}"><thead><tr>${th}</tr></thead><tbody>${dong}</tbody></table></div>`; }
+function veXin(){ const ds=D.xin||[], gio=t=>{ const d=new Date(t); return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"); }, av=x=>es(String(x.ma_muon||x.ma_nay||"??").slice(0,2).toUpperCase());
+  if(!ds.length) return `<div class="qC"><div class="qT">Yêu cầu từ người dùng</div><div class="qM" style="padding:6px 2px">Chưa có yêu cầu nào</div></div>`;
+  return `<div class="qC"><div class="qT">Yêu cầu từ người dùng<span class="qM qNho">· ${ds.filter(x=>x.trang==="cho").length} chờ xử lý</span></div>`+ds.map(x=>{ const cho=x.trang==="cho", sua=moForm==="xsua"+x.id, thu=moForm==="xthu"+x.id;
+    const nut=h=>`<div class="xH"><span class="xAv">${av(x)}</span><b>${es(x.ten_hien||x.ten)}</b><i>${gio(cho?x.luc:x.xu_ly)}</i>${h?`<span class="xB">${h}</span>`:""}</div>`, dau=nut(""), nhB=`<button class="xIc xv" data-xthu="${x.id}">${MB}Nhắn</button>`;   /* 20/12 · Boss: mẫu C · nút icon + chữ, ngang hàng tên, căn phải · bỏ Không, bỏ Sửa */
+    if(x.loai==="mk"){ const tn=es(x.ten_hien||x.ten);   /* 20/12 · Boss: quên mật khẩu (M0a) */
+      if(!cho) return `<div class="xYc xong">${dau}<div class="xM">${x.trang==="dong_y"?"Đã đặt lại mật khẩu ✓":`<span style="color:#A32D2D">Đã từ chối</span>`}${x.nhan?`<div class="xNh">${MB} Boss: ${es(x.nhan)}</div>`:""}</div></div>`;
+      return `<div class="xYc">${nut(`<button class="xIc xg" data-xmk="${x.id}" data-xmkt="${es(x.ten)}" data-xmkh="${tn}"${x.co_nick?"":" disabled"}>${IC_RS}Đặt lại</button>`+nhB)}<div class="xM">Quên mật khẩu · mã <code>${es(x.ma_nay||"?")}</code>${x.loi?`<q>${es(x.loi)}</q>`:""}${x.nhan?`<div class="xNh">${MB} Boss: ${es(x.nhan)}</div>`:""}</div>`+(!x.co_nick?`<div class="xBao">Nick không còn</div>`:"")+
+        (thu?`<div class="xN"><input id="xThuNd" class="xThu" maxlength="200" placeholder="Nhắn cho ${tn}" value="${es(x.nhan||"")}" autocomplete="off"><button class="xXanh" data-xgui="${x.id}">Gửi</button><button data-xhuy="1">Huỷ</button></div>`
+        :"")+`</div>`; }
+    if(!cho) return `<div class="xYc xong">${dau}<div class="xM">${x.trang==="dong_y"?`Đã đổi <code>${es(x.ma_nay&&x.ma_moi!==x.ma_nay?x.ma_nay:"")}</code>${x.ma_nay&&x.ma_moi!==x.ma_nay?" → ":""}<code>${es(x.ma_moi||x.ma_muon)}</code> ✓`:`<span style="color:#A32D2D">Đã từ chối ${es(x.ma_muon)}</span>`}</div></div>`;
+    const chan=!x.co_nick?"Nick chưa được tạo":x.trung?x.ma_muon+" đã có người dùng":"";
+    return `<div class="xYc">${nut(`<button class="xIc xg" data-xok="${x.id}"${chan?" disabled":""}>${IC_OK}OK</button>`+nhB)}<div class="xM">Xin đổi <code>${es(x.ma_nay||"?")}</code> → <code>${es(x.ma_muon)}</code>${x.loi?`<q>${es(x.loi)}</q>`:""}${x.nhan?`<div class="xNh"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px" fill="#FFD43B" stroke="#B07A00" stroke-width="1.8" stroke-linejoin="round"><path d="M22 2 2 9l9 4 4 9 7-20Z"/><path d="M22 2 11 13" fill="none"/></svg> Boss: ${es(x.nhan)}</div>`:""}</div>`+(chan?`<div class="xBao">${es(chan)}</div>`:"")+
+      (sua?`<div class="xN"><input id="xSuaMa" maxlength="15" value="${es(x.ma_muon)}" autocomplete="off" spellcheck="false" aria-label="Mã mới"><button class="xXanh" data-xluu="${x.id}">Lưu</button><button data-xhuy="1">Huỷ</button></div>`
+        :thu?`<div class="xN"><input id="xThuNd" class="xThu" maxlength="200" placeholder="Nhắn cho ${es(x.ten_hien||x.ten)}" value="${es(x.nhan||"")}" autocomplete="off"><button class="xXanh" data-xgui="${x.id}">Gửi</button><button data-xhuy="1">Huỷ</button></div>`
+        :"")+`</div>`; }).join("")+`</div>`; }
+async function xuXin(id,lenh,ma){ try{ const r=await rpc("chat60_xin_ma_xu",{p_id:+id,p_lenh:lenh,p_ma:ma||null}); moForm=""; await ve(); baoNhe(lenh==="dong_y"?"Đã đổi mã thành "+(r&&r.ma||""):"Đã từ chối"); }catch(e){ baoNhe(e.message); } }
+/* 19/12 · báo động quá tải: từ 70% giới hạn gói miễn phí → dòng đỏ đầu bảng, nhắc nâng gói */
+let taiO=null;   /* giữ nguyên khung khi trang vẽ lại, để ô đang mở không mất */
+function veTai(){ const s=D.sk, nd=g("qtNd"), qua=!!(s&&s.muc>=70), co=!!NG&&(!khoa||!!localStorage.getItem(K_THE))||!!NW&&!khoa&&!laPho(); nwTai(); let o=g("qtTai")||taiO; if(!nd||!(qua||co)){ if(o) o.remove(); return; }
+  if(!o){ o=document.createElement("div"); o.id="qtTai"; o.innerHTML='<div class="tCh"></div><div class="tNg"></div>'; taiO=o; } if(nd.firstChild!==o) nd.prepend(o); o.classList.toggle("yen",!qua);
+  const h=qua?`<b>⚠ Database đã tới ${s.muc}%, cần nâng Pro</b><br>Data: ${s.dl}/${s.dl_max} MB<br>Kết nối: ${s.kn}/${s.kn_max} · ${s.tin1h} tin/1 giờ`:"", c=o.firstChild; if(c._h!==h) c.innerHTML=c._h=h;   /* 25/12 · Boss chốt 3 dòng ngắn */
+  veNguon(o.lastChild); }
+/* 29/12 · Boss: 2 công tắc chọn database, bật cái này thì cái kia tắt · phần này CHỈ cho bản chạy thử trên Mac (web/doi_nguon.py) */
+/* 29/12 · Boss: web thật cũng gạt đổi database ngay tại đây (len_mang/chat60vn.js giữ danh sách) · đổi ở đây là đổi cho TOÀN BỘ khách */
+let NW=null, nwVe="", nwMo="", nwKt=null, nwBan="", nwPt=0, nwLoi="", nwThu=0, nwDa=null; const nwMa={}, NW_GOC=/workers\.dev$/.test(location.hostname)?"https://chat60.vn":"", so3=n=>Number(n||0).toLocaleString("vi-VN"), nghi=t=>new Promise(r=>setTimeout(r,t));
+async function nwGoi(duong,du,them={}){ const tho=typeof du==="string", r=await fetch(NW_GOC+"/nguon/"+duong,{method:du===undefined?"GET":"POST",cache:"no-store",headers:{...(du===undefined?{}:{"Content-Type":"application/json"}),...(nwVe?{"x-ve":nwVe}:{}),...them},...(du===undefined?{}:{body:tho?du:JSON.stringify(du)})});
+  const t=await r.text(); let j=null; try{ j=t?JSON.parse(t):null; }catch(e){} if(!r.ok) throw Object.assign(new Error((j&&(j.message||j.error))||"Máy chủ báo lỗi "+r.status),{s:r.status}); return j; }
+const nwQt=async()=>({p_ten:tenQt(),p_pin:await bam(tenQt(),coMk())});
+async function nwTai(){ if(MAC_NG||khoa||!coMk()||!D.qt||laPho()||Date.now()-nwThu<6e4) return; nwThu=Date.now(); try{ nwVe=(await nwGoi("vao",await nwQt())).ve; NW=await nwGoi("ds"); }catch(e){ NW=null; } veTai(); }
+async function nwLai(){ NW=await nwGoi("ds"); nwKhung(); }
+const nwTen=id=>((NW.ds.find(x=>x.id===id)||{}).ten)||"", nwRef=id=>(NW.ds.find(x=>x.id===id)||{}).ref||"";
+function veNw(o){ if(!NW||khoa||laPho()){ o.innerHTML=""; o._w=0; return; } if(!o._w){ o._w=1; o.innerHTML='<div class="nwR"></div>'; nwKhung(); } }
+const nwO=()=>g("qtTai")&&g("qtTai").querySelector(".nwR");
+function nwKhung(){ const o=nwO(); if(!o||!NW) return; const nut=(on,ten,them)=>`<button class="qBt${on?" on":""}" role="switch" aria-checked="${on}" aria-label="${es(ten)}" ${them}><i></i><span>${on?"Đang bật":"Đang tắt"}</span></button>`;
+  const hang=(id,h)=>`<div data-nwh="${id}">${h}<div class="ngDs"><div><div class="nwP"></div></div></div></div>`;
+  o.innerHTML=NW.ds.map(x=>hang(x.id,`<div class="ngR"><span><b>${es(x.ten)}</b><small${x.id===NW.dang?' class="kh"':""}>${x.id===NW.dang?"Khách đang dùng · ":x.id===NW.truoc?"Dùng trước đó · ":""}${es(x.ref||x.url.replace("https://",""))}</small></span>${x.id!==NW.dang&&x.id!==NW.truoc&&x.id!=="chat60"?`<button class="nwG" data-nwgo="${x.id}">Gỡ</button>`:""}${nut(x.id===NW.dang,x.ten,`data-nwb="${x.id}"`)}</div>`)).join("")
+    +hang("them",'<div class="ngR"><button class="nwT" data-nwthem><i>＋</i>Thêm database</button></div>')+`<div class="ngR"><span><b>Database ảo</b><small>Docker, chỉ có ở bản Mac</small></span>${nut(false,"Database ảo","disabled")}</div>`; nwPanel(true); }
+/* khung mở ra ngay dưới hàng vừa bấm */
+function nwPanel(ngay){ const o=nwO(); if(!o) return; o.querySelectorAll("[data-nwh]").forEach(h=>{ const mo=h.dataset.nwh===nwMo, d=h.querySelector(".ngDs"); if(mo){ const t=nwChu(), p=d.querySelector(".nwP"); if(p._t!==t) p.innerHTML=p._t=t; } if(ngay&&mo) d.style.transition="none"; d.classList.toggle("mo",mo); d.inert=!mo; if(ngay&&mo){ void d.offsetHeight; d.style.transition=""; } }); }
+const nwHang=(...b)=>`<div class="nwN">${b.join("")}</div>`, nwNut=(v,t,l="")=>`<button data-nwv="${v}" class="${l}">${t}</button>`;
+const nwXinMa=(chu,v)=>`<p>${chu} <a href="https://supabase.com/dashboard/account/tokens" target="_blank" rel="noopener">Lấy mã ở đây</a></p><input data-nwi="ma" placeholder="sbp_…" autocomplete="off" autocapitalize="off" spellcheck="false">`+nwHang(nwNut("dong","Huỷ"),nwNut(v,"Tiếp","chinh"));
+function nwChu(){ const loi=nwLoi?`<p class="do">${es(nwLoi)}</p>`:"";
+  if(nwBan) return `<p>${es(nwBan)}</p><div class="nwB"><i style="width:${Math.round(nwPt*100)}%"></i></div><p>Đừng tắt trang này.</p>`;
+  if(nwMo==="them"){ if(nwDa&&nwDa.ds) return loi+`<p>Chọn project:</p>`+(nwDa.ds.map(x=>`<button class="nwC" data-nwpj="${x.ref}" ${x.on?"":"disabled"}><b>${es(x.ten)}</b><small>${x.ref}${x.on?"":" · đang ngủ, mở lại ở Supabase"}</small></button>`).join("")||"<p>Tài khoản này chưa có project nào khác.</p>")+nwHang(nwNut("dong","Huỷ"));
+    if(nwDa&&nwDa.url) return loi+`<p>${es(nwDa.url)}</p><input data-nwi="ten" placeholder="Đặt tên" autocomplete="off"><input data-nwi="khoa" placeholder="Khoá công khai (anon)" autocomplete="off" autocapitalize="off" spellcheck="false">`+nwHang(nwNut("dong","Huỷ"),nwNut("luu","Lưu","chinh"));
+    return loi+`<p>Dán mã truy cập Supabase, hoặc địa chỉ https:// nếu là Supabase tự cài. <a href="https://supabase.com/dashboard/account/tokens" target="_blank" rel="noopener">Lấy mã ở đây</a></p><input data-nwi="ma" placeholder="sbp_… hoặc https://…" autocomplete="off" autocapitalize="off" spellcheck="false">`+nwHang(nwNut("dong","Huỷ"),nwNut("tim","Tiếp","chinh")); }
+  if(!nwKt) return loi?loi+nwHang(nwNut("dong","Đóng"),nwNut("kiem","Thử lại","chinh")):"<p>Đang kiểm tra…</p>";
+  const k=nwKt, d=k.dang, dc=`<p>Đang dùng: ${so3(d.nick)} nick, ${so3(d.tin)} tin</p>`, sb=!!nwRef(nwMo);
+  if(k.xin) return loi+nwXinMa(k.xin==="den"?`Dán mã truy cập Supabase của tài khoản giữ ${es(nwTen(nwMo))}.`:`Dán mã truy cập Supabase của tài khoản giữ ${es(nwTen(NW.dang))}.`,"ma");
+  if(!k.duoc&&!k.moi) return loi+dc+`<p class="do">${es(k.loi)}</p>`+nwHang(nwNut("dong","Đóng"),sb?nwNut("dung",k.chua_bang?"Dựng bảng":"Dựng tiếp","chinh"):nwNut("kiem","Kiểm tra lại","chinh"));
+  if(!k.duoc) return loi+dc+`<p class="do">${es(k.loi)}</p>`+nwHang(nwNut("dong","Đóng"),sb?nwNut("dung","Dựng tiếp","chinh"):nwNut("kiem","Kiểm tra lại","chinh"));
+  const m=k.moi, it=m.nick<d.nick||m.tin<d.tin;
+  return loi+dc+`<p>Bên này: ${so3(m.nick)} nick, ${so3(m.tin)} tin</p><p>Gạt là toàn bộ khách chuyển sang ${es(nwTen(nwMo))}.${it?" Đổi luôn thì khách không thấy nick và tin đang có.":nwMo===NW.truoc?" Đổi luôn thì những gì khách nhắn từ lần đổi trước không có ở đây.":""}${sb&&m.nick>1?" Chép thì dữ liệu cũ bên này bị thay hết.":""}</p>`+(sb?nwHang(nwNut("chep","Chép dữ liệu rồi đổi","chinh")):"")+nwHang(nwNut("dong","Huỷ"),nwNut("doi",it?"Đổi luôn, không chép":"Đổi luôn",it?"xau":"chinh")); }
+async function nwKiem(){ const id=nwMo; nwKt=null; nwLoi=""; nwPanel(); try{ const k=await nwGoi("kiem",{id,...await nwQt()}); if(nwMo===id) nwKt=k; }catch(e){ if(nwMo===id) nwLoi=e.message; } nwPanel(); }
+async function nwLuuMa(ma){ const ds=await nwGoi("sb/du_an",undefined,{"x-ma":ma}); for(const x of ds) nwMa[x.ref]=ma; return ds; }
+async function nwSql(ref,sql,ghi){ for(let i=0;;i++) try{ return await nwGoi(`sb/${ghi?"ghi":"doc"}/${ref}`,ghi?JSON.stringify({query:sql}):sql,{"x-ma":nwMa[ref]}); }catch(e){ if(i<6&&(e.s===429||(!ghi&&e.s>=500))) await nghi(e.s===429?15e3:3e3); else throw e; } }
+const nwTien=(c,p)=>{ nwBan=c; nwPt=p; const b=nwO()&&nwO().querySelector(`[data-nwh="${nwMo}"] .nwP`); if(b&&b.querySelector(".nwB")){ b.firstChild.textContent=c; b.querySelector(".nwB i").style.width=Math.round(p*100)+"%"; b._t=nwChu(); } else nwPanel(); };
+async function nwDung(){ const id=nwMo, ref=nwRef(id), n=NW.ds.find(x=>x.id===id); if(!nwMa[ref]){ nwKt.xin="den"; nwKt.roi="dung"; return nwPanel(); }
+  try{ nwTien("Đang dựng bảng…",0); const b=await nwGoi("bang"), q=await nwQt(), F=s=>"$c60$"+s+"$c60$";
+    await nwSql(ref,"create table if not exists public.chat60_dung_bang (ten text primary key); alter table public.chat60_dung_bang enable row level security;",1);
+    const da=new Set((await nwSql(ref,"select ten from public.chat60_dung_bang")).map(x=>x.ten)); if(!da.size&&(await nwSql(ref,"select count(*)::int n from pg_class where relnamespace='public'::regnamespace and relkind='r' and relname like 'chat60\\_%' and relname<>'chat60_dung_bang'"))[0].n) throw new Error("Project này đã có sẵn bảng chat60 của bản khác, chưa dựng đè");
+    for(let i=0;i<b.length;i++){ const [t,s]=b[i]; nwTien(`Đang dựng bảng ${i+1}/${b.length}`,i/b.length); if(da.has(t)) continue; try{ await nwSql(ref,s.replaceAll("__SB__",n.url)+`\n;insert into public.chat60_dung_bang values (${F(t)});`,1); }catch(e){ throw new Error("Dừng ở "+t+": "+e.message); } }
+    await nwSql(ref,`delete from public.chat60_qt where not exists (select 1 from public.chat60_tin); insert into public.chat60_qt (ten,pin,vai) select ${F(q.p_ten)}, extensions.crypt(${F(q.p_pin)},extensions.gen_salt('bf')), 'chu' where not exists (select 1 from public.chat60_qt); notify pgrst, 'reload schema';`,1);
+    nwTien("Đang kiểm tra lại…",1); await nghi(4e3); nwBan=""; await nwKiem(); }catch(e){ nwBan=""; nwLoi=e.message; nwPanel(); } }
+/* chép: khoá ghi bên đang dùng (tự mở sau 3 phút nếu trang tắt giữa chừng), chép từng bảng, so số dòng, khớp hết mới đổi */
+async function nwChep(){ const id=nwMo, den=nwRef(id), tu=nwRef(NW.dang), uT=NW.ds.find(x=>x.id===NW.dang).url, uD=NW.ds.find(x=>x.id===id).url;
+  for(const [r,v] of [[den,"den"],[tu,"tu"]]) if(!nwMa[r]){ nwKt.xin=v; nwKt.roi="chep"; return nwPanel(); }
+  let hen=0, khoaRoi=false; const giu=async()=>nwGoi("khoa",await nwQt());
+  try{ nwTien("Đang khoá ghi bên đang dùng…",0); const DS="select c.relname t from pg_class c where relnamespace='public'::regnamespace and relkind='r' and relname like 'chat60\\_%' and relname not in ('chat60_nguon_khoa_ds','chat60_dung_bang') order by 1";
+    const a=(await nwSql(tu,DS)).map(x=>x.t), b=new Set((await nwSql(den,DS)).map(x=>x.t)), thieu=a.filter(t=>!b.has(t)); if(thieu.length) throw new Error("Bên mới thiếu bảng "+thieu.slice(0,3).join(", ")+", dựng bảng lại trước");
+    await giu(); khoaRoi=true; hen=setInterval(()=>giu().catch(()=>{}),6e4); await nghi(1500);
+    const dem=r=>nwSql(r,a.map(t=>`select '${t}' t, count(*)::int n from public.${t}`).join(" union all ")).then(x=>Object.fromEntries(x.map(y=>[y.t,y.n])));
+    const n0=await dem(tu), tong=Object.values(n0).reduce((x,y)=>x+y,0)||1; let xong=0;
+    await nwSql(den,`truncate ${a.map(t=>"public."+t).join(", ")} cascade`,1);
+    for(const t of a){ let c="(0,0)"; if(!n0[t]) continue; for(;;){ nwTien(`Đang chép ${so3(xong)}/${so3(tong)} dòng`,xong/tong*.9);
+        const [r]=await nwSql(tu,`with a as (select x.ctid c, row_to_json(x)::text j from public.${t} x where x.ctid > '${c}'::tid order by x.ctid limit 3000), b as (select c, j, sum(length(j)) over (order by c) s, row_number() over (order by c) i from a) select max(c)::text c, count(*)::int n, '['||string_agg(j, ',' order by c)||']' d from b where s < 400000 or i = 1`);
+        if(!r||!r.n) break; const d=r.d.split(uT).join(uD); let k="$c6"; while(d.includes(k+"$")) k+="x"; k+="$";
+        await nwSql(den,`begin; set local session_replication_role = replica; insert into public.${t} overriding system value select * from json_populate_recordset(null::public.${t}, ${k}${d}${k}::json); commit;`,1); xong+=r.n; c=r.c; } }
+    const sq=await nwSql(tu,"select sequencename s, last_value v from pg_sequences where schemaname='public' and sequencename like 'chat60\\_%' and last_value is not null"); if(sq.length) await nwSql(den,sq.map(x=>`select setval('public.${x.s}'::regclass, ${x.v}) where to_regclass('public.${x.s}') is not null`).join("; "),1);
+    const tep=await nwSql(tu,"select bucket_id k, name n from storage.objects where bucket_id in ('chat60','chat60_nganh') order by 1,2"); let hong=0;
+    for(const kho of ["chat60","chat60_nganh"]){ const l=tep.filter(x=>x.k===kho).map(x=>x.n); for(let i=0;i<l.length;i+=10){ nwTien(`Đang chép tệp ${i}/${l.length}`,.9+.08*i/l.length); hong+=(await nwGoi("sb/tep/"+den,{tu:NW.dang,kho,ten:l.slice(i,i+10)},{"x-ma":nwMa[den]})).hong.length; } }
+    nwTien("Đang so lại từng bảng…",.98); const dau=(r,u)=>nwSql(r,a.map(t=>`select '${t}' t, count(*)||':'||coalesce(md5(string_agg(m,'' order by m)),'') h from (select md5(${u?`replace(x::text,'${uT}','${uD}')`:"x::text"}) m from public.${t} x) y`).join(" union all ")).then(x=>Object.fromEntries(x.map(y=>[y.t,y.h]))), [h0,h1]=await Promise.all([dau(tu,1),dau(den)]), lech=a.filter(t=>h0[t]!==h1[t]); if(lech.length) throw new Error(`Dữ liệu chưa khớp ở ${lech.slice(0,3).join(", ")}, chưa đổi`); if(hong) throw new Error(`Còn ${hong} tệp chưa chép được, chưa đổi`);
+    clearInterval(hen); await nwGoi("doi",{id,...await nwQt()}); khoaRoi=false; nwBan=""; nwXong(); }
+  catch(e){ clearInterval(hen); if(khoaRoi) try{ await nwGoi("khoa",{mo:1,...await nwQt()}); }catch(x){} nwBan=""; nwLoi=e.message+". Khách vẫn dùng database cũ."; nwPanel(); } }
+function nwXong(){ nwMo=""; baoNhe("Đã đổi, trang đang tải lại"); setTimeout(()=>location.reload(),1200); }
+document.addEventListener("click",async e=>{ const q=s=>e.target.closest(s); let t; if(!NW||nwBan||!q("#qtTai")) return;
+  if(t=q("[data-nwb]")){ const id=t.dataset.nwb; if(id===NW.dang) return baoNhe("Khách đang dùng database này, bật cái khác để đổi"); if(nwMo===id){ nwMo=""; return nwPanel(); } nwMo=id; return nwKiem(); }
+  if(q("[data-nwthem]")){ nwMo=nwMo==="them"?"":"them"; nwDa=null; nwLoi=""; return nwPanel(); }
+  if(t=q("[data-nwgo]")){ const id=t.dataset.nwgo; qiAnchor=t.closest(".ngR"); if(await xacNhan("","Gỡ khỏi danh sách",0,1)) try{ await nwGoi("go",{id}); await nwLai(); }catch(x){ baoNhe(x.message); } return; }
+  if(t=q("[data-nwpj]")){ const x=nwDa.ds.find(y=>y.ref===t.dataset.nwpj); try{ const k=await nwGoi("sb/khoa/"+x.ref,undefined,{"x-ma":nwMa[x.ref]}); await nwGoi("them",{ten:x.ten,url:x.url||`https://${x.ref}.supabase.co`,khoa:k.khoa,ref:x.ref}); nwMo=""; nwDa=null; await nwLai(); baoNhe("Đã thêm "+x.ten); }catch(y){ nwLoi=y.message; nwPanel(); } return; }
+  if(!(t=q("[data-nwv]"))) return; const v=t.dataset.nwv, i=n=>((t.closest(".nwP").querySelector(`[data-nwi="${n}"]`)||{}).value||"").trim(); nwLoi="";
+  try{ if(v==="dong"){ nwMo=""; nwDa=null; } else if(v==="kiem") return nwKiem(); else if(v==="dung") return nwDung(); else if(v==="chep") return nwChep();
+    else if(v==="tim"){ const m=i("ma"); if(/^https?:\/\//.test(m)) nwDa={url:m.replace(/\/+$/,"")}; else nwDa={ds:(await nwLuuMa(m)).filter(x=>!NW.ds.some(y=>y.ref===x.ref))}; }
+    else if(v==="luu"){ await nwGoi("them",{url:nwDa.url,ten:i("ten"),khoa:i("khoa")}); nwMo=""; nwDa=null; await nwLai(); return; }
+    else if(v==="ma"){ const xin=nwKt.xin, r=nwRef(xin==="den"?nwMo:NW.dang); await nwLuuMa(i("ma")); if(!nwMa[r]) throw new Error("Tài khoản này không giữ project "+r); nwKt.xin=""; return nwKt.roi==="dung"?nwDung():nwChep(); }
+    else if(v==="doi"){ t.disabled=true; await nwGoi("doi",{id:nwMo,...await nwQt()}); return nwXong(); } }catch(x){ nwLoi=x.message; } nwPanel(); });
+addEventListener("beforeunload",e=>{ if(nwBan) e.preventDefault(); });
+let NG=null, ngLoi="", ngHen=0; const MAC_NG=!!window.__macNguon;
+const NG_DS=[["that","Database thật"],["ao","Database ảo"]]; let ngMo=false; const ngTk=()=>(NG.tk||[]).find(x=>x.id===NG.chon)||{};
+async function taiNguon(){ if(!MAC_NG) return; clearTimeout(ngHen); try{ const r=await fetch("/nguon",{cache:"no-store"}); NG=r.ok?await r.json():null; }catch(e){ NG=null; } if(NG&&NG.loi) ngLoi=NG.loi; veTai(); if(NG&&NG.viec) ngHen=setTimeout(taiNguon,1500); }
+function veNguon(o){ if(!MAC_NG) return veNw(o); if(!NG||(khoa?!localStorage.getItem(K_THE):laPho())){ o.innerHTML=""; return; }
+  if(!o.firstChild) o.innerHTML=NG_DS.map(([k,t])=>`<div class="ngR" data-ngr="${k}"><span${k==="that"?' data-ngmo role="button" tabindex="0" aria-label="Danh sách tài khoản Supabase"':""}><b>${t}${k==="that"?'<i class="ngV"></i>':""}</b><small></small></span><button class="qBt" data-ngdb="${k}" role="switch" aria-label="${t}"><i></i><span></span></button></div>`+(k==="that"?`<div class="ngDs${ngMo?" mo":""}"><div></div></div>`:"")).join("");
+  const doi=NG.viec&&NG.viec!=="tat"?NG.viec:"", dung=doi?(doi==="ao"?"ao":"that"):NG.nguon, tk=ngTk();
+  for(const [k] of NG_DS){ const r=o.querySelector(`[data-ngr="${k}"]`), b=r.querySelector("button"), bat=dung===k;
+    r.classList.toggle("on",bat); b.classList.toggle("on",bat); b.setAttribute("aria-checked",bat); b.disabled=!!NG.viec; b.querySelector("span").textContent=bat?"Đang bật":"Đang tắt";
+    r.querySelector("small").textContent=doi&&bat?(k==="ao"?"Đang bật Docker, chờ khoảng 1 phút…":"Đang nối Supabase…"):NG.viec==="tat"&&k==="ao"?"Đang tắt Docker…":ngLoi&&k!==NG.nguon?ngLoi:k==="ao"?"Docker trên Mac":(tk.ten||"")+(tk.khach?" · khách đang dùng":""); }
+  const l=o.querySelector(".ngDs"), h=(NG.tk||[]).map(x=>{ const c=x.id===NG.chon; return `<div class="ngT${c?" on":""}"><button data-ngtk="${es(x.id)}"${c&&NG.nguon==="that"?' aria-current="true"':""}><i></i><span><b>${es(x.ten)}</b><small${x.khach?' class="kh"':""}>${x.khach?"Khách đang dùng · ":""}${x.noi?es(x.ref):"Chờ nối"}</small></span></button>${c||x.khach?"":`<button class="ngG" data-nggo="${es(x.id)}">Gỡ</button>`}</div>`; }).join("")+'<div class="ngT"><button data-ngthem><i class="cg">＋</i><span><b>Thêm tài khoản</b></span></button></div>';
+  if(!hoiMo&&l._h!==h) l.firstChild.innerHTML=l._h=h; l.classList.toggle("mo",ngMo); l.inert=!ngMo; o.querySelector("[data-ngmo]").setAttribute("aria-expanded",ngMo); }
+async function goiNguon(du){ const the=localStorage.getItem(K_THE)||"", m=khoa?"":coMk(); if(!the&&!m) return false;
+  try{ const r=await fetch("/nguon",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...du,the,p_ten:m?tenQt():"",p_pin:m?await bam(tenQt(),m):""})}), j=await r.json(); if(!r.ok) throw new Error(j.message); if(j.the) localStorage.setItem(K_THE,j.the); return true; }catch(x){ baoNhe(x.message); return false; }finally{ taiNguon(); } }
+async function doiNguon(n){ ngLoi=""; NG={...NG,viec:n,loi:""}; veTai(); await goiNguon({nguon:n}); }
+document.addEventListener("click",async e=>{ const q=s=>e.target.closest(s); if(!NG) return; let t;
+  if(q("[data-ngmo]")){ ngMo=!ngMo; veTai(); return; }
+  if(NG.viec) return;
+  if(t=q("[data-ngdb]")){ const n=t.dataset.ngdb; return n===NG.nguon?baoNhe("Đang dùng nguồn này, bật cái kia để đổi"):doiNguon(n); }
+  if(t=q("[data-ngtk]")){ const x=NG.tk.find(y=>y.id===t.dataset.ngtk); if(!x) return; if(!x.noi) return baoNhe("Tài khoản này chưa nối xong"); if(NG.nguon==="that"&&NG.chon===x.id) return; return doiNguon(x.id); }
+  if(t=q("[data-nggo]")){ const id=t.dataset.nggo; qiAnchor=t.closest(".ngT"); if(await xacNhan("","Gỡ khỏi danh sách",0,1)) await goiNguon({lenh:"go",id}); return; }
+  if(t=q("[data-ngthem]")){ qiAnchor=t.closest(".ngT"); const ten=((await nhapChu("Đặt tên cho tài khoản Supabase này","Ví dụ: tài khoản thử"))||"").trim(); if(ten&&await goiNguon({lenh:"them",ten})) baoNhe("Đã thêm, nhắn Claude nối trên Chrome"); } });
+function locNick(){ const bo=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase(), k=bo(qtTimChu.trim());
+  document.querySelectorAll("#qtNd [data-dong]").forEach(x=>{ x.style.display=!k||bo(x.dataset.dong).includes(k)?"":"none"; }); }
+/* 21/12 V408 · Boss chọn giao diện chat60: Mặc định | Apple_1 · mọi máy chat60 đổi theo */
+let GD="huawei1"; const GD_DS=[{"ma":"huawei1","ten":"60_Green","mo_ta":"mặc định · phông HarmonyOS Sans, thẻ xanh 2 phần, 5 nút neon","thu_tu":0,"khung":"moi"},{"ma":"hw60","ten":"60_HuWei","mo_ta":"kiểu HarmonyOS · theo đúng bản thiết kế Huawei, xanh Huawei","thu_tu":2,"khung":"moi"},{"ma":"black60","ten":"60_Black","mo_ta":"đen · xám · trắng · xanh K1, bố cục và hiệu ứng của 60_Green","thu_tu":2.7,"khung":"moi"}], gdTen=k=>(GD_DS.find(x=>x.ma===k)||{ten:k}).ten;   /* danh sách tự ghép từ web/giao_dien/ */
+let VB={};   /* vòng bạn bè theo từng giao diện · chưa có = bật */
+async function taiGd(){ try{ const a=await qa("chat60_cai_dat?select=khoa,gia&khoa=in.(giao_dien,vong_ban)"); const g=(a||[]).find(x=>x.khoa==="giao_dien"), b=(a||[]).find(x=>x.khoa==="vong_ban"), v0=(g&&g.gia)||"huawei1", v=GD_DS.some(x=>x.ma===v0)?v0:"huawei1", vb=(b&&b.gia)||{}; if(v!==GD||JSON.stringify(vb)!==JSON.stringify(VB)){ GD=v; VB=vb; if(!khoa&&!dangGo()) veRa(""); } }catch(e){} }
+function veGd(){ const ct=k=>{ const bat=GD===k; return `<button class="qBt${bat?" on":""}" data-gd="${k}" role="radio" aria-checked="${bat}" aria-label="Chọn giao diện ${gdTen(k)}" ><i></i><span>${bat?"Đang bật":"Đang tắt"}</span></button>`; };   /* 28/12 · Boss: công tắc chọn giao diện, bật một cái thì các cái khác tự tắt */
+  const vb=k=>k==="mac_dinh"?"":`<div class="gdVb${GD===k?" mo":""}" data-gdvb="${k}"><label><input type="checkbox" data-vb="${k}" ${VB[k]!==false?"checked":""}><span>Vòng bạn bè</span></label></div>`;   /* 29/12 · Boss: ô tích Vòng bạn bè nằm cùng hàng với công tắc, chỉ hiện ở giao diện đang bật */
+  const mau={huawei1:"#40944D",hw60:"#0A59F7",black60:"#17191B"}, gm=k=>`<i class="gdM" aria-hidden="true" style="--g:${mau[k]||"#9AA0A6"};--n:${k==="black60"?"#3A3D40":"#fff"}"></i>`;   /* hình máy nhỏ theo màu của giao diện */
+  return `<div class="qC" role="radiogroup" aria-label="Giao diện chat60"><div class="qT">🎨 Giao diện chat60</div>`+GD_DS.map(x=>`<div class="gdH${GD===x.ma?" on":""}" data-gdh="${x.ma}">${gm(x.ma)}<b>${x.ten}</b>${vb(x.ma)||`<div class="gdVb"></div>`}${ct(x.ma)}</div>`).join("")+`</div>`; }
+function gdCt(){ document.querySelectorAll("#qtBang .qBt[data-gd]").forEach(b=>{ const bat=b.dataset.gd===GD; b.classList.toggle("on",bat); b.setAttribute("aria-checked",bat); b.querySelector("span").textContent=bat?"Đang bật":"Đang tắt"; }); document.querySelectorAll("#qtBang [data-gdvb]").forEach(d=>d.classList.toggle("mo",d.dataset.gdvb===GD)); document.querySelectorAll("#qtBang [data-gdh]").forEach(d=>d.classList.toggle("on",d.dataset.gdh===GD)); }   /* đổi tại chỗ để công tắc trượt mượt */
+function veRa(loi){ const nd=g("qtNd"); if(!nd) return; khoa=false; hoiMo=false;   /* V228 · vẽ lại = hộp hỏi cũ mất → không để kẹt hoiMo */
+  const {ns,ms,nhen,ph,hen,ra}=D, nick=[...ns].reverse();   /* nick mới tạo lên đầu */
+  const may=t=>ms.filter(m=>m.ten===t), tab=(k,t)=>`<button data-tab="${k}" class="${qtTab===k?"on":""}">${t}</button>`;
+  const ic={cho:["ch","Chờ"],dang:["ch","Đang gửi"],xong:["ok","Xong"],loi:["er","Lỗi"]}, nDo="flex:1;background:#A32D2D;color:#fff;border:1px solid #A32D2D;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:600";
+  const nutMk=t=>`<button data-mk="${es(t)}" title="Đặt lại mật khẩu">↻ MK</button>`;
+  nd.innerHTML=(loi?`<div class="qC er">Lỗi tải: ${es(loi)}</div>`:"")+
+  `<div class="qC" style="border-color:#CECBF6;padding:0;overflow:hidden"><div style="display:flex;align-items:center;gap:8px;background:#EEEDFE;padding:4px 10px"><span style="width:20px;height:20px;border-radius:50%;background:#534AB7;display:inline-flex;align-items:center;justify-content:center;font-size:12px">👑</span><b style="color:#3C3489;font-size:14px">${es(D.qt&&D.qt.ten||tenQt())}</b><span style="background:#534AB7;color:#fff;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:600;letter-spacing:.3px">${D.qt&&D.qt.vai==="pho"?"Phó quản trị":"Quản trị"}</span><button data-qtmk="1" style="margin-left:auto">Đổi mật khẩu</button><button data-qtra="1">Thoát</button></div>${laPho()||MAC_THAT?"":(QT_GL?[1,2].map(m=>`<div class="qZin m${m}">${[0,1,2,3,4,5,6].map(i=>`<button data-zin="${i}" data-may="${m}" aria-label="Máy ${m} · Zin ${i}" class="${ZIN_NAY[m]===String(i)?"on":""}"${i>zinToi(m)?" hidden":""}>Zin ${i}</button>`).join("")}</div>`).join("")+`<div class="qZin tb">${TB_GIA.map((x,i)=>`<button data-tbg="${i}" title="${x}" aria-label="TB ${i} · ${x}">TB ${i}</button>`).join("")}</div>`:`<div class="qZin"><button id="qtGl" aria-label="Zin 3 · giả lập chat cho kk0000 và bb1111">Zin 3</button><span style="font-size:12px;color:#5F5E5A;line-height:1.3">máy đăng nhập kk0000 / bb1111 có ngay nhóm chat giả lập, tự nhắn qua lại · tự tắt sau 2 giờ</span></div>`)+`<div style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-top:1px solid #ECE9FB"><button id="qtReset" style="${nDo}">Del</button>${QT_GL?`<button id="qtDt" style="${nDo};background:#3B6D11;border-color:#3B6D11" title="Mac · 1.000 nick ảo tự tương tác mỗi 10 giây, 24 nhóm chat">1000 nick</button>`:""}</div><div hidden>${MAC_QT?`<button id="qtMau" style="${nDo};background:#3B6D11;border-color:#3B6D11">＋ Dữ liệu mẫu</button>`:""}</div>`}</div>`+
+  (laPho()?"":veGd())+`<div class="qTab">${tab("nick","Nick · "+nick.length)}${0?tab("phong","Phòng · "+ph.length):""}${tab("xin","Yêu cầu · "+(D.xin||[]).filter(x=>x.trang==="cho").length)}${tab("ng","Ngành · "+(D.ng||[]).filter(x=>!x.cha).length)}${0?tab("khac","Khác"):""}</div>`+
+  (qtTab==="xin"?veXin():"")+
+  (qtTab==="ng"?veNgQt():"")+
+  (qtTab==="nick"?`<div class="qC"><div class="qT">Nick và thiết bị</div>`+veCanh()+(nick.length>9?`<input id="qtTim" type="search" placeholder="Tìm nick" aria-label="Tìm nick" autocomplete="off" value="${es(qtTimChu)}">`:"")+
+    veBang("nick",nick,may,nutMk)+(nick.length?"":`<div class="qW"><span class="qM">Chưa có nick nào</span></div>`)+`</div>`:"")+
+  (qtTab==="phong"?`<div class="qC"><div class="qT">🏠 Phòng chat<span class="qM qNho">· ${ph.length?ph.length+" phòng":"chưa có"}</span></div>`+ph.map(x=>`<div class="qW"><span>${es(x.ten)} <span class="qM">· ${es(x.chu)} · ${es(String(x.ma||"").toLowerCase())} · ${x.so} người${x.khoa?" · 🔒":""}</span></span><span style="white-space:nowrap"><button class="do" data-xph="${es(x.id)}" data-xpt="${es(x.ten)}" data-xpl="xoa_chat">Xoá chat</button> <button class="do" data-xph="${es(x.id)}" data-xpt="${es(x.ten)}" data-xpl="xoa_phong">Xoá phòng</button></span></div>`).join("")+`</div>`:"")+
+  (qtTab==="khac"?   /* V228 · 5 mục từng mất nút khi tách trang */
+    `<div class="qC"><div class="qT">Hẹn giờ${hen.length?"":`<span class="qM qNho">· chưa có</span>`}<button class="qR" data-f="hen">＋ Thêm</button></div>`+
+    (moForm==="hen"?`<div class="qF"><input id="qhLuc" type="datetime-local" aria-label="Giờ gửi"><div class="qL"><select id="qhLoai" aria-label="Gửi vào đâu"><option value="chat">Đăng vào chat</option><option value="zalo">Gửi Zalo</option></select><select id="qhLap" aria-label="Lặp lại"><option value="">1 lần</option><option value="ngay">Hằng ngày</option><option value="tuan">Hằng tuần</option></select></div><input id="qhToi" placeholder="Tên Zalo người nhận, cách nhau dấu phẩy (chỉ khi gửi Zalo)"><textarea id="qhNd" placeholder="Nội dung tin"></textarea><div class="qL"><button id="qhLuu">Lưu hẹn</button><button data-f="">Huỷ</button></div></div>`:"")+
+    hen.map(h=>`<div class="qW"><span>${h.bat?"":"⏸ "}${gio(h.luc_gui)}${h.lap?" "+(h.lap==="ngay"?"hằng ngày":"hằng tuần"):""} <span class="qM">· ${h.loai==="zalo"?"Zalo":"vào chat"} · ${es(String(h.noi_dung).slice(0,40))}</span></span><button class="do" data-hx="${es(h.id)}">Xoá</button></div>`).join("")+`</div>`+
+    `<div class="qC"><div class="qT">Hàng chờ gửi Zalo${ra.length?`<button class="qR" id="qrDon">Dọn</button>`:`<span class="qM qNho">· trống</span>`}</div>`+
+    ra.map(r=>{ const k=ic[r.trang_thai]||["ch",r.trang_thai]; return `<div class="qW"><span>${es(String(r.noi_dung).slice(0,40))} <span class="qM">→ ${es(r.toi)}</span></span><span class="qP ${k[0]}" title="${es(r.ket_qua||"")}">${es(k[1])}</span></div>`; }).join("")+`</div>`+
+    `<div class="qC"><div class="qT" data-nhmo="1" style="cursor:pointer">🕷 Nhện mini<span class="qM qNho">· ${nhen?nhen.length:10}/10 bật</span><span class="qR qM">${nhMo?"▾ thu":"▸ mở"}</span></div>`+(nhMo?`<div class="qNh">`+NHEN_MUC.map(([k,t])=>`<label title="${es(t)}"><input type="checkbox" data-nh="${k}" ${!nhen||nhen.includes(k)?"checked":""}>${es(NHEN_NGAN[k-1])}</label>`).join("")+`</div>`:"")+`</div>`+
+    `<div class="qC"><div class="qW" style="border-top:none"><span>Dọn ảnh quá 60 phút</span><button id="qtDonAnh">Dọn ngay</button></div><div class="qW"><span>Quên mật khẩu Boss ở máy này</span><button id="qtQuen">Quên + khoá trang</button></div></div>`:"");
+  veTai();
+  const ti=g("qtTim"); if(ti){ ti.oninput=()=>{ qtTimChu=ti.value; locNick(); }; locNick(); }
+}
+async function bam1(e){ const sap=e.target.closest("[data-sap]"); if(sap){ const [l,k]=sap.dataset.sap.split(":"), s=qtSap[l]; if(s.k===k) s.h=-s.h; else { s.k=k; s.h=1; } veRa(""); return; } const nmo=e.target.closest("[data-nmo]"); if(nmo){ qtNickMo=qtNickMo===nmo.dataset.nmo?"":nmo.dataset.nmo; veRa(""); return; } const t=e.target.closest("button"); if(!t) return; qiAnchor=t;
+  try{
+    if(t.dataset.tab!==undefined){ qtTab=t.dataset.tab; qtSl=0; moForm=""; veRa(""); if(qtTab==="khac") await ve(); return; }
+    if(t.dataset.f!==undefined){ moForm=moForm===t.dataset.f?"":t.dataset.f; veRa(""); const f=g("qhLuc"); if(f) f.focus(); return; }
+    if((t.dataset.mk||t.dataset.xmk)&&laPho()){ const ten=t.dataset.mk||t.dataset.xmkt, h=((D.ns||[]).find(k=>k.ten===ten)||{}).ten_hien||ten;   /* 21/12 · phó: máy chủ tự tạo số, gửi thẳng cho người dùng, phó không thấy */
+      if(!await xacNhan("Đặt lại mật khẩu của "+h+"?\nSố mới gửi thẳng tới máy của người đó.","OK",0,1,1)) return;
+      await lenhQt("dat_mk_kin",{nick:ten}); await ve(); baoNhe("Đã đặt lại, số mới đã gửi cho "+h); return; }
+    if(t.dataset.mk){ const ten=t.dataset.mk, m=taoMk();
+      if(!await xacNhan("Đặt lại mật khẩu của "+ten+" thành "+m+"?\nNick đó phải nhập số này khi vào máy mới.")) return;
+      if(!await mk()) return;
+      await lenhQt("dat_mk",{nick:ten,pin:await bam(ten,m)});
+      baoNhe("✅ Mật khẩu mới của "+ten+": "+m+"\nGửi số này cho "+ten+"."); return; }
+    if(t.dataset.qtra){ xoaMk(); veKhoa(""); return; }
+    if(t.dataset.qtmk){ const m=((await nhapChu("Mật khẩu Quản trị mới (4–8 ký tự)","","",true))||"").trim(); if(!m) return;   /* chỉ đổi mật khẩu Quản trị, nick chat không đổi */
+      if(!/^\S{4,8}$/.test(m)) return baoNhe("Mật khẩu 4–8 ký tự, không dấu cách");
+      let xong; doiMk=new Promise(r=>xong=r); try{ const h=await bam(tenQt(),m), cu=coMk(); await qa("rpc/chat60_quantri",{method:"POST",body:JSON.stringify({p_ten:tenQt(),p_pin:await bam(tenQt(),cu),p_lenh:"doi_mk_qt",p_du:{pin:h}})}); luuMk(m); } finally{ doiMk=null; xong(); } baoNhe("Đã đổi mật khẩu Quản trị"); return; }
+    if(t.dataset.ra){ const ten=t.dataset.ra; if(!await xacNhan("Đẩy "+ten+" ra khỏi mọi máy?\nVào lại phải nhập mật khẩu.")) return; if(!await mk()) return;
+      await lenhQt("day_ra",{nick:ten});
+      await ve(); return; }
+    if(t.dataset.xph){ const ca=t.dataset.xpl==="xoa_phong"; if(!await xacNhan((ca?"Xoá phòng \"":"Xoá chat phòng \"")+t.dataset.xpt+"\"?\n"+(ca?"Mất phòng, mọi tin, ảnh, file":"Mất mọi tin, ảnh, file. Phòng vẫn còn")+", chủ phòng cũng không lấy lại được.",ca?"Xoá phòng":"Xoá chat")) return; const k=await rpc("chat60_phong_lenh",{p_phong:t.dataset.xph,p_lenh:t.dataset.xpl,p_du:{}}); xoaTep(k&&k.tep); await ve(); baoNhe(ca?"Đã xoá phòng "+t.dataset.xpt:"Đã xoá chat phòng "+t.dataset.xpt); return; }   /* V194 · V249 */
+    if(t.dataset.xn){ const ten=t.dataset.xn;   /* V179 · xoá nick, giữ tin nhắn cũ */
+      const th=((D.ns||[]).find(k=>k.ten===ten)||{}).ten_hien||ten; if(!await xacNhan("Xoá mọi thứ của "+th+"?", "Xoá", false, true)) return;   /* V309 · 1 hàng */
+      xoaTep(await rpc("chat60_xoa_nick",{p_nick:ten})); await ve(); baoNhe("Đã xoá nick "+th); return; }
+    if(t.id==="qhLuu"){ const luc=g("qhLuc").value, nd=(g("qhNd").value||"").trim(), loai=g("qhLoai").value, toi=(g("qhToi").value||"").split(",").map(s=>s.trim()).filter(Boolean);
+      if(!luc||!nd) return baoNhe("Chọn giờ và nhập nội dung"); if(loai==="zalo"&&!toi.length) return baoNhe("Nhập tên Zalo người nhận");
+      await lenh("hen_them",{luc_gui:new Date(luc).toISOString(),noi_dung:nd,loai,toi:loai==="zalo"?toi:[],lap:g("qhLap").value}); moForm=""; await ve(); return; }
+    if(t.dataset.hx){ if(!await xacNhan("Xoá hẹn này?")) return; await lenh("hen_xoa",{id:+t.dataset.hx}); await ve(); return; }
+    if(t.id==="qrDon"){ await lenh("ra_don",{}); await ve(); return; }
+    if(t.id==="qtMau"){ t.textContent="Đang tạo…";   /* 19/12 · chỉ trên Mac: nick mẫu (mật khẩu 1234), bạn bè, tin riêng, 2 nhóm */
+      try{ const k=await rpc("chat60_tao_mau")||{}; await ve(); baoNhe("Đã tạo "+(k.nick||0)+" nick · "+(k.tin||0)+" tin · mật khẩu 1234"); }catch(e){ baoNhe("Lỗi: "+e.message); ve(); } return; }
+    if(t.dataset.xmk){ const id=t.dataset.xmk, ten=t.dataset.xmkt, h=t.dataset.xmkh||ten, m=taoMk();   /* 20/12 · quên mật khẩu: đặt lại + nhắn luôn + xong */
+      if(!await xacNhan("Đặt lại mật khẩu của "+h+" thành "+m+" và nhắn cho người đó?","OK",0,1,1)) return; if(!await mk()) return;
+      try{ await lenhQt("dat_mk",{nick:ten,pin:await bam(ten,m)}); await rpc("chat60_xin_ma_nhan",{p_id:+id,p_nd:"Mật khẩu mới: "+m}); await rpc("chat60_xin_ma_xu",{p_id:+id,p_lenh:"dong_y",p_ma:null}); await ve(); baoNhe("Đã đặt lại và nhắn mật khẩu mới cho "+h); }catch(e){ baoNhe(e.message); } return; }
+    if(t.dataset.mokhoa){ if(!await mk()) return; try{ await lenhQt("mo_khoa",{nick:t.dataset.mokhoa}); await ve(); baoNhe("Đã mở khoá"); }catch(e){ baoNhe(e.message); } return; }
+    if(t.dataset.xemmuon){ if(!await mk()) return; try{ await lenhQt("xem_muon",{}); await ve(); }catch(e){ baoNhe(e.message); } return; }
+    if(t.dataset.xok){ await xuXin(t.dataset.xok,"dong_y"); return; }
+    if(t.dataset.xsua){ moForm="xsua"+t.dataset.xsua; veRa(""); setTimeout(()=>{ const i=g("xSuaMa"); if(i){ i.focus(); i.select(); } },30); return; }
+    if(t.dataset.xthu){ moForm="xthu"+t.dataset.xthu; veRa(""); setTimeout(()=>{ const i=g("xThuNd"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },30); return; }
+    if(t.dataset.xgui){ const i=g("xThuNd"), v=i?i.value.trim():""; if(!v){ if(i) i.focus(); return; } try{ await rpc("chat60_xin_ma_nhan",{p_id:+t.dataset.xgui,p_nd:v}); moForm=""; await ve(); baoNhe("Đã nhắn"); }catch(e){ baoNhe(e.message); } return; }
+    if(t.dataset.xhuy){ moForm=""; veRa(""); return; }
+    if(t.dataset.xluu){ const i=g("xSuaMa"); await xuXin(t.dataset.xluu,"dong_y",i?i.value.trim():""); return; }
+    if(t.dataset.xtc){ if(!await xacNhan("Từ chối yêu cầu này?","OK",0,1,1)) return; await xuXin(t.dataset.xtc,"tu_choi"); return; }
+    if(t.dataset.zin!==undefined){ const z=t.dataset.zin, may=t.dataset.may, ai=may==="2"?"v5":"k", M="Máy "+may+" về ";   /* 21/12 · Boss: Zin 0 máy mới tinh · Zin 1 vào sảnh · Zin 2 màn Chào · Zin 3 máy lạ vào nick có sẵn · Zin 4 mượn máy của người ngẫu nhiên · Zin 6 màn Chào với thẻ Bạc / thẻ Vàng */
+      if(window.parent===window){ window.open("/hai-may","_blank"); return; } let goc={}, muon={}, vao={}; const gui=x=>window.parent.postMessage({gpZin:x,may,goc,muon,vao},"*"), MAU=["k","v5"]; ZIN_NAY[may]=z; document.querySelectorAll("#qtBang .qZin.m"+may+" button").forEach(b=>{b.classList.toggle("on",b.dataset.zin===z);b.hidden=+b.dataset.zin>zinToi(may);});
+      if(z!=="0"&&!MAU.every(n=>(D.ns||[]).some(x=>x.ten===n))){ try{ await rpc("chat60_tao_mau"); await ve(); }catch(e){ baoNhe("Tạo dữ liệu mẫu lỗi: "+e.message); return; } }   /* sau Delete chưa có nick mẫu → tạo lại */
+      if(z==="0"){ try{ await rpc("chat60_zin_gia",{p_zin:"0",p_chi:ai}); }catch(e){}   /* trả hạng cũ nếu vừa ở Zin 6 */ gui("0"); baoNhe(M+"zin0 · máy mới, gõ thử tên"); return; }
+      try{ const r=await rpc("chat60_zin_gia",{p_zin:z,p_chi:ai})||{}; goc=r.goc||{}; muon=r.muon||{}; vao=r.vao||{}; }catch(e){ baoNhe("Chuẩn bị máy giả lập lỗi: "+e.message); return; }   /* mã máy gốc của 2 nick mẫu · Zin 4 thêm 2 máy mượn ngẫu nhiên */
+      if(z==="1") { try{ await rpc("chat60_bai_mau"); }catch(e){ baoNhe("Tạo bài mẫu lỗi: "+e.message); } try{ for(const n of [0,4,2]) await rpc("chat60_tb_gia",{p_so:n,p_ma:[may==="2"?"bb1111":"kk0000"]}); }catch(e){ baoNhe("Tạo thông báo mẫu lỗi: "+e.message); } }   /* 22/12 · Zin 1 có sẵn 2 thông báo để chuông nở ngang (không dùng TB 1: máy vừa đăng nhập coi tin cũ là đã đọc) */   /* 21/12 · Boss: Zin 1 có sẵn 10 bài Trang chủ (chỉ Mac) */
+      baoNhe(M+["","zin1 · đăng nhập, xem chuông","zin2 · đăng nhập rồi đăng xuất","zin3 · máy lạ đăng nhập","zin4 · mượn máy người khác","zin5 · chủ máy vào lại","zin6 · thẻ "+(may==="2"?"Vàng":"Bạc")][+z]);
+      gui(z); return; }   /* 22/12 · máy tự bấm từng bước, kể cả Đăng xuất */
+    if(t.dataset.tbg!==undefined){ const n=+t.dataset.tbg; if(window.parent===window){ window.open("/hai-may","_blank"); return; } if(t.disabled) return; t.disabled=true;   /* 22/12 · TB 0 dọn · TB 1-6 tạo thông báo thật cho nick đang mở trên 2 máy */
+      try{ const ma=await hoiMay(), co=ma.filter(Boolean); if(!co.length){ baoNhe("Chưa máy nào đăng nhập, bấm Zin 1 trước"); return; }
+        const r=await rpc("chat60_tb_gia",{p_so:n,p_ma:co})||{}; if(n===0) window.parent.postMessage({gpDocHet:1},"*");
+        baoNhe(!Object.keys(r).length?"Nick đang mở không phải nick mẫu, hoặc hết người để gửi":"TB "+n+" · "+TB_GIA[n]+(ma[0]&&ma[1]?"":ma[0]?" · chỉ máy 1, máy 2 chưa đăng nhập":" · chỉ máy 2, máy 1 chưa đăng nhập")); }
+      catch(e){ baoNhe("Lỗi: "+e.message); } finally{ t.disabled=false; } return; }
+    if(t.id==="qtDt"){ if(window.parent===window){ window.open("/hai-may","_blank"); return; } if(t.disabled) return; t.disabled=true; t.textContent="Đang tạo…";   /* 25/12 · Boss: 1000 nick = diễn tập 1.000 nick ảo + 24 nhóm (chỉ Mac), xong cho 2 máy vào Zin 3: luôn gõ mã kk0000 / bb1111 (Zin 1 sau Zin 0 sẽ tạo nick mới Bảo An…) */
+      try{ if(!["k","v5"].every(n=>(D.ns||[]).some(x=>x.ten===n))){ await rpc("chat60_tao_mau"); await ve(); }
+        const r=await rpc("chat60_dt_1000")||{}; await ve();
+        for(const m of ["1","2"]){ const z=document.querySelector('#qtBang .qZin.m'+m+' button[data-zin="3"]'); if(z){ z.hidden=false; z.click(); await new Promise(x=>setTimeout(x,400)); } }
+        baoNhe((r.moi?"Đã tạo ":"Đang chạy ")+(r.nick||0)+" nick ảo · "+(r.nhom||0)+" nhóm · vào tab Tin nhắn xem nhóm"); }
+      catch(e){ baoNhe("1000 nick lỗi: "+e.message); }
+      finally{ const n=document.getElementById("qtDt"); if(n){ n.disabled=false; n.textContent="1000 nick"; } } return; }
+    if(t.id==="qtGl"){ if(t.disabled) return; t.disabled=true; t.textContent="Đang bật…";   /* 26/12 · Boss: web thật bấm Zin 3 → máy đăng nhập kk0000 / bb1111 có ~100 bạn ảo, 10 nhóm, tin riêng, lời mời kết bạn · nhắn qua lại mỗi 30 giây · tự tắt sau 2 giờ · Del dọn sạch */
+      try{ const r=await rpc("chat60_gl_bat")||{}; await ve(); const h=r.het?new Date(r.het).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}):"";
+        baoNhe("Zin 3 · "+(r.nick||0)+" nick ảo · "+(r.nhom||0)+" nhóm · đăng nhập kk0000 hoặc bb1111 để xem"+(h?" · tự tắt lúc "+h:"")); }
+      catch(e){ baoNhe("Zin 3 lỗi: "+e.message); }
+      finally{ const n=document.getElementById("qtGl"); if(n){ n.disabled=false; n.textContent="Zin 3"; n.classList.add("on"); } } return; }
+    if(t.id==="qtReset") ZIN_NAY={1:"",2:""};
+    if(t.id==="qtXoaWeb"||t.id==="qtReset"){ const ca=t.id==="qtReset";   /* V182 · V249 · 1 hàm cho cả 2 nút */
+      if(!await (ca?(QT_GL?true:xacNhan("Xoá sạch cả web?","OK",0,1,1)):xacNhan("Xoá chat cả web?\nMất mọi tin, ảnh, file ở mọi phòng. Nick và phòng vẫn còn. Không lấy lại được.", "Xoá chat"))) return;   /* 20/12 · Boss: Xoá sạch dùng mẫu 1 hàng [Huỷ] [OK] */   /* 21/12 · Boss: bấm Delete là xoá luôn · chỉ trên Mac, web thật vẫn hỏi */ if(ca){ if(t.disabled) return; t.disabled=true; t.textContent="Đang xoá…"; setTimeout(()=>{ if(t.isConnected){ t.disabled=false; t.textContent="Del"; } },6000); }
+      const k=await rpc("chat60_xoa_web",{p_ca:ca})||{}; xoaTep(k.tep);
+      let m=null;   /* 20/12 · Boss: Delete = xoá sạch, mọi máy về M0 (không tự tạo lại dữ liệu mẫu, muốn có thì bấm Zin 1) */   /* 19/12 · Boss: Xoá sạch = xoá hết + tạo lại dữ liệu mẫu (giai đoạn dữ liệu ảo) */
+      await ve();
+      baoNhe("Đã xoá "+(k.tin||0)+" tin"+(ca?" · "+(k.nick||0)+" nick":"")+" · "+((k.tep||[]).length)+" ảnh, file"+(m?" · tạo lại "+(m.nick||0)+" nick, "+(m.tin||0)+" tin mẫu":"")); return; }
+    if(t.id==="qtDonAnh"){ t.textContent="…"; const ds=await fetch(Q.url+"/storage/v1/object/list/chat60",{method:"POST",headers:{apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":"application/json"},body:JSON.stringify({prefix:"",limit:500,offset:0})}).then(r=>r.json()).catch(()=>[]);
+      const cu=(Array.isArray(ds)?ds:[]).filter(o=>o.id&&o.created_at&&Date.now()-new Date(o.created_at)>60*60e3).map(o=>o.name);
+      if(cu.length) await fetch(Q.url+"/storage/v1/object/chat60",{method:"DELETE",headers:{apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:cu})});
+      baoNhe(cu.length?"Đã dọn "+cu.length+" ảnh":"Không có ảnh nào quá 60 phút"); await ve(); return; }
+    if(t.id==="qtQuen"){ xoaMk(); veKhoa(""); return; }
+  }catch(err){ if(/Sai mật khẩu/i.test(err.message)||!coMk()) veKhoa("Đăng nhập lại nhé"); else baoNhe("Lỗi: "+err.message); }
+}
+let hoi=null;
+function mo(){ const b=document.createElement("div"); b.id="qtBang";
+  b.innerHTML=`<div class="qH"><b>🛡 Bảng quản trị</b><a id="qtC60" href="chat60.html" aria-label="Mở chat60" title="Mở chat60"><img src="icon/icon60-180.png" alt=""></a><button id="qtLai" title="Tải lại">↻</button><button id="qtDong" title="Đóng">✕</button></div><div id="qtNd"><div class="qC qM">Đang tải…</div></div>`;
+  document.body.appendChild(b); b.addEventListener("click",bam1);
+  b.addEventListener("click",e=>{ if(e.target.closest("[data-nhmo]")){ nhMo=!nhMo; veRa(""); } });
+  b.addEventListener("click",async e=>{ const t=e.target.closest(".qBt[data-gd]"); if(!t) return; const v=t.dataset.gd, cu=GD; if(v===GD) return baoNhe("Đang dùng giao diện này, bật cái khác để đổi"); GD=v; gdCt();
+    try{ await rpc("chat60_giao_dien",{p_kieu:v}); baoNhe("Đã đổi giao diện chat60: "+gdTen(v)); }catch(err){ if(GD===v){ GD=cu; gdCt(); } baoNhe("Lỗi: "+err.message); } });
+  b.addEventListener("change",async e=>{
+    if(e.target.dataset.vb){ const o=e.target, k=o.dataset.vb, bat=o.checked, cu=VB; VB=Object.assign({},VB,{[k]:bat});
+      try{ await rpc("chat60_vong_ban",{p_gd:k,p_bat:bat}); baoNhe((bat?"Đã bật":"Đã tắt")+" vòng bạn bè ở "+gdTen(k)); }catch(err){ VB=cu; o.checked=!bat; baoNhe("Lỗi: "+err.message); } return; }
+    if(!e.target.dataset.nh) return; const bat=[...b.querySelectorAll("input[data-nh]:checked")].map(i=>+i.dataset.nh);
+    try{ await lenhQt("nhen",{bat}); }catch(err){ if(!/mật khẩu Boss/.test(err.message)) baoNhe("Lỗi: "+err.message); } ve(); });
+  g("qtDong").onclick=e=>{ e.stopPropagation(); location.href="Hoàng Boss.html"; }; g("qtLai").onclick=e=>{ e.stopPropagation(); if(khoa) return; moForm=""; ve(); };
+  taiGd(); taiNguon(); ve(); hoi=setInterval(()=>{ if(!khoa && !dangTai && !document.hidden && !dangGo() && !ngForm) ve(true); },4e3); }   /* 19/12 · 15s → 4s: Xoá sạch / Dữ liệu mẫu ở máy khác thì bảng quản trị theo kịp ngay */
+function dong(){ clearInterval(hoi); const b=g("qtBang"); if(b) b.remove(); }
+/* 21/12 · Boss: thẻ Ngành trong Quản trị */
+const KHO_NG=()=>Q.url+"/storage/v1/object/public/chat60_nganh/";
+let ngForm=null;   /* {id, cha, ten, mau, nen, anh, tep(Image), ox, oy} */
+function ngNen(m){ const h=String(m||"#2E7D3F").replace("#",""), r=parseInt(h.slice(0,2),16), g2=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16), t=x=>Math.round(x+(255-x)*.9); return "#"+[t(r),t(g2),t(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function veNgForm(){ const f=ngForm; if(!f) return "";
+  const bg=f.tep?`background-image:url('${f.tep.src}');background-position:${f.ox}% ${f.oy}%`:(f.anh?`background-image:url('${KHO_NG()+f.anh}_256.webp')`:"");
+  return `<div class="qNf" id="qNf"><div class="qNk${f.tep||f.anh?" co":""}" id="qNk" style="${bg}">Bấm để chọn ảnh</div><div class="qNr"><input type="text" id="qNten" maxlength="40" placeholder="${f.cha?"Tên ngành con":"Tên ngành"}" value="${es(f.ten||"")}" autocomplete="off">`
+    +(f.cha?"":`<label class="qNl"><input type="color" id="qNmau" value="${es(f.mau||"#2E7D3F")}">Màu chữ ngành</label>`)
+    +`<input type="file" id="qNtep" accept="image/*" hidden></div>`+(f.tep?`<div class="qNg2">Kéo ảnh trong khung để chọn phần giữ lại</div>`:"")
+    +`<div class="qNbt"><button data-ngh="1">Huỷ</button><button class="luu" data-ngl="1">${f.id?"Lưu":"Thêm"}</button></div></div>`; }
+function veNgQt(){ return veNgQt0().split("\u0000")[0]; }
+function veNgQt0(){ const ds=D.ng||[], goc=ds.filter(x=>!x.cha), con=id=>ds.filter(x=>x.cha===id);
+  const anh=g=>g.anh?`background-image:url('${KHO_NG()+g.anh}_256.webp')`:"";
+  const bat=D.ngBat!==false;
+  return `<div class="qC"><div class="qT">Ngành nghề ở trang chủ<span class="qM qNho">· ${goc.length} ngành</span><button${laPho()?" hidden":""} class="qBt${bat?" on":""}" data-ngbat="${bat?0:1}" role="switch" aria-checked="${bat}" aria-label="Bật tắt ngành nghề ở trang chủ"><i></i>${bat?"Đang bật":"Đang tắt"}</button>${bat?`<button class="qR" data-ngm="">＋ Thêm ngành</button>`:""}</div>`
+    +(bat?"":`<div class="qW"><span class="qM">Đang tắt · trang chủ không hiện mục ngành nghề. Bật lên để hiện lại như cũ.</span></div></div>`)+(bat?"":"\u0000")
+    +(ngForm&&!ngForm.id&&!ngForm.cha?veNgForm():"")
+    +goc.map(g=>`<div class="qNg${g.hien?"":" an"}" style="--n:${es(g.nen)};--c:${es(g.mau)}"><span class="qNa" style="${anh(g)}">${g.anh?"":es(g.icon||"•")}</span><span class="qNt"><b>${es(g.ten)}</b><small>${g.so_ho_so} người${g.hien?"":" · đang ẩn"} · thứ tự ${g.thu_tu}</small></span><span class="qNb"><button data-ngs="${es(g.id)}">Sửa</button><button data-ngan="${es(g.id)}">${g.hien?"Ẩn":"Hiện"}</button>${laPho()?"":`<button class="do" data-ngx="${es(g.id)}">Xoá</button>`}</span></div>`
+      +(ngForm&&ngForm.id===g.id?veNgForm():"")
+      +`<div class="qNc">`+con(g.id).map(c=>`<span class="${c.hien?"":"an"}">${es(c.ten)} · ${c.so_ho_so}<button data-ngan="${es(c.id)}" title="${c.hien?"Ẩn":"Hiện"}">${c.hien?"👁":"🚫"}</button>${laPho()?"":`<button data-ngx="${es(c.id)}" title="Xoá">✕</button>`}</span>`).join("")+`<button data-ngc="${es(g.id)}">＋ ngành con</button></div>`).join("")
+    +`</div>`; }
+async function ngAnhLen(f, slug){   /* cắt vuông theo chỗ Boss kéo → WebP 1080 + 256, JPEG 256 → kho chat60_nganh bằng vé 10 phút */
+  const v=await lenhQt("nganh_ve",{slug}), im=f.tep, s=Math.min(im.naturalWidth,im.naturalHeight), sx=(im.naturalWidth-s)*f.ox/100, sy=(im.naturalHeight-s)*f.oy/100;
+  const ve=n=>{ const c=document.createElement("canvas"); c.width=c.height=n; const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(im,sx,sy,s,s,0,0,n,n); return c; };
+  const blob=(c,t)=>new Promise(ok=>c.toBlob(ok,t,.86)), c1=ve(Math.min(1080,s)), c2=ve(256);
+  let w1=await blob(c1,"image/webp"), w2=await blob(c2,"image/webp"); const j2=await blob(c2,"image/jpeg");
+  if(!w1||w1.type!=="image/webp"){ w1=await blob(c1,"image/jpeg"); w2=j2; }   /* Safari không nén được WebP → tạm dùng JPEG */
+  for(const [ten,b] of [[v.anh+"_1080.webp",w1],[v.anh+"_256.webp",w2],[v.anh+"_256.jpg",j2]]){
+    const r=await fetch(Q.url+"/storage/v1/object/chat60_nganh/"+ten,{method:"POST",body:b,headers:{apikey:Q.key,Authorization:"Bearer "+Q.key,"Content-Type":b.type,"cache-control":"max-age=31536000"}});
+    if(!r.ok) throw new Error("Tải ảnh lỗi "+r.status); }
+  return v.anh; }
+document.addEventListener("click",async e=>{ const t=e.target.closest("[data-ngbat],[data-ngm],[data-ngs],[data-ngc],[data-ngan],[data-ngx],[data-ngh],[data-ngl],#qNk"); if(!t||!t.closest("#qtBang")) return;
+  const ds=D.ng||[], tim=id=>ds.find(x=>x.id===id)||{};
+  try{
+    if(t.dataset.ngbat!==undefined){ const bat=t.dataset.ngbat==="1"; await lenhQt("nganh_bat",{bat}); D.ngBat=bat; ngForm=null; baoNhe(bat?"Đã bật ngành nghề ở trang chủ":"Đã tắt ngành nghề ở trang chủ"); return ve(); }
+    if(t.id==="qNk"){ if(!ngForm.keo) g("qNtep").click(); ngForm.keo=false; return; }
+    if(t.dataset.ngm!==undefined){ ngForm=ngForm&&!ngForm.id&&!ngForm.cha?null:{ten:"",mau:"#2E7D3F",ox:50,oy:50}; veRa(""); return; }
+    if(t.dataset.ngs){ const g2=tim(t.dataset.ngs); ngForm=ngForm&&ngForm.id===g2.id?null:{id:g2.id,ten:g2.ten,mau:g2.mau,anh:g2.anh,ox:50,oy:50}; veRa(""); return; }
+    if(t.dataset.ngh){ ngForm=null; veRa(""); return; }
+    if(t.dataset.ngc){ const ten=((await nhapChu("Tên ngành con","Ví dụ: Nhi, Tim mạch"))||"").trim(); if(!ten) return; await lenhQt("nganh_luu",{cha:t.dataset.ngc,ten,slug:tim(t.dataset.ngc).slug+"-"+ten}); baoNhe("Đã thêm "+ten); return ve(); }
+    if(t.dataset.ngan){ const g2=tim(t.dataset.ngan); await lenhQt("nganh_luu",{id:g2.id,ten:g2.ten,hien:!g2.hien}); baoNhe((g2.hien?"Đã ẩn ":"Đã hiện ")+g2.ten); return ve(); }
+    if(t.dataset.ngx){ const g2=tim(t.dataset.ngx); if(!(await xacNhan("Xoá ngành "+g2.ten+"? Ngành còn người thì chỉ ẩn được.","Xoá"))) return; await lenhQt("nganh_xoa",{id:g2.id}); baoNhe("Đã xoá "+g2.ten); return ve(); }
+    if(t.dataset.ngl){ const f=ngForm, ten=g("qNten").value.trim(); if(!ten) return baoNhe("Nhập tên ngành"); const mau=g("qNmau")?g("qNmau").value:f.mau;
+      t.disabled=true; t.textContent="Đang lưu…";
+      let anh; if(f.tep) anh=await ngAnhLen(f, f.id?tim(f.id).slug:ten);
+      const du={ten,mau,nen:ngNen(mau)}; if(f.id) du.id=f.id; if(anh) du.anh=anh;
+      await lenhQt("nganh_luu",du); ngForm=null; baoNhe((f.id?"Đã lưu ":"Đã thêm ")+ten); return ve(); }
+  }catch(x){ baoNhe(x.message); if(t.dataset.ngl){ t.disabled=false; t.textContent="Lưu"; } } });
+document.addEventListener("change",e=>{ if(e.target.id!=="qNtep"||!ngForm) return; const fi=e.target.files&&e.target.files[0]; if(!fi) return;
+  const ten=g("qNten").value, mau=g("qNmau")?g("qNmau").value:ngForm.mau, im=new Image(); im.onload=()=>{ Object.assign(ngForm,{tep:im,ten,mau,ox:50,oy:50}); veRa(""); }; im.src=URL.createObjectURL(fi); });
+document.addEventListener("pointerdown",e=>{ const k=e.target.closest&&e.target.closest("#qNk"); if(!k||!ngForm||!ngForm.tep) return;   /* kéo để chọn phần ảnh giữ lại */
+  const x0=e.clientX, y0=e.clientY, o0=[ngForm.ox,ngForm.oy], im=ngForm.tep, s=Math.min(im.naturalWidth,im.naturalHeight), kx=im.naturalWidth>s?100/((im.naturalWidth/s-1)*k.clientWidth):0, ky=im.naturalHeight>s?100/((im.naturalHeight/s-1)*k.clientHeight):0;
+  const mv=ev=>{ const dx=ev.clientX-x0, dy=ev.clientY-y0; if(Math.abs(dx)+Math.abs(dy)>3) ngForm.keo=true; ngForm.ox=Math.max(0,Math.min(100,o0[0]-dx*kx)); ngForm.oy=Math.max(0,Math.min(100,o0[1]-dy*ky)); k.style.backgroundPosition=ngForm.ox+"% "+ngForm.oy+"%"; };
+  const up=()=>{ removeEventListener("pointermove",mv); removeEventListener("pointerup",up); }; addEventListener("pointermove",mv); addEventListener("pointerup",up); });
+mo();
+})();
+</script>
+</body>
+</html>
