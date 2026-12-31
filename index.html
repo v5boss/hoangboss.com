@@ -16,22 +16,22 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark}
 html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif}
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
-.anh{display:block;width:min(86vw,44vh,440px);width:min(86vw,44dvh,440px);height:auto;aspect-ratio:1;border-radius:50%}
-.gio{text-align:center}
-#gio{font-size:clamp(64px,21vw,96px);font-weight:200;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-h1{font-size:16px;font-weight:400;color:#B4B4B4;margin:10px 0 0;cursor:pointer}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px;padding-top:20px;border-top:1px solid #333}
-nav a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0;color:#fff;text-decoration:none;font-size:13px;border-radius:14px}
-nav img{display:block;width:62px;height:62px;border-radius:14px;transition:transform .12s}
+/* một kiểu xếp cho mọi máy (Boss 31/12): ảnh trái, giờ + icon phải · điện thoại thu nhỏ theo bề ngang */
+main{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:min(40vw,76vh) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4.6vw;row-gap:14px;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.anh{grid-row:1/-1;align-self:center;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
+.gio{grid-row:2}
+#gio{font-size:min(17.5vw,40vh);font-weight:200;line-height:1;letter-spacing:-.03em;margin-left:-.05em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(12px,3.4vw,18px);font-weight:400;color:#B4B4B4;margin:6px 0 0;cursor:pointer}
+nav{grid-row:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;padding-top:14px;border-top:1px solid #333}
+nav a{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:clamp(9px,2.7vw,13px)}
+nav img{display:block;width:100%;max-width:68px;height:auto;border-radius:22.5%;transition:transform .12s}
 nav a:active img{transform:scale(.92)}
 nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(hover:hover){nav a:hover img{transform:translateY(-3px)}}
-@media(min-width:800px) and (min-height:480px){
- main{display:grid;grid-template-columns:auto minmax(340px,400px);grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:clamp(48px,7vw,110px);row-gap:36px}
- .anh{grid-row:1/-1;align-self:center;width:min(46vw,76vh,560px)}
- .gio{grid-row:2;text-align:left}#gio{font-size:clamp(96px,11vw,136px);margin-left:-.05em}h1{font-size:18px}
- nav{grid-row:3;padding-top:28px}nav img{width:68px;height:68px;border-radius:15px}
+@media(min-width:700px){
+ main{grid-template-columns:min(44vw,76vh,560px) minmax(0,400px);justify-content:center;column-gap:clamp(40px,7vw,110px);row-gap:clamp(16px,4vh,36px)}
+ #gio{font-size:clamp(72px,min(11vw,28vh),136px)}h1{margin-top:10px}
+ nav{gap:8px;padding-top:clamp(14px,3.5vh,28px)}nav a{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){nav img{transition:none}}
 #nenKhung{position:fixed;inset:0;z-index:49;display:none}html.moKhung #nenKhung{display:block}.khung{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#000;z-index:50;display:none}.khung.on{display:block}html.moKhung,html.moKhung body{overflow:hidden}   /* 13/12 V136 */
