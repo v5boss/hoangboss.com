@@ -321,7 +321,7 @@ function ve(moi){ if(dangSua){ ve.cho=Object.assign(ve.cho||{},moi||{}); return;
   if(chonId&&!(KH[chonId]&&KH[chonId].o)) chonId=null; $("sua").disabled=!chonId; $("them").classList.toggle("tat",!chonId); $("tt").textContent=ds.length; trong26(!ds.length); reVe(); }
 function trong26(co){ let t=$("trong26"); if(!co){ if(t) t.remove(); return; } if(t) return; t=document.createElement("div"); t.id="trong26"; t.innerHTML='<p>Chưa có khách trên web.</p>'; $("khung").appendChild(t); nutNhap(t); }
 $("ds").onclick=e=>{ const td=e.target.closest("td"); if(!td||dangSua) return; const id=td.parentNode.dataset.id, bay=Date.now(), cu=$("ds").cham||{};   // 12/12 V49 · bấm 1 lần = chọn hàng · nhấp đúp (2 lần < 0,4 giây cùng ô) = sửa ô
-  const lai=id===chonId; if(lai) ttAn=cu.td===td&&bay-cu.t<400?false:!ttAn; chonHang(id); if(cu.td===td&&bay-cu.t<400){ $("ds").cham=null; if(!KHOA_WEB[td.dataset.c]) ("BFH".includes(td.dataset.c)&&matchMedia("(pointer:coarse)").matches?chonNgay:suaO)(td,id,td.dataset.c); return; } $("ds").cham={td,t:bay}; };
+  const lai=id===chonId; if(lai) ttAn=cu.td===td&&bay-cu.t<400?false:!ttAn; chonHang(id); if(cu.td===td&&bay-cu.t<400){ $("ds").cham=null; if(!KHOA_WEB[td.dataset.c]) ("BFH".includes(td.dataset.c)&&matchMedia("(pointer:coarse)").matches?chonNgay:"EJ".includes(td.dataset.c)?bangTien:suaO)(td,id,td.dataset.c); return; } $("ds").cham={td,t:bay}; };
 function suaO(td,id,c){ const o=KH[id]&&KH[id].o; if(!o) return; if(c==="J"&&soK(o)===2) return; dangSua={id,c}; const ip=document.createElement("input"); ip.className="oSua"; ip.value="BFH".includes(c)?ngayNgan(o[c]):o[c]||""; const v0=ip.value; if("EJ".includes(c)) ip.inputMode="numeric"; td.textContent=""; td.appendChild(ip); ip.focus(); ip.select();
   let xong=false; const ket=async luu=>{ if(xong) return; xong=true; let v=ip.value.trim();
     if(luu&&v!==v0){ if("EJ".includes(c)) v=v?chuTien(soTien(v)):""; else if("BFH".includes(c)){ v=ngayDu(v,c); if(v===null){ dangSua=null; ve({[id]:1}); return; } } if(c==="D"&&!v){ alert("Cần tên"); dangSua=null; ve(); return; }
@@ -329,6 +329,29 @@ function suaO(td,id,c){ const o=KH[id]&&KH[id].o; if(!o) return; if(c==="J"&&soK
       try{ await gui(id,o2); }catch(er){ alert("Lỗi: "+er.message); } }
     dangSua=null; const cho=ve.cho||{}; ve.cho=null; cho[id]=1; ve(cho); };
   ip.onkeydown=ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); ket(true); } else if(ev.key==="Escape"){ ev.preventDefault(); ket(false); } }; ip.onblur=()=>ket(true); }
+// V647 · bảng tiền như app Mac (bangTien trong GiaoDien/index.html): nhấp đúp ô tiền, lãi · nút trừ bên trái, cộng bên phải · đổi số tiền không đụng lãi tuần · Enter / ✓ = lưu, Esc / ✕ / bấm ra ngoài = huỷ
+function bangTien(td,id,c){ const o=KH[id]&&KH[id].o; if(!o) return; const co=soK(o)!==2; if(c==="J"&&!co) return;
+  const E0=soTien(o.E), J0=soTien(o.J); if(E0<0||J0<0) return suaO(td,id,c);
+  const q={E:E0,J:J0}, go={}, NAC={E:1e6,J:1e5}, CONG={E:[-5e5,-1e5,1e5,5e5],J:[-5e4,-1e4,1e4,5e4]}; let k=c;
+  dangSua={id,c}; const P=document.createElement("div"); P.id="bTien"; const hang=(x,n)=>`<label><span>${n}</span><input data-k="${x}" inputmode="numeric" maxlength="11" autocomplete="off" aria-label="${n}"></label>`;
+  P.innerHTML=`<div class="b1">${hang("E","Số tiền")}<button type="button" class="tru" data-v="x" aria-label="Huỷ">✕</button></div>`+(co?`<div class="b1">${hang("J","Lãi tuần")}<i></i></div>`:"")+`<div class="b2">${[1,2,3,4,5,6].map(n=>`<button type="button" data-v="n${n}"></button>`).join("")}</div><div class="b3">${[0,1,2,3].map(n=>`<button type="button" data-v="c${n}" class="${n<2?"tru":""}"></button>`).join("")}<button type="button" class="ok" data-v="ok" aria-label="Lưu">✓</button></div>`;
+  document.body.appendChild(P); const vv=window.visualViewport, o1=x=>P.querySelector(`input[data-k=${x}]`);
+  const cho=()=>{ const r=td.getBoundingClientRect(), t=vv?vv.offsetTop:0, day=t+(vv?vv.height:innerHeight), h=P.offsetHeight, y=r.bottom+4+h<=day-6?r.bottom+4:r.top-4-h; P.style.left=Math.max(6,Math.min(r.left,innerWidth-P.offsetWidth-6))+"px"; P.style.top=Math.max(t+6,Math.min(y,day-h-6))+"px"; };
+  const hien=()=>{ P.querySelectorAll("input").forEach(i=>{ const x=i.dataset.k; if(!go[x]) i.value=q[x]?chuTien(q[x]):""; i.parentNode.classList.toggle("on",x===k); });
+    P.querySelectorAll(".b2 button").forEach((b,i)=>{ b.textContent=k==="E"?i+1+"tr":(i+1)*100; b.classList.toggle("on",q[k]===(i+1)*NAC[k]); });
+    P.querySelectorAll(".b3 [data-v^=c]").forEach((b,i)=>{ const n=CONG[k][i]; b.textContent=(n>0?"+":"−")+Math.abs(n)/1000; }); };
+  const dat=(x,v)=>{ q[x]=Math.max(0,Math.min(99999999,v)); };
+  let xong=false; const ket=async luu=>{ if(xong) return; xong=true; document.removeEventListener("pointerdown",ngoai,true); if(vv){ vv.removeEventListener("resize",cho); vv.removeEventListener("scroll",cho); } P.remove();
+    if(luu&&(q.E!==E0||co&&q.J!==J0)){ const o2=Object.assign({},KH[id]&&KH[id].o||o); if(q.E!==E0) o2.E=q.E?chuTien(q.E):""; if(co&&q.J!==J0) o2.J=q.J?chuTien(q.J):""; try{ await gui(id,o2); }catch(er){ alert("Lỗi: "+er.message); } }
+    dangSua=null; const c2=ve.cho||{}; ve.cho=null; c2[id]=1; ve(c2); };
+  const ngoai=e=>{ if(P.contains(e.target)) return; e.preventDefault(); ket(false); };
+  P.addEventListener("mousedown",e=>{ if(e.target.closest("button")) e.preventDefault(); });
+  P.onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const v=b.dataset.v; if(v==="x") return ket(false); if(v==="ok") return ket(true); delete go.E; delete go.J; const n=+v.slice(1); dat(k,v[0]==="n"?n*NAC[k]:q[k]+CONG[k][n]); hien(); };
+  P.querySelectorAll("input").forEach(i=>{ const x=i.dataset.k; i.onfocus=()=>{ k=x; delete go.E; delete go.J; hien(); };
+    i.oninput=()=>{ const n=soTien(i.value.replace(/\D/g,"")); go[x]=1; i.value=n?chuTien(n):""; dat(x,n&&n<(x==="E"?1e5:1e4)?n*1000:n); hien(); };
+    i.onkeydown=e=>{ if(e.isComposing) return; if(e.key==="Enter"){ e.preventDefault(); ket(true); } else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); ket(false); } }; });
+  document.addEventListener("pointerdown",ngoai,true); if(vv){ vv.addEventListener("resize",cho); vv.addEventListener("scroll",cho); }
+  hien(); cho(); o1(k).focus({preventScroll:true}); o1(k).select(); }
 // V630 · gõ dd/mm → đủ năm: ngày vay / đóng lùi về năm gần nhất đã qua, ngày hẹn theo năm gần hôm nay nhất · cột hẹn nhận cả chữ thường như app · null = không hiểu, bỏ
 function ngayDu(v,c){ if(!v) return c==="H"?"":null; const m=/^(\d{1,2})[\/.\- ](\d{1,2})(?:[\/.\- ](\d{2,4}))?$/.exec(v); if(!m) return c==="H"?v:null;
   const nay=new Date(), lam=y=>new Date(y,+m[2]-1,+m[1]); let y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):nay.getFullYear(), d=lam(y); if(d.getDate()!==+m[1]||d.getMonth()!==+m[2]-1) return c==="H"?v:null;
@@ -1079,6 +1102,12 @@ const ZL=(()=>{
 </style>
 <style id="v633mk">.anSo{-webkit-text-security:disc}</style>
 <style id="v644">
+/* V647 · bảng tiền: nhấp đúp ô tiền, lãi · màu như app Mac */
+#bTien{position:fixed;z-index:60;width:252px;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #A8D5B5;font:14px -apple-system,system-ui,sans-serif;color:#111;touch-action:manipulation}
+#bTien .b1{display:flex;gap:6px}#bTien .b1>i{width:30px}#bTien label{flex:1;min-width:0;height:30px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;background:#F3FAF5;box-shadow:inset 0 0 0 1px #A8D5B5}#bTien label.on{box-shadow:inset 0 0 0 2px #14904A}#bTien label span{flex:none;color:#5F6B63;font-size:13px}
+#bTien input{flex:1;min-width:0;width:0;height:28px;margin:0;padding:0;border:0;outline:0;border-radius:0;background:transparent;box-shadow:none;color:#111;font:16px -apple-system,system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+#bTien button{height:28px;min-width:0;margin:0;padding:0;border:0;border-radius:0;font:600 13px -apple-system,system-ui,sans-serif;background:#DDF1E3;color:#14904A}#bTien button:active{filter:brightness(.87)}#bTien .b1 button{width:30px;height:30px}
+#bTien .b2{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#bTien .b2 button{background:#F0F3F1;color:#3B6D11}#bTien .b2 button.on,#bTien button.ok{background:#14904A;color:#fff}#bTien .b3{display:grid;grid-template-columns:repeat(4,1fr) 34px;gap:5px}#bTien button.tru{background:#F9DCDC;color:#C0392B}
 /* V644 · bảng tiền gộp các dây cùng khách: rộng vừa sát chữ, cỡ chữ như khung nhỏ */
 #ttBang.nhieu{width:max-content;min-width:140px;max-width:calc(100vw - 20px)}
 #ttBang .dyD{display:flex;align-items:center;gap:4px;padding:0 6px 4px;font-size:12px}#ttBang .dyD>b{margin-right:auto;font-size:13px}
