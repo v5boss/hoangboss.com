@@ -60,7 +60,13 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
     document.getElementById("gio").textContent=p(d.getHours())+":"+p(d.getMinutes()); }   // V185 · đồng hồ lớn
   ve(); setInterval(ve,5000);
   // 16/12 V168 · bấm ngày tháng = tải lại trang
-  var ng=document.getElementById("ngay"); ng.style.cursor="pointer"; ng.title="Tải lại"; ng.addEventListener("click",function(){ location.reload(); });
+  var ng=document.getElementById("ngay"); ng.style.cursor="pointer"; ng.title="Tải lại"; ng.addEventListener("click",function(){ moiNhat().then(function(){ location.reload(); }); });
+  // 31/12 · GitHub cho máy nhớ trang 10 phút: mở trang hay quay lại là so với bản trên mạng, khác thì tải lại (cách nhau ít nhất 1 phút)
+  function tai(c){ return fetch(location.href.split("#")[0],{cache:c}).then(function(r){ return r.ok?r.text():Promise.reject(); }); }
+  function moiNhat(){ return tai("reload").catch(function(){ return null; }); }
+  function soBan(){ if(dangMo) return; tai("force-cache").then(function(cu){ return moiNhat().then(function(moi){
+    var l=+sessionStorage.getItem("nhaTai")||0; if(moi&&moi!==cu&&Date.now()-l>6e4){ sessionStorage.setItem("nhaTai",Date.now()); location.reload(); } }); }).catch(function(){}); }
+  if(/^http/.test(location.protocol)){ soBan(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) soBan(); }); }
   // 13/12 V136 · remiX / videX / cameraX mở trong khung ngay trên trang chủ (không chuyển trang)
   //   → iPhone chỉ hỏi quyền camera 1 lần mỗi lần mở web; khung giữ sống (nhạc vẫn phát) khi về trang chủ
   // khung chừa tai thỏ + vạch đáy (trong khung iPhone không báo vùng an toàn) · nền 2 dải theo màu app
