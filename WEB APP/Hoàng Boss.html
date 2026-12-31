@@ -33,8 +33,9 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
  #gio{font-size:clamp(72px,min(11vw,28vh),136px)}h1{margin-top:10px}
  nav{gap:8px;padding-top:clamp(14px,3.5vh,28px)}nav a{gap:8px}
 }
-@media(prefers-reduced-motion:reduce){nav img{transition:none}}
-/* mở TCX: lớp phủ cùng màu nền trang TCX hiện dần rồi mới chuyển trang */
+@media(prefers-reduced-motion:reduce){nav img{transition:none}main{animation:none!important}}
+/* mở app: lớp phủ cùng màu nền của app đó (data-nen) hiện dần rồi mới chuyển trang · về trang chủ thì hiện dần ra */
+main{animation:hien .3s ease-out}@keyframes hien{from{opacity:0}}
 #phu{position:fixed;inset:0;z-index:60;background:#F2F8F3;opacity:0;pointer-events:none;transition:opacity .22s ease-in-out}#phu.on{opacity:1;pointer-events:auto}
 #nenKhung{position:fixed;inset:0;z-index:49;display:none}html.moKhung #nenKhung{display:block}.khung{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#000;z-index:50;display:none}.khung.on{display:block}html.moKhung,html.moKhung body{overflow:hidden}   /* 13/12 V136 */
 </style>
@@ -48,10 +49,10 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
     <h1 id="ngay">Hôm nay</h1>
   </section>
   <nav aria-label="Ứng dụng">
-    <a class="the" href="tcx.html"><img src="tcxmac-192.png" alt="">TCX</a>
-    <a class="the" target="_blank" rel="noopener" href="remix.html"><img src="remix-180.png?v=4" alt="">remiX</a>
-    <a class="the" target="_blank" rel="noopener" href="video.html"><img src="video-180.png?v=4" alt="">videX</a>
-    <a class="the" target="_blank" rel="noopener" href="camera.html"><img src="camera-180.png?v=4" alt="">cameraX</a>
+    <a class="the" data-nen="#F2F8F3" href="tcx.html"><img src="tcxmac-192.png" alt="">TCX</a>
+    <a class="the" data-nen="#111013" href="remix.html"><img src="remix-180.png?v=4" alt="">remiX</a>
+    <a class="the" data-nen="#0E1210" href="video.html"><img src="video-180.png?v=4" alt="">videX</a>
+    <a class="the" data-nen="#000000" href="camera.html"><img src="camera-180.png?v=4" alt="">cameraX</a>
   </nav>
 </main>
 <script>
@@ -70,10 +71,10 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
      tai("force-cache").then(function(cu){ return moiNhat().then(function(moi){
     var l=+sessionStorage.getItem("nhaTai")||0; if(moi&&moi!==cu&&Date.now()-l>6e4){ sessionStorage.setItem("nhaTai",Date.now()); location.reload(); } }); }).catch(function(){}); }
   if(/^http/.test(location.protocol)){ soBan(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) soBan(); }); }
-  // 31/12 · bấm TCX: phủ nền dần rồi mở, trang TCX bắt đầu đúng màu đó nên không chớp
+  // 31/12 · bấm app nào thì phủ nền của app đó dần rồi mở ngay trong tab này, trang app bắt đầu đúng màu đó nên không chớp
   var phu=document.getElementById("phu"), mauTc=document.querySelector('meta[name="theme-color"]');
-  document.querySelector('a[href="tcx.html"]').addEventListener("click",function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); if(phu.className) return;
-    var h=this.href; phu.className="on"; mauTc.content="#F2F8F3"; setTimeout(function(){ location.href=h; }, matchMedia("(prefers-reduced-motion:reduce)").matches?0:230); });
+  document.querySelectorAll("a[data-nen]").forEach(function(a){ a.addEventListener("click",function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); if(phu.className) return;
+    var m=a.dataset.nen; phu.style.background=m; phu.className="on"; mauTc.content=m; setTimeout(function(){ location.href=a.href; }, matchMedia("(prefers-reduced-motion:reduce)").matches?0:230); }); });
   addEventListener("pageshow",function(e){ if(e.persisted){ phu.className=""; mauTc.content="#000000"; } });
   // 13/12 V136 · remiX / videX / cameraX mở trong khung ngay trên trang chủ (không chuyển trang)
   //   → iPhone chỉ hỏi quyền camera 1 lần mỗi lần mở web; khung giữ sống (nhạc vẫn phát) khi về trang chủ

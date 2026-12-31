@@ -303,7 +303,9 @@ html.ip #sg{left:16px;right:134px}
 html.ip body #nutNha{right:74px;bottom:calc(16px + env(safe-area-inset-bottom))}
 html.ip:not(.land) .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 #toi{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none}
-</style>
+/* mở và rời trang êm như TCX (Boss 31/12 23:30) */
+html{background:#111013}@media(prefers-reduced-motion:no-preference){body{animation:moEm .3s ease-out}html.ve body{opacity:0;transition:opacity .2s ease-in}}@keyframes moEm{from{opacity:0}}
+</style><script>function veNhaEm(){document.documentElement.classList.add('ve');setTimeout(function(){location.href='./'},matchMedia('(prefers-reduced-motion:reduce)').matches?0:210)}addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.classList.remove('ve')})</script>
 </head>
 <body>
 <div class="top" id="top"><div class="in">
@@ -2061,7 +2063,7 @@ renderTabs(); renderList();
 function thoatHan() {
   document.getElementById('au').pause();
   if (window.top !== window) { try { parent.postMessage({tcxNha: 1}, location.origin); } catch (e) {} location.reload(); return; }
-  if (/^\/(remix|video)\/?$/.test(location.pathname)) location.href = '/'; else location.reload();
+  if (/\/(remix|video)(\.html)?\/?$/.test(location.pathname)) veNhaEm(); else location.reload();
 }
 </script>
 <button id="nutNha" type="button" aria-label="Chạy ngầm" onclick="chayNgam()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg></button>

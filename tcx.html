@@ -228,7 +228,12 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
 
   // ── nút tắt góc trên trái: đưa hết chỗ vừa sửa lên web rồi về trang chủ · chưa lên được thì ở lại, vì trang này không giữ khách trong máy
   var dangTat = false;
-  function veNha() { try { window.top.location.href = './'; } catch (e) { location.href = './'; } }
+  function veNha() {   // phủ đen dần rồi về, trang chủ nền đen nên liền một mạch
+    var w = window; try { if (window.top.document.body) w = window.top; } catch (e) {}
+    var p = w.document.createElement('div'); p.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#000;opacity:0;transition:opacity .2s ease-in'; w.document.body.appendChild(p); p.offsetWidth; p.style.opacity = 1;
+    w.addEventListener('pageshow', function (e) { if (e.persisted) p.remove(); });
+    setTimeout(function () { w.location.href = './'; }, 210);
+  }
   async function tat() {
     if (dangTat) return; dangTat = true;
     try {

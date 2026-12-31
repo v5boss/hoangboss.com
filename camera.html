@@ -70,7 +70,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #picPrev{width:89px;height:40px;border-radius:6px;background:#111 center/contain no-repeat;border:1px solid #444}
 #logoPrev{width:44px;height:44px;border-radius:50%;background:#fff center/cover;border:2px solid #fff}
 .sub{color:#999;font-size:13px}
-</style>
+/* mở và rời trang êm như TCX (Boss 31/12 23:30) */
+html{background:#000}@media(prefers-reduced-motion:no-preference){body{animation:moEm .3s ease-out}html.ve body{opacity:0;transition:opacity .2s ease-in}}@keyframes moEm{from{opacity:0}}
+</style><script>function veNhaEm(){document.documentElement.classList.add('ve');setTimeout(function(){location.href='./'},matchMedia('(prefers-reduced-motion:reduce)').matches?0:210)}addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.classList.remove('ve')})</script>
 </head>
 <body>
 <div id="app">
@@ -265,7 +267,7 @@ async function startCam(){
   doGiat();
 }
 
-const TRONG_KHUNG=window.top!==window,CO_NHA=TRONG_KHUNG||/\/camera(\.html)?$/.test(location.pathname),veNha=()=>{if(TRONG_KHUNG)parent.postMessage({tcxNha:1},location.origin);else location.href='./'};
+const TRONG_KHUNG=window.top!==window,CO_NHA=TRONG_KHUNG||/\/camera(\.html)?$/.test(location.pathname),veNha=()=>{if(TRONG_KHUNG)parent.postMessage({tcxNha:1},location.origin);else veNhaEm()};
 let geoWatch=null,tick=null;
 // iPhone không cho trang web tự đóng: tắt hẳn camera và GPS, về màn hình đầu, rồi thử đóng
 function exitApp(){
