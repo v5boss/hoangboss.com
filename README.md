@@ -22,4 +22,4 @@ TCX chỉ còn một trang tcx.html là bảng vàng (Boss 31/12). TCX trắng c
 
 Đường dẫn trong các trang phải là tương đối (tcx.html, ./), không dùng /tcx hay /. Riêng 404.html dùng đường dẫn tuyệt đối.
 
-Trang chủ dùng tông đen trắng theo ảnh đại diện Hoàng Boss (31/12); bản xanh cũ ở commit aee56ed. Icon TCX lấy từ app trên macOS (tcxmac-*.png). remiX, videX, cameraX hiện trắng đen nhờ CSS, file icon vẫn màu xanh.
+Trang chủ dùng tông đen trắng theo ảnh đại diện Hoàng Boss (31/12); bản xanh cũ ở commit aee56ed. Icon TCX lấy từ app trên macOS (tcxmac-*.png). remiX, videX, cameraX hiện trắng đen nhờ CSS, file icon vẫn màu xanh. Icon TCX ở trang chủ là tcxden-192.png (trắng đen), trong trang TCX vẫn là icon xanh macOS.
