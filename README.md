@@ -21,3 +21,5 @@ Trang chủ ở đây chỉ hiện TCX vàng, remiX, videX, cameraX. File chat60
 TCX chỉ còn một trang tcx.html là bảng vàng (Boss 31/12). TCX trắng cũ nằm ở commit 3d74497. Đừng xoá dòng `const CFG={…}` đầu tcx.html: app TCX trên Mac, Android đọc dòng đó để biết sổ khách nằm ở đâu. Link cũ tcx2.html được 404.html chuyển sang tcx.html.
 
 Đường dẫn trong các trang phải là tương đối (tcx.html, ./), không dùng /tcx hay /. Riêng 404.html dùng đường dẫn tuyệt đối.
+
+Trang chủ dùng tông đen trắng theo ảnh đại diện Hoàng Boss (31/12); bản xanh cũ ở commit aee56ed. Icon TCX lấy từ app trên macOS (tcxmac-*.png). remiX, videX, cameraX hiện trắng đen nhờ CSS, file icon vẫn màu xanh.
