@@ -2061,7 +2061,7 @@ renderTabs(); renderList();
 function thoatHan() {
   document.getElementById('au').pause();
   if (window.top !== window) { try { parent.postMessage({tcxNha: 1}, location.origin); } catch (e) {} location.reload(); return; }
-  if (/^\/(remix|video)\/?$/.test(location.pathname)) location.href = '/'; else location.reload();
+  if (/\/(remix|video)(\.html)?\/?$/.test(location.pathname)) location.href = './'; else location.reload();
 }
 </script>
 <button id="nutNha" type="button" aria-label="Chạy ngầm" onclick="chayNgam()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg></button>

@@ -3,7 +3,7 @@
 Kho này có hai bộ:
 
 - **[WEB APP](WEB%20APP)**: chép từ thư mục TCX_MaNguon/WEB APP trên Mac, ngày 31/12/2026. Tên file dễ đọc, tải về mở được ngay trên máy.
-- **Các file ở ngoài cùng**: bản đúng như trên web thật, ngày 31/12/2026, liệt kê ở bảng dưới.
+- **Các file ở ngoài cùng**: lấy từ web thật ngày 31/12/2026, đã đổi đường dẫn để chạy được tại https://v5boss.github.io/hoangbosss/ , liệt kê ở bảng dưới.
 
 | Trang | File | Web thật |
 |---|---|---|

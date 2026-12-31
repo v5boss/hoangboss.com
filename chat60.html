@@ -8,7 +8,7 @@
 <title>chat60</title>
 <!-- 18/12 V245 · icon 60 khi Thêm vào MH chính (file thật, worker trả theo đường dẫn) -->
 <meta name="apple-mobile-web-app-title" content="chat60"><meta name="mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon60-180.png?v=9"><link rel="icon" type="image/png" sizes="128x128" href="/icon60-tab.png?v=9"><link rel="manifest" href="/chat60.webmanifest?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="icon60-180.png?v=9"><link rel="icon" type="image/png" sizes="128x128" href="icon60-tab.png?v=9"><link rel="manifest" href="chat60.webmanifest?v=8">
 <script>/* 21/12 · giao diện: danh sách ghép từ web/giao_dien/ · thứ tự đọc: ?gd=<mã> (xem thử, không lưu) → c60_gd_thu → bản lưu lần trước; máy chủ báo lại sau */window.GD_DS=[{"ma":"huawei1","ten":"60_Green","mo_ta":"mặc định · phông HarmonyOS Sans, thẻ xanh 2 phần, 5 nút neon","thu_tu":0,"khung":"moi","hinh":{}},{"ma":"hw60","ten":"60_HuWei","mo_ta":"kiểu HarmonyOS · theo đúng bản thiết kế Huawei, xanh Huawei","thu_tu":2,"khung":"moi","hinh":{}},{"ma":"black60","ten":"60_Black","mo_ta":"đen · xám · trắng · xanh K1, bố cục và hiệu ứng của 60_Green","thu_tu":2.7,"khung":"moi","hinh":{}}];window.GD_BAT=function(v){var g=null,h=document.documentElement;GD_DS.forEach(function(x){if(x.ma===v)g=x});if(!g)GD_DS.forEach(function(x){if(x.ma==="huawei1")g=x});if(g&&g.khung==="moi"){h.setAttribute("data-gd",g.ma);h.setAttribute("data-kg","moi")}else{h.removeAttribute("data-gd");h.removeAttribute("data-kg");g=null}window.GD_NAY=g;return g?g.ma:"mac_dinh"};(function(){var v="";try{window.GD_XEM=new URLSearchParams(location.search).get("gd")||localStorage.getItem("c60_gd_thu")||"";v=GD_XEM||localStorage.getItem("c60_giaodien")}catch(e){}GD_BAT(v)})()</script>
 <style>
 /* 29/12 · Boss: tắt thanh cuộn toàn bộ web, vẫn cuộn bình thường */*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
@@ -2598,7 +2598,7 @@ html :is(#tpTc,#vtTc) .bai .bGo button{background:var(--m,var(--nut))!important;
 <!-- 17/12 V194 · Sảnh phòng chat + bảng phòng -->
 <div id="sanh" hidden><div class="sIn">   <!-- 17/12 V234 · mẫu 3 trắng tối giản: 1 thẻ · ‹ nick giữa ⋯ / MK · mã máy · Đăng xuất / Tạo phòng · mã | Vào -->
   <div class="sKhoi">
-    <div class="sDai"><img id="sLg" src="/icon60-180.png?v=9" alt=""><b id="sTd">chat60</b><p id="sMo">60s là chat được với mọi người</p><b id="sTen" hidden></b><button id="sTim" aria-label="Tìm bạn bằng mã" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="tbvC" aria-label="Thông báo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg><i hidden></i></button></div>
+    <div class="sDai"><img id="sLg" src="icon60-180.png?v=9" alt=""><b id="sTd">chat60</b><p id="sMo">60s là chat được với mọi người</p><b id="sTen" hidden></b><button id="sTim" aria-label="Tìm bạn bằng mã" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="tbvC" aria-label="Thông báo"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg><i hidden></i></button></div>
     <div id="tbvS"><div><div class="c"></div></div></div>   <!-- 21/12 · sổ thông báo -->
   </div>
   <!-- 22/12 · Boss chốt mẫu C: thẻ của mình + ô tìm bạn, đứng đúng chỗ thẻ zin0/zin2 -->
@@ -2633,8 +2633,8 @@ html :is(#tpTc,#vtTc) .bai .bGo button{background:var(--m,var(--nut))!important;
   <div id="layKq"></div>
 </div></div>
 <div id="vao" hidden><div class="vWrap"><div class="vHero">
-  <div class="sDai vDai"><a href="/quantri" aria-label="Trang chủ">‹</a><b>chat60</b><span class="vPhai"><button id="vGd" hidden aria-label="Sáng/Tối" title="Sáng/Tối">🌙</button></span></div>   <!-- 18/12 V288 · 🌙 rồi nút đăng xuất đỏ ngoài cùng phải (chỉ khi máy nhớ nick) -->   <!-- 18/12 V260 · thanh tiêu đề chung M1–M4 -->
-  <div class="vLogo"><img src="/icon60-180.png?v=9" alt="" onerror="this.replaceWith('💬')"></div>
+  <div class="sDai vDai"><a href="quantri.html" aria-label="Trang chủ">‹</a><b>chat60</b><span class="vPhai"><button id="vGd" hidden aria-label="Sáng/Tối" title="Sáng/Tối">🌙</button></span></div>   <!-- 18/12 V288 · 🌙 rồi nút đăng xuất đỏ ngoài cùng phải (chỉ khi máy nhớ nick) -->   <!-- 18/12 V260 · thanh tiêu đề chung M1–M4 -->
+  <div class="vLogo"><img src="icon60-180.png?v=9" alt="" onerror="this.replaceWith('💬')"></div>
   <h1 id="vTieu">chat60</h1>
   <p id="vMo">60s là chat được với mọi người</p>
   </div>
@@ -4090,7 +4090,7 @@ $('zlDs').onclick = async e => {
   } catch (err) { bao('Lỗi: ' + err.message); }
 };
 $('cZl').onclick = () => moZl(null);
-$('cQt').onclick = () => { location.href = '/quantri'; };   // V178
+$('cQt').onclick = () => { location.href = 'quantri.html'; };   // V178
 $('zlDong').onclick = () => { $('zl').hidden = true; };
 $('zlTai').onclick = veZl;
 // V172 · icon 🕷 cạnh ⚙ (chỉ nick boss) → bảng 9 trò
@@ -4418,7 +4418,7 @@ $('cMkDoi').onclick = async () => {   // 17/12 V195 · tự đổi mật khẩu 
 };
 $('cXuat').onclick = async () => {
   if (!toi) return;
-  if (BIMAT) { BIMAT = null; const bm = $('biMat'); if (bm) bm.remove(); location.href = '/quantri'; return; }   // V200
+  if (BIMAT) { BIMAT = null; const bm = $('biMat'); if (bm) bm.remove(); location.href = 'quantri.html'; return; }   // V200
   try { if (NOI_BO) { const row = await layNguoi(toi.ten); if (row) await suaNguoi(toi.ten, {may: (row.may || []).filter(x => x !== MAY)}); } else if (VE) await rpc60('chat60_toi_sua', {p_ve: VE, p_du: {ra: true}}); } catch (e) {}   // V253
   VE = null; ls.set(K_VE, null);
   soMay(toi.ten, false);
@@ -4459,14 +4459,14 @@ async function vipVao(nick) {
     if (!k || !k.ten) throw new Error('Không vào được');
     BIMAT = k.h || ''; rowToi = {ten: k.ten, mau: null, mot_may: false}; toi = {ten: k.ten, mau: null, mot_may: false};
     PHONG = 'chung'; PH = null; TV = null; veBangBiMat(); moSanh();
-  } catch (e) { alert('Lỗi: ' + boLoi(e)); location.href = '/quantri'; }
+  } catch (e) { alert('Lỗi: ' + boLoi(e)); location.href = 'quantri.html'; }
 }
 function veBangBiMat() {
   if ($('biMat')) return;
   const b = document.createElement('div'); b.id = 'biMat';
   b.innerHTML = '👁 Đang xem bí mật: <b>' + esc(toi.ten) + '</b> <button id="biThoat">Thoát</button>';
   document.body.appendChild(b);
-  $('biThoat').onclick = () => { BIMAT = null; location.href = '/quantri'; };
+  $('biThoat').onclick = () => { BIMAT = null; location.href = 'quantri.html'; };
 }
 // ---------- 18/12 V244 · pc: vé = mã máy, mỗi máy vào 1 lần · rời quá 30 phút = hết vé · Boss ra vào tự do ----------
 let hopXong = null;

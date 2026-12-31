@@ -641,7 +641,7 @@ const IC={gear:SVGI('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 
   trang:SVGI('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'), wifi:SVGI('<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M4 3l16 18"/>')};
 (()=>{ const k=document.createElement("span"); k.id="khay"; document.querySelector("#app header").appendChild(k);
   [["nutSet",IC.bolt,"Lệnh cho Lap"],["doiMk",IC.gear,"Cài đặt"],["ra",IC.power,"Thoát"]].forEach(([id,svg,t])=>{ const b=$(id); b.innerHTML=svg; b.title=t; b.className="kh"; k.appendChild(b); });
-  const ra=$("ra"); ra.title="Về trang chủ"; ra.onclick=()=>{ location.href="/"; }; })();   // 13/12 V133 · ⏻ = về trang chủ (không đăng xuất)
+  const ra=$("ra"); ra.title="Về trang chủ"; ra.onclick=()=>{ location.href="./"; }; })();   // 13/12 V133 · ⏻ = về trang chủ (không đăng xuất)
 // ── 12/12 V62 · Ghi chú vào khay · mọi hộp mở cùng góc trên-phải (như ⚡) · mỗi lúc 1 hộp · nút đang mở hộp tô nền
 function datGoc(el){ const hd=document.querySelector("#app header"); el.style.top=((hd?hd.getBoundingClientRect().bottom:46)+6)+"px"; el.style.right="10px"; el.style.left="auto"; }   // V130 · cách mép phải 10 (canvas)
 function dongHop(){ const mb=$("mayBang"); if(mb){ const d=$("mayDong"); if(d) d.click(); else mb.remove(); } const rh=$("hopRe"); if(rh) rh.remove(); const c=$("caiDat"); if(c) c.remove(); const l=$("hopLenh"); if(l){ l.remove(); clearInterval(lenhHoi); } }

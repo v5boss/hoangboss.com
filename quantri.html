@@ -6,7 +6,7 @@
 <title>Quản trị chat60</title>
 <!-- 18/12 V251 · icon khiên khi Thêm vào MH chính -->
 <meta name="apple-mobile-web-app-title" content="Quản trị"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F6F7F9">
-<link rel="apple-touch-icon" sizes="180x180" href="/khien-180.png"><link rel="icon" type="image/png" sizes="128x128" href="/khien-tab.png"><link rel="manifest" href="/quantri.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="khien-180.png"><link rel="icon" type="image/png" sizes="128x128" href="khien-tab.png"><link rel="manifest" href="quantri.webmanifest">
 <style>
 /* 29/12 · Boss: tắt thanh cuộn toàn bộ web, vẫn cuộn bình thường */*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 html,body{margin:0;background:#F6F7F9;-webkit-text-size-adjust:100%}
@@ -491,7 +491,7 @@ async function bam1(e){ const sap=e.target.closest("[data-sap]"); if(sap){ const
 }
 let hoi=null;
 function mo(){ const b=document.createElement("div"); b.id="qtBang";
-  b.innerHTML=`<div class="qH"><b>🛡 Bảng quản trị</b><a id="qtC60" href="/chat60" aria-label="Mở chat60" title="Mở chat60"><img src="/icon60-180.png?v=9" alt=""></a><button id="qtLai" title="Tải lại">↻</button><button id="qtDong" title="Đóng">✕</button></div><div id="qtNd"><div class="qC qM">Đang tải…</div></div>`;
+  b.innerHTML=`<div class="qH"><b>🛡 Bảng quản trị</b><a id="qtC60" href="chat60.html" aria-label="Mở chat60" title="Mở chat60"><img src="icon60-180.png?v=9" alt=""></a><button id="qtLai" title="Tải lại">↻</button><button id="qtDong" title="Đóng">✕</button></div><div id="qtNd"><div class="qC qM">Đang tải…</div></div>`;
   document.body.appendChild(b); b.addEventListener("click",bam1);
   b.addEventListener("click",e=>{ if(e.target.closest("[data-nhmo]")){ nhMo=!nhMo; veRa(""); } });
   b.addEventListener("click",async e=>{ const t=e.target.closest(".qBt[data-gd]"); if(!t) return; const v=t.dataset.gd, cu=GD; if(v===GD) return baoNhe("Đang dùng giao diện này, bật cái khác để đổi"); GD=v; gdCt();
@@ -501,7 +501,7 @@ function mo(){ const b=document.createElement("div"); b.id="qtBang";
       try{ await rpc("chat60_vong_ban",{p_gd:k,p_bat:bat}); baoNhe((bat?"Đã bật":"Đã tắt")+" vòng bạn bè ở "+gdTen(k)); }catch(err){ VB=cu; o.checked=!bat; baoNhe("Lỗi: "+err.message); } return; }
     if(!e.target.dataset.nh) return; const bat=[...b.querySelectorAll("input[data-nh]:checked")].map(i=>+i.dataset.nh);
     try{ await lenhQt("nhen",{bat}); }catch(err){ if(!/mật khẩu Boss/.test(err.message)) baoNhe("Lỗi: "+err.message); } ve(); });
-  g("qtDong").onclick=e=>{ e.stopPropagation(); location.href="/"; }; g("qtLai").onclick=e=>{ e.stopPropagation(); if(khoa) return; moForm=""; ve(); };
+  g("qtDong").onclick=e=>{ e.stopPropagation(); location.href="./"; }; g("qtLai").onclick=e=>{ e.stopPropagation(); if(khoa) return; moForm=""; ve(); };
   taiGd(); taiNguon(); ve(); hoi=setInterval(()=>{ if(!khoa && !dangTai && !document.hidden && !dangGo() && !ngForm) ve(true); },4e3); }   /* 19/12 · 15s → 4s: Xoá sạch / Dữ liệu mẫu ở máy khác thì bảng quản trị theo kịp ngay */
 function dong(){ clearInterval(hoi); const b=g("qtBang"); if(b) b.remove(); }
 /* 21/12 · Boss: thẻ Ngành trong Quản trị */
