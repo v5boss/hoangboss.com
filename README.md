@@ -18,4 +18,6 @@ Kho này có hai bộ:
 
 Các file .png là icon, .webmanifest là file cài đặt khi thêm vào Màn hình chính.
 
+Icon remiX, videX, cameraX trong kho này màu xanh K1 (`#2F8F42`). Web thật trên Cloudflare vẫn dùng icon vàng. Bản vàng cũ nằm ở commit 83f7516.
+
 Web thật chạy trên Cloudflare, đóng gói từ thư mục TCX_MaNguon trên Mac. Sửa file trong kho này không làm web thật đổi theo.
