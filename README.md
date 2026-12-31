@@ -5,11 +5,10 @@
 | Trang | File | Link |
 |---|---|---|
 | Trang chủ Hoàng Boss | [index.html](index.html) | https://hoangboss.com/ |
-| TCX vàng | [tcx2.html](tcx2.html) | https://hoangboss.com/tcx2.html |
+| TCX (bảng vàng) | [tcx.html](tcx.html) | https://hoangboss.com/tcx.html |
 | remiX | [remix.html](remix.html) | https://hoangboss.com/remix.html |
 | videX | [video.html](video.html) | https://hoangboss.com/video.html |
 | cameraX | [camera.html](camera.html) | https://hoangboss.com/camera.html |
-| TCX trắng (không hiện ở trang chủ) | [tcx.html](tcx.html) | https://hoangboss.com/tcx.html |
 
 Bản sao để cất, không phải nơi chính: chat60.html, quantri.html, và thư mục [WEB APP](WEB%20APP) chép từ TCX_MaNguon/WEB APP trên Mac ngày 31/12/2026.
 
@@ -17,6 +16,8 @@ Các file .png là icon, .webmanifest là file cài đặt khi thêm vào Màn h
 
 Icon remiX, videX, cameraX trong kho này màu xanh K1 (`#2F8F42`). Web thật trên Cloudflare vẫn dùng icon vàng. Bản vàng cũ nằm ở commit 83f7516.
 
-Trang chủ ở đây chỉ hiện TCX vàng, remiX, videX, cameraX. File chat60, Quản trị, TCX trắng vẫn còn; đừng xoá tcx.html vì TCX vàng lấy địa chỉ database từ trang đó.
+Trang chủ ở đây chỉ hiện TCX vàng, remiX, videX, cameraX. File chat60, Quản trị vẫn còn.
 
-Đường dẫn trong các trang phải là tương đối (tcx2.html, ./), không dùng /tcx2 hay /.
+TCX chỉ còn một trang tcx.html là bảng vàng (Boss 31/12). TCX trắng cũ nằm ở commit 3d74497. Đừng xoá dòng `const CFG={…}` đầu tcx.html: app TCX trên Mac, Android đọc dòng đó để biết sổ khách nằm ở đâu. Link cũ tcx2.html được 404.html chuyển sang tcx.html.
+
+Đường dẫn trong các trang phải là tương đối (tcx.html, ./), không dùng /tcx hay /. Riêng 404.html dùng đường dẫn tuyệt đối.
