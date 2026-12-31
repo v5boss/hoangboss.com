@@ -34,11 +34,13 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
  nav{gap:8px;padding-top:clamp(14px,3.5vh,28px)}nav a{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){nav img{transition:none}}
+/* mở TCX: lớp phủ cùng màu nền trang TCX hiện dần rồi mới chuyển trang */
+#phu{position:fixed;inset:0;z-index:60;background:#F2F8F3;opacity:0;pointer-events:none;transition:opacity .22s ease-in-out}#phu.on{opacity:1;pointer-events:auto}
 #nenKhung{position:fixed;inset:0;z-index:49;display:none}html.moKhung #nenKhung{display:block}.khung{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#000;z-index:50;display:none}.khung.on{display:block}html.moKhung,html.moKhung body{overflow:hidden}   /* 13/12 V136 */
 </style>
 </head>
 <body>
-<div id="nenKhung"></div>
+<div id="nenKhung"></div><div id="phu"></div>
 <main>
   <img class="anh" src="boss-512.png" width="512" height="512" alt="Hoàng Boss">
   <section class="gio">
@@ -68,6 +70,11 @@ nav a:focus-visible,h1:focus-visible{outline:2px solid #fff;outline-offset:4px}
      tai("force-cache").then(function(cu){ return moiNhat().then(function(moi){
     var l=+sessionStorage.getItem("nhaTai")||0; if(moi&&moi!==cu&&Date.now()-l>6e4){ sessionStorage.setItem("nhaTai",Date.now()); location.reload(); } }); }).catch(function(){}); }
   if(/^http/.test(location.protocol)){ soBan(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) soBan(); }); }
+  // 31/12 · bấm TCX: phủ nền dần rồi mở, trang TCX bắt đầu đúng màu đó nên không chớp
+  var phu=document.getElementById("phu"), mauTc=document.querySelector('meta[name="theme-color"]');
+  document.querySelector('a[href="tcx.html"]').addEventListener("click",function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); if(phu.className) return;
+    var h=this.href; phu.className="on"; mauTc.content="#F2F8F3"; setTimeout(function(){ location.href=h; }, matchMedia("(prefers-reduced-motion:reduce)").matches?0:230); });
+  addEventListener("pageshow",function(e){ if(e.persisted){ phu.className=""; mauTc.content="#000000"; } });
   // 13/12 V136 · remiX / videX / cameraX mở trong khung ngay trên trang chủ (không chuyển trang)
   //   → iPhone chỉ hỏi quyền camera 1 lần mỗi lần mở web; khung giữ sống (nhạc vẫn phát) khi về trang chủ
   // khung chừa tai thỏ + vạch đáy (trong khung iPhone không báo vùng an toàn) · nền 2 dải theo màu app
