@@ -979,6 +979,9 @@ body,.k,.n,.nut,.lk,.muc,.tim,.duoi,.bao,.bao button,.pop,.pop .t,.pop .p,.pop i
 .luoi{grid-template-columns:var(--so) var(--b) var(--c) var(--d) var(--e) var(--a) var(--f) var(--g) var(--h) var(--i)}
 .o1>div{grid-template-columns:var(--b) var(--c) var(--d) 1fr var(--a)}.o1 .d1{grid-template-columns:1fr var(--e) var(--a)}.o1 .d10{grid-template-columns:1fr auto}
 .o1 .tu{border-left:1px solid #A6D5AE}
+/* khu 1 theo màu loại khách: K2 xanh dương, K3 đỏ, K4 xám (Boss 01/01), ảnh cam 1 cũng vậy · K1, hàng vàng, K5, K6 giữ xanh lá */
+.k2x{--m1:#4368C8;--m2:#2A4796;--ml:#B4C3EA;--mn:#D5DFF7;--mc:#14234F;--mt:#3559B5}.k3x{--m1:#DB4A46;--m2:#AE2826;--ml:#EDB9B7;--mn:#FADAD8;--mc:#4F1413;--mt:#D23B38}.k4x{--m1:#8A8D90;--m2:#5E6164;--ml:#C9CCCF;--mn:#E4E6E8;--mc:#25282B;--mt:#777A7D}
+.o1.km span{border-color:var(--ml)}.o1.km .d1,.o1.km .d10{background:linear-gradient(var(--m1),var(--m2))}.o1.km .d2{background:var(--mn);color:var(--mc)}.o1.km .tu{border-left-color:var(--ml)}:is(.app,#anh) .o1.km>div:not(.d1):not(.d2):not(.d10) .tu{background:var(--mt);color:#fff}.o1.km .d2 .tu{background:var(--mn)}.o1.km .d2 .zk.zki{background:linear-gradient(var(--m1),var(--m2))}
 .hepa .cuon tbody td[data-c=A]{font-size:0!important;padding:0}
 .o1 [data-z]:hover{cursor:default}
 :is(.than,#anh) .o1 .d1{grid-template-columns:1fr}.o1 .d1 b{flex:none}.than .o1 .d1 span,#anh .o1 .d1 span{padding:0 2px}.o1 .d1 i{margin-left:0;text-align:left;color:#FFE680}.o1 .d1 u{flex:none;align-self:center;width:1px;height:14px;margin:0 6px 0 2px;background:#fff;opacity:.75;font-size:0}
@@ -1562,7 +1565,7 @@ function veThe(){var r=R(st.chon),k1='',k2='',tg=0,tl=0;
  daHien=soDay(l.length);for(i=0;i<Math.max(6,daHien);i++){var q=l[i];if(!q){k2+='<div class="v"><span></span><span></span><span></span></div><div class="l"><span></span><span></span><span></span></div>';continue}
   var m=moc(q),v=lai(q),n=ds.indexOf(q);tg+=q.E;tl+=v;
   k2+='<div class="v"><span>'+ng(q.F)+'</span><span>vay</span><span data-z="t'+q.id+'" title="Nhấp đúp để tới hàng '+(n<0?'của dây này':n+HD)+'">'+tien(q.E)+'</span></div><div class="l"><span>'+(m?ng(s(m)):doc(q.F)>NAY?'ck sớm':'')+'</span><span>'+(m?cach(doc(q.F),m)+'N':'')+'</span><span data-z="l'+q.id+'"'+(LT[q.id]!=null?' title="Lãi đang nhập tay"':'')+'><b>'+tien(v)+'</b></span></div>';}
- $('khu1').innerHTML='<div class="o1">'+k1+'</div>';
+ $('khu1').innerHTML='<div class="o1'+({K2:' km k2x',K3:' km k3x',K4:' km k4x'}[loai(r)]||'')+'">'+k1+'</div>';
  var du=l.slice(daHien),dg=0,dl=0;du.forEach(function(q){dg+=q.E;dl+=lai(q)});tg+=dg;tl+=dl;
  if(du.length)k2+='<div class="v du"'+(du.length?' title="Gốc '+tien(dg)+' · lãi '+tien(dl)+' · đã cộng vào Tổng"':'')+'><span>'+(du.length?'+'+du.length+' dây':'')+'</span><span>'+(du.length?'lãi':'')+'</span><span>'+(du.length?tien(dl):'')+'</span></div>';
  var tK2=(st.het===r.id&&l[0]||r).D;      // bung đủ dây thì tên khu 2 là tên dây đầu tiên (Boss 29/12)
@@ -1963,8 +1966,8 @@ function mangCam3(r){var h=$('h11').getBoundingClientRect(),u=$('cuon').getBound
  return{thieu:thieu||K.length>1,m:K.map(function(a){return{x:x0,y:a[0],w:x1-x0,h:a[1]-a[0]}})}}
 // 📷 1 dừng ở mép trên hàng 15: không chụp ghi chú dưới và số điện thoại (Boss 27/12)
 var MEP1=6;
-// 📷 1 có 2 lối chụp: vừa đủ = tới hàng cuối có dữ liệu (cột D có chữ, khách K2 là kỳ có tiền) + 1 hàng · chụp hết = tới hàng 14 · trả về số hàng giữ lại
-function hangVua(n){var L=n.children,c=2,i;for(i=2;i<L.length&&!L[i].classList.contains('d10');i++){var g=L[i].classList.contains('gop'),e=L[i].querySelector('.e'),m=g&&L[i].querySelector('[data-s]');if(e&&e.textContent.trim()||m&&m.textContent.trim())c=i+1}return Math.min(c+1,14)}
+// 📷 1 có 2 lối chụp: vừa đủ = tới hàng cuối có dữ liệu (cột D có chữ, khách K2 là kỳ có tiền) + 2 hàng · chụp hết = tới hàng 14 · trả về số hàng giữ lại
+function hangVua(n){var L=n.children,c=2,i;for(i=2;i<L.length&&!L[i].classList.contains('d10');i++){var g=L[i].classList.contains('gop'),e=L[i].querySelector('.e'),m=g&&L[i].querySelector('[data-s]');if(e&&e.textContent.trim()||m&&m.textContent.trim())c=i+1}return Math.min(c+2,14)}
 function chonChup(el,ten){var r=R(st.chon),n=$('khu1').firstChild;if(!r||dangChup1)return;var o=ten&&document.querySelector(O_TEN[1]);
  mo(o||el,[['vua','Chụp vừa đủ'],['het','Chụp hết']].map(function(x){return'<button data-v="'+x[0]+'">'+x[1]+'</button>'}).join(''),function(v){boKhungChup();tat();chup(el,1,v==='vua');if(ten&&dangChup1)chupTen=1},'chonC');
  // rê vào lối nào thì khung trắng ôm đúng phần sẽ chụp
