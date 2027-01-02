@@ -151,7 +151,7 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
   // Chi tiêu, Nhịn ăn: gói riêng trong tcx_web, luật ghép ở v5.soVao · chỉ tải gói nào số v đã đổi
   var soV = {}, soLoi = 0;
   async function soLuot() {
-    if (!window.v5 || !v5.soVao) return;
+    if (!window.v5 || !v5.soVao || !window.__docXong()) return;
     var a = await api('tcx_web?id=gte.2600&id=lte.9912&select=id,v') || [], moi = a.filter(function (x) { return soV[x.id] !== so(x.v); }), l = [], i;
     if (moi.length) { var b = await api('tcx_web?id=in.(' + moi.map(function (x) { return x.id; }).join(',') + ')&select=id,goi,v') || []; for (i = 0; i < b.length; i++) { var g = JSON.parse(await mo(b[i].goi, khoa)); if (g && g.o === b[i].id) { l.push(g); } } }
     var gui = v5.soVao(l); (b || []).forEach(function (x) { soV[x.id] = so(x.v); });
@@ -2749,8 +2749,8 @@ function ctLuu(){soDanh();luu()}
 //   hai máy cùng ghi thì giữ cả hai · cùng sửa một món thì bên sửa sau thắng · đã xoá thì không sống lại · món giả có 'g' ở ô thứ tư thì không bao giờ gửi
 var SOCH={web:{},nho:{},dem:0};
 function soMa(){SOCH.dem=(SOCH.dem+1)%46656;return Date.now().toString(36)+('00'+SOCH.dem.toString(36)).slice(-3)+Math.random().toString(36).slice(2,6)}
-function soDanh(){var kho=ctKho();Object.keys(kho).forEach(function(k){if(!Array.isArray(kho[k]))return;kho[k].forEach(function(x){if(x[3]==='g')return;if(!x[4]){x[3]=0;x[4]=soMa();x[5]=Date.now()}var c=JSON.stringify([x[0],x[1],+x[2]||0]),n=SOCH.nho[x[4]];if(n!=null&&n!==c)x[5]=Math.max(Date.now(),(+x[5]||0)+1);SOCH.nho[x[4]]=c})});
- var n=nhin(),c=(+n.an||0)+'|'+(+n.muc||8),d=CAI.nhinD;if(!Array.isArray(d))CAI.nhinD=[c,+n.an||0];else if(d[0]!==c)CAI.nhinD=[c,Math.max(Date.now(),(+d[1]||0)+1)]}
+function soDanh(){var kho=ctKho(),cap=0;Object.keys(kho).forEach(function(k){if(!Array.isArray(kho[k]))return;kho[k].forEach(function(x){if(x[3]==='g')return;if(!x[4]){x[3]=0;x[4]=soMa();x[5]=Date.now();cap=1}var c=JSON.stringify([x[0],x[1],+x[2]||0]),n=SOCH.nho[x[4]];if(n!=null&&n!==c)x[5]=Math.max(Date.now(),(+x[5]||0)+1);SOCH.nho[x[4]]=c})});
+ var n=nhin(),c=(+n.an||0)+'|'+(+n.muc||8),d=CAI.nhinD;if(!Array.isArray(d))CAI.nhinD=[c,+n.an||0];else if(d[0]!==c)CAI.nhinD=[c,Math.max(Date.now(),(+d[1]||0)+1)];if(cap){SOCH.cap=1;luu()}}   // mã mới cấp phải xuống máy trước khi gửi, kẻo đóng trang giữa chừng thì món thành hai
 function soXoa(k,x){if(!x[4]||x[3]==='g')return;if(!CAI.chiXoa||typeof CAI.chiXoa!=='object')CAI.chiXoa={};var t=k.slice(0,7);(CAI.chiXoa[t]||(CAI.chiXoa[t]={}))[x[4]]=Date.now()}
 function soSo(t){return+(t.slice(2,4)+t.slice(5,7))}
 function soGoi(g){var x=g.xoa||{},m={},o={};Object.keys(x).sort().forEach(function(i){o[i]=x[i]});(g.mon||[]).forEach(function(d){var c=m[d[4]];if(!o[d[4]]&&(!c||d[5]>c[5]||d[5]===c[5]&&JSON.stringify(d)>JSON.stringify(c)))m[d[4]]=d});
@@ -2769,7 +2769,7 @@ function soVao(l){if(!docXong)return[];(l||[]).forEach(function(g){if(g&&g.o)SOC
  Object.keys(ids).forEach(function(i){var a=o[i]||{o:+i,mon:[],xoa:{}},b=soGoi(SOCH.web[i]||{o:+i}),t=soTron(a,b),c=JSON.stringify(t);if(c!==JSON.stringify(b))gui.push(t);if(c!==JSON.stringify(a)&&!ban){soGhi(i,t);doi=1}});
  if(w&&(+w.luc||0)>d[1]){var n=nhin();n.an=+w.an||0;n.muc=+w.muc||8;CAI.nhinD=[n.an+'|'+n.muc,+w.luc];NA.cu=null;doi=2}
  else if(d[1]>0&&(!w||d[1]>(+w.luc||0)))gui.push({o:2600,an:+nhin().an||0,muc:+nhin().muc||8,luc:d[1]});
- if(doi){luu();veSo();ctSoTren();if(CT)ctVe();if(doi===2&&bang&&TO===1)naThay()}return gui}
+ if(doi){luu();veSo();ctSoTren();if(CT)ctVe();if(doi===2&&bang&&TO===1)naThay()}if(SOCH.cap){SOCH.cap=0;luuNgay()}return gui}
 // gửi xong các gói trên
 function soXong(l){l.forEach(function(g){SOCH.web[g.o]=g})}
 function ctSoTren(){var t=tien(ctTong(ctK(new Date())));$('bChi').title='Chi tiêu hôm nay: '+t;return t}
