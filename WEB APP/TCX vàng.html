@@ -103,7 +103,7 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
   }
   function matNhieu(n, tong) { return n > 10 && n * 5 > tong; }
   function bao(t, c) { var cu = TT.tt; TT.tt = t; TT.chu = c || ''; if ((t === 'loi' || t === 'dung') && cu !== t && xong1 && window.v5 && (t === 'dung' || conCho())) v5.bao(t === 'dung' ? c + ', đang dừng. Bấm ⋯, chọn Đồng bộ' : 'Chưa lưu được lên web, đang thử lại'); }
-  function conCho() { return Object.keys(dau).some(function (id) { return dau[id].thay !== dau[id].goc; }); }
+  function conCho() { return Object.keys(dau).some(function (id) { return dau[id].thay !== dau[id].goc; }) || !!(window.v5 && v5.soVao && v5.soVao([]).length); }
   async function motLuot() {
     ghiThay(await layGan(), Date.now());
     var ds = await taiHet('nguon=eq.tcx&v=gt.' + Math.max(0, vCu - 6e5)), xa = [], hong = 0, i;   // nhìn lại 10 phút: máy khác đồng hồ chậm vẫn không sót
@@ -148,10 +148,22 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
     xoa.forEach(function (id) { if (dau[id] && dau[id].thay == null) delete dau[id]; });
     vCu = Math.max(vMax, g.length ? v2 : 0); return null;
   }
+  // Chi tiêu, Nhịn ăn: gói riêng trong tcx_web, luật ghép ở v5.soVao · chỉ tải gói nào số v đã đổi
+  var soV = {}, soLoi = 0;
+  async function soLuot() {
+    if (!window.v5 || !v5.soVao) return;
+    var a = await api('tcx_web?id=gte.2600&id=lte.9912&select=id,v') || [], moi = a.filter(function (x) { return soV[x.id] !== so(x.v); }), l = [], i;
+    if (moi.length) { var b = await api('tcx_web?id=in.(' + moi.map(function (x) { return x.id; }).join(',') + ')&select=id,goi,v') || []; for (i = 0; i < b.length; i++) { var g = JSON.parse(await mo(b[i].goi, khoa)); if (g && g.o === b[i].id) { l.push(g); } } }
+    var gui = v5.soVao(l); (b || []).forEach(function (x) { soV[x.id] = so(x.v); });
+    if (!gui.length) return;
+    var v = {}, t = []; a.concat(b || []).forEach(function (x) { v[x.id] = Math.max(v[x.id] || 0, so(x.v)); });
+    for (i = 0; i < gui.length; i++) t.push({ id: gui[i].o, goi: await dong(JSON.stringify(gui[i]), khoa), v: Math.max(Date.now(), (v[gui[i].o] || 0) + 1) + Math.floor(Math.random() * 500) });
+    await api('tcx_web', 'POST', t); v5.soXong(gui); t.forEach(function (x) { delete soV[x.id]; });   // lượt sau đọc lại chính gói này: máy kia ghi đè cùng lúc thì thấy ngay
+  }
   async function luot() {
     if (dang) { can = true; return; } if (!khoa) return; dang = true;
-    try { var c = await motLuot(); if (c) bao('dung', c); else { TT.luc = Date.now(); bao('on'); } }
-    catch (e) { bao('loi', e instanceof TypeError ? 'Chưa nối được mạng' : e.message); if (!xong1) throw e; }
+    try { var c = await motLuot(); try { await soLuot(); } catch (e) { soLoi = 1; if (!c) throw Loi('Chi tiêu, Nhịn ăn chưa lên web: ' + (e instanceof TypeError ? 'chưa nối được mạng' : e.message)); } soLoi = 0; if (c) bao('dung', c); else { TT.luc = Date.now(); bao('on'); } }
+    catch (e) { bao('loi', e instanceof TypeError ? 'Chưa nối được mạng' : e.message); if (!xong1 && !soLoi) throw e; }
     finally { dang = false; if (can) { can = false; doiRoi(); } }
   }
   function doiRoi() { if (!xong1) return; clearTimeout(henGui); henGui = setTimeout(luot, 1000); }
@@ -2730,7 +2742,36 @@ function ctTien(v){if(/^\s*\d{5,}\s*$/.test(v))return+v;v=String(v).toLowerCase(
 // tiền là cụm số ở cuối dòng, hoặc ở đầu dòng khi có k / tr · "2 ly cà phê" thì số 2 vẫn là tên
 function ctTach(t){t=t.trim().replace(/\s+/g,' ');var S='\\d[\\d.,]*(?:\\s?(?:k|ngàn|nghìn|đ|đồng|vnđ|vnd)|\\s?tr(?:iệu)?\\s?\\d*)',m=new RegExp('^(?:(.*)\\s)?('+S+'|\\d[\\d.,]*)$','i').exec(t),n;if(m)n=[m[1]||'',m[2]];else if(m=new RegExp('^('+S+')\\s(.+)$','i').exec(t))n=[m[2],m[1]];else n=[t,''];n[0]=n[0].replace(/[\s:=,–-]+$/,'');return[n[0]?n[0].charAt(0).toUpperCase()+n[0].slice(1):'Chi',ctTien(n[1].replace(/triệu/i,'tr'))]}
 function ctNgay(k){var a=k.split('-'),d=new Date(+a[0],a[1]-1,+a[2]);return['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+' '+p2(+a[2])+'/'+a[1]+(Math.abs(Date.now()-d)>300*864e5?'/'+a[0].slice(2):'')}
-function ctLuu(){luu()}
+function ctLuu(){soDanh();luu()}
+// ── sổ Chi tiêu, Nhịn ăn đi chung các máy (Boss 02/01 20:39): mọi luật ghép nằm ở đây, Mac và web dùng y một bản
+//   món = [giờ, tên, tiền, 0, mã, mốc sửa ms] · đã xoá: CAI.chiXoa['2027-01'] = {mã: mốc} · nhịn ăn: CAI.nhinD = ['an|muc', mốc sửa]
+//   gói trên web (bảng tcx_web, khoá như sổ khách): 2600 = nhịn ăn {o:2600,an,muc,luc} · NNTT (2701 = 01/2027) = chi tiêu {o,mon:[[ngày,giờ,tên,tiền,mã,mốc]],xoa:{mã:mốc}}
+//   hai máy cùng ghi thì giữ cả hai · cùng sửa một món thì bên sửa sau thắng · đã xoá thì không sống lại · món giả có 'g' ở ô thứ tư thì không bao giờ gửi
+var SOCH={web:{},nho:{},dem:0};
+function soMa(){SOCH.dem=(SOCH.dem+1)%46656;return Date.now().toString(36)+('00'+SOCH.dem.toString(36)).slice(-3)+Math.random().toString(36).slice(2,6)}
+function soDanh(){var kho=ctKho();Object.keys(kho).forEach(function(k){if(!Array.isArray(kho[k]))return;kho[k].forEach(function(x){if(x[3]==='g')return;if(!x[4]){x[3]=0;x[4]=soMa();x[5]=Date.now()}var c=JSON.stringify([x[0],x[1],+x[2]||0]),n=SOCH.nho[x[4]];if(n!=null&&n!==c)x[5]=Math.max(Date.now(),(+x[5]||0)+1);SOCH.nho[x[4]]=c})});
+ var n=nhin(),c=(+n.an||0)+'|'+(+n.muc||8),d=CAI.nhinD;if(!Array.isArray(d))CAI.nhinD=[c,+n.an||0];else if(d[0]!==c)CAI.nhinD=[c,Math.max(Date.now(),(+d[1]||0)+1)]}
+function soXoa(k,x){if(!x[4]||x[3]==='g')return;if(!CAI.chiXoa||typeof CAI.chiXoa!=='object')CAI.chiXoa={};var t=k.slice(0,7);(CAI.chiXoa[t]||(CAI.chiXoa[t]={}))[x[4]]=Date.now()}
+function soSo(t){return+(t.slice(2,4)+t.slice(5,7))}
+function soGoi(g){var x=g.xoa||{},m={},o={};Object.keys(x).sort().forEach(function(i){o[i]=x[i]});(g.mon||[]).forEach(function(d){var c=m[d[4]];if(!o[d[4]]&&(!c||d[5]>c[5]||d[5]===c[5]&&JSON.stringify(d)>JSON.stringify(c)))m[d[4]]=d});
+ return{o:g.o,mon:Object.keys(m).map(function(i){return m[i]}).sort(function(a,b){for(var i of[0,1,4])if(a[i]!==b[i])return a[i]>b[i]?1:-1;return 0}),xoa:o}}
+function soTron(a,b){var x=Object.assign({},a.xoa);Object.keys(b.xoa||{}).forEach(function(i){x[i]=Math.max(x[i]||0,b.xoa[i])});return soGoi({o:a.o,mon:(a.mon||[]).concat(b.mon||[]),xoa:x})}
+function soCuaMay(){soDanh();var o={},kho=ctKho(),x=CAI.chiXoa||{};function g(t){var i=soSo(t);return o[i]||(o[i]={o:i,mon:[],xoa:{}})}
+ Object.keys(kho).forEach(function(k){if(!/^20\d\d-\d\d-\d\d$/.test(k))return;kho[k].forEach(function(m){if(m[3]!=='g')g(k).mon.push([k,m[0],m[1],+m[2]||0,m[4],+m[5]||0])})});
+ Object.keys(x).forEach(function(t){if(/^20\d\d-\d\d$/.test(t)&&Object.keys(x[t]).length)Object.assign(g(t).xoa,x[t])});Object.keys(o).forEach(function(i){o[i]=soGoi(o[i])});return o}
+function soBan(){var a=document.activeElement;return!docXong||typeof dangTruot!=='undefined'&&!!dangTruot||!!(CT&&a&&CT.contains(a)&&a.tagName==='INPUT'&&!a.closest('.gh'))}
+function soGhi(i,g){var t='20'+String(i).slice(0,2)+'-'+String(i).slice(2),kho=ctKho(),cu={};Object.keys(kho).forEach(function(k){if(k.slice(0,7)!==t)return;var gi=[];kho[k].forEach(function(m){if(m[3]==='g')gi.push(m);else cu[m[4]]=m});if(gi.length)kho[k]=gi;else delete kho[k]});if(CAI.chi!==kho)CAI.chi=kho;
+ g.mon.forEach(function(d){var m=cu[d[4]]||[];m[0]=d[1];m[1]=d[2];m[2]=d[3];m[3]=0;m[4]=d[4];m[5]=d[5];SOCH.nho[d[4]]=JSON.stringify([d[1],d[2],+d[3]||0]);(kho[d[0]]||(kho[d[0]]=[])).push(m)});Object.keys(kho).forEach(function(k){if(k.slice(0,7)===t)kho[k].sort(function(a,b){return a[0]>b[0]?1:b[0]>a[0]?-1:0})});
+ if(Object.keys(g.xoa).length){if(!CAI.chiXoa||typeof CAI.chiXoa!=='object')CAI.chiXoa={};CAI.chiXoa[t]=Object.assign({},g.xoa)}}
+// nhận các gói vừa tải (đã mở khoá), ghép vào máy này, trả về các gói cần gửi lên · máy đang gõ dở thì chưa vẽ, lượt sau làm
+function soVao(l){if(!docXong)return[];(l||[]).forEach(function(g){if(g&&g.o)SOCH.web[g.o]=g});var ban=soBan(),o=soCuaMay(),gui=[],doi=0,w=SOCH.web[2600],d=CAI.nhinD,ids={};
+ Object.keys(o).concat(Object.keys(SOCH.web)).forEach(function(i){if(+i!==2600)ids[i]=1});
+ Object.keys(ids).forEach(function(i){var a=o[i]||{o:+i,mon:[],xoa:{}},b=soGoi(SOCH.web[i]||{o:+i}),t=soTron(a,b),c=JSON.stringify(t);if(c!==JSON.stringify(b))gui.push(t);if(c!==JSON.stringify(a)&&!ban){soGhi(i,t);doi=1}});
+ if(w&&(+w.luc||0)>d[1]){var n=nhin();n.an=+w.an||0;n.muc=+w.muc||8;CAI.nhinD=[n.an+'|'+n.muc,+w.luc];NA.cu=null;doi=2}
+ else if(d[1]>0&&(!w||d[1]>(+w.luc||0)))gui.push({o:2600,an:+nhin().an||0,muc:+nhin().muc||8,luc:d[1]});
+ if(doi){luu();veSo();ctSoTren();if(CT)ctVe();if(doi===2&&bang&&TO===1)naThay()}return gui}
+// gửi xong các gói trên
+function soXong(l){l.forEach(function(g){SOCH.web[g.o]=g})}
 function ctSoTren(){var t=tien(ctTong(ctK(new Date())));$('bChi').title='Chi tiêu hôm nay: '+t;return t}
 // gợi ý: gom món đã ghi theo tên không dấu, giá lấy lần gần nhất, hay ghi đứng trước · mỗi chữ đang gõ phải là đầu một chữ trong tên
 function ctKd(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim()}
@@ -2739,14 +2780,14 @@ function ctGia(t){var q=ctKd(t).split(/\s+/).filter(Boolean),kho=ctKho(),A={},B=
 function ctGon(g){return g<1e6&&g%100===0?String(g/1000).replace('.',',')+'k':tien(g)}
 function ctGio(t){var m=/^(\d{1,2})(?:\s*[:h.,]\s*(\d{1,2})?|(\d\d))?$/i.exec(String(t).trim());if(!m)return'';var g=+m[1],f=+(m[2]||m[3]||0);return 24>g&&60>f?p2(g)+':'+p2(f):''}
 function ctHang(h,k){var l=(ctKho()[k]||[]).slice();if(!ctXep)l.reverse();l.forEach(function(x,i){var d=el('div','mn'),a=el('input','ten'),b=el('input','gia');var bo=el('button','bo');bo.type='button';bo.title='Xoá '+x[1];bo.setAttribute('aria-label','Xoá '+x[1]);bo.textContent='✕';bo.tabIndex=-1;bo.addEventListener('mousedown',function(e){e.preventDefault();var o=document.activeElement;if(CT&&CT.contains(o))o.blur()});bo.onclick=function(){if(400>Date.now()-(ctVe.xoa||0))return;ctVe.xoa=Date.now();bot();ctVe()};var c=el('input','gio');c.value=x[0];c.maxLength=5;c.spellcheck=false;c.autocomplete='off';c.setAttribute('aria-label','Giờ '+x[1]);d.appendChild(c);a.value=a.title=x[1];a.maxLength=80;a.setAttribute('aria-label','Tên món');b.value=x[2]?tien(x[2]):'';b.placeholder='0';b.setAttribute('aria-label','Số tiền '+x[1]);[a,b].forEach(function(o){o.spellcheck=false;o.autocomplete='off'});
-  function bot(){var c=CAI.chi&&CAI.chi[k],j=c?c.indexOf(x):-1;if(j===-1)return;c.splice(j,1);if(!c.length)delete CAI.chi[k];ctLuu();}
+  function bot(){var c=CAI.chi&&CAI.chi[k],j=c?c.indexOf(x):-1;if(j===-1)return;soXoa(k,x);c.splice(j,1);if(!c.length)delete CAI.chi[k];ctLuu();}
   a.addEventListener('blur',function(){var v=a.value.trim();if(v===x[1]){a.value=v;return}if((CAI.chi&&CAI.chi[k]||[]).indexOf(x)===-1)return;if(!v){a.value=x[1];return}x[1]=v;ctLuu();a.title=v;ctVe(1)});
   c.addEventListener('focus',function(){setTimeout(function(){if(document.activeElement===c)c.select()},0)});
   c.addEventListener('blur',function(){var v=ctGio(c.value),l=CAI.chi&&CAI.chi[k];if(!v||v===x[0]||!l||l.indexOf(x)===-1){c.value=x[0];return}x[0]=v;l.sort(function(m,n){return m[0]>n[0]?1:n[0]>m[0]?-1:0});ctLuu();ctVe(1)});
   b.addEventListener('focus',function(){setTimeout(function(){if(document.activeElement===b)b.select()},0)});
   b.addEventListener('blur',function(){var v=b.value.trim()?ctTien(b.value):0;if(v!==x[2]&&(!b.value.trim()||/\d/.test(b.value))){x[2]=v;ctLuu()}ctVe(1)});
   d.appendChild(a);d.appendChild(b);d.appendChild(bo);h.appendChild(d)});}
-function ctVe(cham){ctSoTren();if(!CT)return;
+function ctVe(cham){ctSoTren();if(!CT)return;if(docXong)soDanh();
  // vừa rời một ô để sang ô khác trong bảng: chờ con trỏ yên chỗ rồi mới vẽ, không cướp ô đang gõ
  if(cham){clearTimeout(ctVe.hg);ctVe.hg=setTimeout(function(){var a=document.activeElement;if(CT&&CT.contains(a)&&a.matches('.mn input')){ctSoLai();return}ctVe()},160);return}
  var nay=ctK(new Date()),kho=ctKho(),cu=CT.querySelector('.gh input'),go=cu?cu.value:'',co=cu&&document.activeElement===cu,cuon=CT.scrollTop,cuC=(CT.querySelector('.cu')||{}).scrollTop||0;CT.textContent='';CT.style.minHeight='';CT.dataset.nay=nay;
@@ -2868,7 +2909,7 @@ function nhip(){if(!docXong)return;var a=document.activeElement,go=a&&/INPUT|TEX
  var d=s(NAY);if(THAT&&new Date().getHours()>=12&&CAI.nhen12!==d){CAI.nhen12=d;luu();thaTo()}}
 setInterval(nhip,30000);addEventListener('focus',nhip);
 var chamCuoi=0;['mousedown','mousemove','keydown','wheel'].forEach(function(k){addEventListener(k,function(){chamCuoi=Date.now()},{capture:true,passive:true})});
-window.__docXong=function(){return docXong};window.v5={quayCo:quayCo,nhoCoKeo:nhoCoKeo,gopTron:gopTron,dong1:function(){var r=R(st.chon),c;if(!r||kn(r)>3&&!laK0(r)||!doc(r.F))return null;c=r.F;dong7(r);return r.F===c?0:{ten:r.D,tu:ng(c),toi:ng(r.F)}},khop:function(f){if(docXong&&f(CAI)){xepCot();datCot();veH11();vuaO();luu()}},hepO:function(){var o={};'bcdeafgh'.split('').forEach(function(k){k=k.toUpperCase();o[k]=minC(k)});return o},toiHen:toiHen,nhip:nhip,webNhan:webNhan,tuZalo:tuZalo,nickMa:nickMa,soiDay:soiDay,hepNhat:hepNhat,mo:mo,tat:tat,tatMenu:function(){if(pop&&pop.tu&&!pop.chon)tat()},toan:datToan,ranh:function(){var a=document.activeElement;return !(a&&/INPUT|TEXTAREA/.test(a.tagName))&&!dangGo()&&!pop&&!veH&&!dangTruot&&!$('anh')&&Date.now()-chamCuoi>2000},hoanTac:function(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)||dangGo())document.execCommand('undo');else quay()},luuGap:function(){var a=document.activeElement;if(a&&a.classList&&a.classList.contains('sua'))a.blur();clearTimeout(hgLuu);return docXong&&soSua?goiFile():''},tim:moTim,bao:function(t){/^Đã/.test(t)?bao():canBao(t)}};
+window.__docXong=function(){return docXong};window.v5={soVao:soVao,soXong:soXong,quayCo:quayCo,nhoCoKeo:nhoCoKeo,gopTron:gopTron,dong1:function(){var r=R(st.chon),c;if(!r||kn(r)>3&&!laK0(r)||!doc(r.F))return null;c=r.F;dong7(r);return r.F===c?0:{ten:r.D,tu:ng(c),toi:ng(r.F)}},khop:function(f){if(docXong&&f(CAI)){xepCot();datCot();veH11();vuaO();luu()}},hepO:function(){var o={};'bcdeafgh'.split('').forEach(function(k){k=k.toUpperCase();o[k]=minC(k)});return o},toiHen:toiHen,nhip:nhip,webNhan:webNhan,tuZalo:tuZalo,nickMa:nickMa,soiDay:soiDay,hepNhat:hepNhat,mo:mo,tat:tat,tatMenu:function(){if(pop&&pop.tu&&!pop.chon)tat()},toan:datToan,ranh:function(){var a=document.activeElement;return !(a&&/INPUT|TEXTAREA/.test(a.tagName))&&!dangGo()&&!pop&&!veH&&!dangTruot&&!$('anh')&&Date.now()-chamCuoi>2000},hoanTac:function(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)||dangGo())document.execCommand('undo');else quay()},luuGap:function(){var a=document.activeElement;if(a&&a.classList&&a.classList.contains('sua'))a.blur();clearTimeout(hgLuu);return docXong&&soSua?goiFile():''},tim:moTim,bao:function(t){/^Đã/.test(t)?bao():canBao(t)}};
 ['khu','h11'].forEach(function(k){new ResizeObserver(mocDuoi).observe($(k))});
 if(THAT){document.documentElement.classList.add('that');
  document.querySelector('.tt').addEventListener('mousedown',function(e){if(e.button||e.target.closest('button,input'))return;goi(e.detail===2?'phong':'keo')});
