@@ -195,7 +195,7 @@ body:not(.playing) .eq i{animation-play-state:paused;height:40%}
 .cfm .mks b{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 4px}
 .cfm .mkc{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
 .cfm .mkc.fr{grid-template-columns:1fr 1fr}
-.cfm .mkc.ov,.cfm .mkc.ln{grid-template-columns:repeat(4,1fr)}
+.cfm .mkc.ov,.cfm .mkc.ef,.cfm .mkc.ln{grid-template-columns:repeat(4,1fr)}
 .cfm .mkc button.dim{opacity:.35}
 .cfm .mkcut{margin:-1px 0 8px}
 .cfm .mkcut[hidden]{display:none}
@@ -277,11 +277,11 @@ body:not(.playing) .eq i{animation-play-state:paused;height:40%}
 @media(prefers-reduced-motion:reduce){.mn,.mn.mo{transition:none}}
 .dmenu button.hoi{color:#ff6b60}
 /* Hàng trên: âm lượng + chạy ngầm. Hàng dưới: độ sáng + thoát hẳn */
-.th{position:fixed;left:16px;right:76px;z-index:8;height:48px;display:flex;align-items:center;gap:10px;padding:0 16px 0 14px;border-radius:24px;background:var(--panel);border:1.5px solid #30d158;box-shadow:0 0 8px #30d15866,0 4px 14px #000a;color:#30d158}
-.th svg{flex:none;width:22px;height:22px}
-.th input{flex:1;min-width:0;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none;outline-offset:-6px}
-.th input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#30d158 var(--p,0%),#ffffff2e var(--p,0%))}
-.th input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#30d158;border:0}
+.thk{position:fixed;left:16px;right:76px;z-index:8;height:48px;display:flex;align-items:center;gap:10px;padding:0 16px 0 14px;border-radius:24px;background:var(--panel);border:1.5px solid #30d158;box-shadow:0 0 8px #30d15866,0 4px 14px #000a;color:#30d158}
+.thk svg{flex:none;width:22px;height:22px}
+.thk input{flex:1;min-width:0;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none;outline-offset:-6px}
+.thk input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#30d158 var(--p,0%),#ffffff2e var(--p,0%))}
+.thk input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#30d158;border:0}
 #am,body #nutNha{bottom:calc(74px + env(safe-area-inset-bottom))}
 #sg,#nutThoat{bottom:calc(16px + env(safe-area-inset-bottom))}
 #nutThoat{position:fixed;right:16px;z-index:8;width:48px;height:48px;border-radius:50%;background:var(--panel);border:1.5px solid #ff453a;color:#ff453a;display:grid;place-items:center;padding:0;box-shadow:0 0 8px #ff453a66,0 4px 14px #000a;cursor:pointer}
@@ -296,7 +296,7 @@ body #nutNha{right:calc(50% + 6px)}
 #sg{left:calc(50% + 6px)}
 html:not(.land) .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
-html.land .th,html.pip .th,html.land #nutThoat,html.pip #nutThoat{display:none}
+html.land .thk,html.pip .thk,html.land #nutThoat,html.pip #nutThoat{display:none}
 /* iPhone không cho trang web chỉnh âm lượng: bỏ thanh loa, dồn thành một hàng */
 html.ip #am{display:none!important}
 html.ip #sg{left:16px;right:134px}
@@ -870,7 +870,7 @@ const mp4Name = t => t.title + (VIDEO_EXT.test(t.ext) ? ' (đen)' : '') + '.mp4'
 const mp4s = new Map();                 // key bài → {blob, out, info} (video chưa lưu)
 // ov: hình trên nền 0 = không · 1 Vạch mốc · 2 Cột sóng · 3 Vòng tròn · 4 Dây sóng
 // hiệu ứng: beat = Đập (nhún + lóe đỏ) · ripple = Sóng (vòng lan) · rgb = Màu (chữ tách lớp); pos: top/mid/bot
-const mkOpt = Object.assign({frame: 'story', ov: 1, beat: false, ripple: false, col: '#30d158', pos: 'mid', tr: 'slide', len: 30, sec: 5}, (() => {
+const mkOpt = Object.assign({frame: 'story', ov: 1, beat: false, ripple: false, mo: false, col: '#30d158', pos: 'mid', tr: 'slide', len: 30, sec: 5}, (() => {
   try { const o = JSON.parse(localStorage.getItem('rx_mk') || '{}'); if (o.ov === undefined && 'marks' in o) o.ov = o.marks ? 1 : 0; delete o.marks; return o; } catch (e) { return {}; }
 })());
 mkOpt.pos = 'mid'; delete mkOpt.rgb;                      // hiệu ứng luôn nằm giữa clip; bỏ hiệu ứng tách lớp cũ
@@ -928,7 +928,7 @@ function showStart(t) {
   const d = mkPop(`<h3 class="mkh">Chuyển sang MP4</h3>
     <div class="mks"><div class="mkc fr"><button data-f="story">▯ Dọc 9:16</button><button data-f="wide">▭ Ngang 16:9</button></div>
       <b>HIỆU ỨNG TRÊN CLIP</b><div class="mkc ov tight"><button data-v="1">Clock</button><button data-v="2">Beat1</button><button data-v="3">Beat2</button><button data-v="4">Line</button></div>
-      <div class="mkc ef tight"><button data-e="beat">Đập</button><button data-e="ripple">Sóng</button><button class="mcol"><i></i>Màu</button></div>
+      <div class="mkc ef tight"><button data-e="beat">Đập</button><button data-e="ripple">Sóng</button><button data-e="mo">Mơ</button><button class="mcol"><i></i>Màu</button></div>
       <div class="sw">${MK_COLS.map(([n, c]) => `<button data-c="${c}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('')}</div>
       <b class="nh">NHẠC: ${esc(t.name)}</b><div class="mkc ln"><button data-l="15">15s</button><button data-l="30">30s</button><button data-l="45">45s</button><button data-l="0">Cả bài</button></div>
       <div class="mkcut"><div class="ct"><b>Đoạn nhạc</b><span class="cr">đang đọc sóng nhạc…</span><button class="cp">▶</button></div><canvas class="wv"></canvas></div></div>
@@ -1206,12 +1206,12 @@ function bgList(W, H) {
   ims.forEach(im => withImg(im, () => { if (!im.tf || im.tf.frame !== mkOpt.frame) im.tf = fitTf(mkOpt.frame, 'fill'); }));
   return {
     length: ims.length,
-    lay(i) {
-      let c = giu.get(i);
+    lay(n) {
+      const i = mkOpt.mo ? 'm' + n : n; let c = giu.get(i);          // bật Mơ: ảnh được phủ lớp mềm sẵn một lần
       if (c) giu.delete(i);
       else {
         if (giu.size >= max) { const k = giu.keys().next().value; freeCv(giu.get(k)); giu.delete(k); }   // bỏ khung lâu không dùng nhất
-        c = withImg(ims[i], () => bgCanvas(W, H));
+        c = withImg(ims[n], () => bgCanvas(W, H)); if (mkOpt.mo) moSoft(c);
       }
       giu.set(i, c); return c;
     },
@@ -1425,7 +1425,7 @@ function drawText(g, W, H, text) {
 /* ---- Cảnh mỗi khung: nền (+đập nhịp) · chữ đỏ · hình trên nền (1 Vạch mốc · 2 Cột sóng · 3 Vòng tròn · 4 Dây sóng) ----
    fx = {bands: 32 dải 0..1 (trầm → bổng), pulse: 0..1 nhịp bass, t: giây} — null khi không cần chuyển động */
 const NB = 32;
-const mkAnim = () => mkOpt.ov >= 2 || mkOpt.beat || mkOpt.ripple || mkImgs.length >= 2;              // cần vẽ nhiều khung/giây
+const mkAnim = () => mkOpt.ov >= 2 || mkOpt.beat || mkOpt.ripple || mkOpt.mo || mkImgs.length >= 2;              // cần vẽ nhiều khung/giây
 const MK_FPS = 25;
 // Mép dưới của vùng dành cho hình: ngay trên chữ (không có chữ: sát đáy khung)
 const ovLim = (g, W, H) => { if (!mkText) return H * 0.96; const L = layoutText(g, mkText, W, H); return textBot(W, H) - L.lines.length * L.size * 1.18 - H * 0.02; };
@@ -1531,6 +1531,65 @@ function drawSlides(g, W, H, bgs, t, k) {
   else if (mkOpt.tr === 'zoom') { put(prev, 0, 1, 1); put(cur, 0, 0.6 + 0.4 * e, e); }
   else { put(prev, -W * e, 1, 1); put(cur, W * (1 - e), 1, 1); }       // Trượt: ảnh mới đẩy ảnh cũ sang trái
 }
+/* Mơ (theo video Boss gửi 02/01): 1,8 giây đầu ảnh nghiêng, gợn như mặt nước, viền tách màu rồi đứng thẳng, nét lại
+   · khói sáng bay từ góc dưới trái lên · bụi sáng trôi · góc tối nhẹ, sáng tối như thở · chỉ phụ thuộc giây t nên xem trước và video ra giống nhau */
+const MO_IN = 1.8;
+const moCv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// cộng ba kênh đỏ, lục, lam của src lên g, đỏ lệch trái, lam lệch phải d điểm
+function moSplit(g, src, tmp, w, h, d, W, H) {
+  const q = tmp.getContext('2d');
+  g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  [['#f00', -d], ['#0f0', 0], ['#00f', d]].forEach(([c, x]) => {
+    q.globalCompositeOperation = 'source-over'; q.drawImage(src, 0, 0); q.drawImage(src, x, 0);
+    q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'lighter'; g.drawImage(tmp, 0, 0, W, H);
+  });
+  g.globalCompositeOperation = q.globalCompositeOperation = 'source-over';
+}
+// ảnh mềm: viền tách màu rất nhẹ + quầng sáng mờ
+function moSoft(c) {
+  const w = c.width, h = c.height, a = moCv(w, h), b = moCv(w, h), s = moCv(Math.max(8, w >> 4), Math.max(8, h >> 4)), g = c.getContext('2d');
+  a.getContext('2d').drawImage(c, 0, 0); const sg = s.getContext('2d'); sg.imageSmoothingQuality = 'high'; sg.drawImage(c, 0, 0, s.width, s.height);
+  g.save(); moSplit(g, a, b, w, h, Math.max(1, Math.round(w / 500)), w, h);
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.16; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, w, h); g.restore();
+  [a, b, s].forEach(freeCv);
+}
+let moTmp = null;
+function moIntro(g, W, H, src, t) {
+  const w = src.width, h = src.height, e = Math.pow(1 - t / MO_IN, 3), u = w / 1080 * (W > H ? 0.5625 : 1);
+  if (!moTmp || moTmp[0].width !== w || moTmp[0].height !== h) { if (moTmp) moTmp.forEach(freeCv); moTmp = [moCv(w, h), moCv(w, h)]; }
+  const [A, B] = moTmp, a = A.getContext('2d'), b = B.getContext('2d');
+  a.save(); a.translate(w / 2, h / 2); a.rotate(-0.42 * e); a.scale(1 - 0.16 * e, 1 - 0.16 * e); a.translate(-w / 2 - w * 0.06 * e, -h / 2);
+  for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) {     // lật gương ra quanh ảnh nên nghiêng vẫn kín khung
+    a.save(); a.translate(x ? (x > 0 ? 2 * w : 0) : 0, y ? (y > 0 ? 2 * h : 0) : 0); a.scale(x ? -1 : 1, y ? -1 : 1); a.drawImage(src, 0, 0); a.restore();
+  }
+  a.restore();
+  const wave = (p, ph) => (Math.sin(p * 0.011 + ph + t * 2.2) + 0.7 * Math.sin(p * 0.027 - ph * 1.7 - t * 3) + 0.2 * Math.sin(p * 0.061 + ph * 2.3 + t * 4)) * 28 * e * u;
+  const st = Math.max(1, Math.round(3 * u));
+  b.drawImage(A, 0, 0); for (let y = 0; y < h; y += st) b.drawImage(A, 0, y, w, st, wave(y / u, 0.6), y, w, st);
+  a.drawImage(B, 0, 0); for (let x = 0; x < w; x += st) a.drawImage(B, x, 0, st, h, x, wave(x / u, 2.1), st, h);
+  g.save(); moSplit(g, A, B, w, h, 16 * e * u, W, H); g.restore();
+}
+function moAir(g, W, H, t, loc) {
+  const u = Math.min(W, H), R = Math.hypot(W, H) / 2, th = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 / 10);
+  g.save();
+  let gr = g.createRadialGradient(W / 2, H / 2, R * 0.5, W / 2, H / 2, R);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${(0.42 + 0.14 * th).toFixed(3)})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'screen';
+  const q = (loc - 0.8) / 2.1;                                      // khói sáng
+  if (q > 0 && q < 1) for (let i = 0; i < 6; i++) {
+    const a = Math.sin(Math.PI * q) * (0.2 - i * 0.015), x = W * (0.12 + 0.13 * i + 0.16 * q + 0.05 * Math.sin(i * 2.4 + t * 1.3)), y = H * (0.9 - 0.75 * q - 0.05 * i + 0.06 * Math.sin(i * 1.9 + t)), r = u * (0.34 + 0.1 * Math.sin(i * 3.1) + 0.22 * q);
+    gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(226,222,232,${a.toFixed(3)})`); gr.addColorStop(0.5, `rgba(226,222,232,${(a * 0.45).toFixed(3)})`); gr.addColorStop(1, 'rgba(226,222,232,0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const fr = x => x - Math.floor(x);                                // bụi sáng
+  for (let i = 0; i < 34; i++) {
+    const a = fr(i * 0.618), b = fr(i * 0.377 + 0.2), c = fr(i * 0.829 + 0.5), x = fr(a + t * (0.008 + 0.014 * b) * (i % 3 ? 1 : -1) + 0.012 * Math.sin(t * 0.8 + i)) * W, y = fr(b - t * (0.012 + 0.022 * c)) * H;
+    g.fillStyle = `rgba(255,250,240,${(0.12 + 0.5 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.9 + c) + i * 2.1), 2)).toFixed(3)})`;
+    g.beginPath(); g.arc(x, y, u * (0.0011 + 0.0024 * c * c), 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
 function drawScene(g, W, H, sec, total, bg, fx) {
   const p = mkOpt.beat && fx ? fx.pulse : 0, k = 1 + 0.05 * p, u = Math.min(W, H);
   const bgs = bg || {length: 0}, tt = fx ? fx.t : sec;
@@ -1538,6 +1597,10 @@ function drawScene(g, W, H, sec, total, bg, fx) {
   if (bgs.length >= 2) drawSlides(g, W, H, bgs, tt, k);
   else if (bg) { if (k > 1) g.drawImage(bg, W / 2 - W * k / 2, H / 2 - H * k / 2, W * k, H * k); else g.drawImage(bg, 0, 0, W, H); }
   else { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }
+  if (mkOpt.mo) {
+    if (bgs.length && tt < MO_IN) moIntro(g, W, H, bgs.lay(0), tt);
+    const ss = slideSec(); moAir(g, W, H, tt, bgs.length >= 2 && ss >= 3 ? tt % ss : tt);
+  }
   if (p > 0.04) {                                                 // Đập nhịp sáng: lóe sáng đỏ theo bass
     const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
     gr.addColorStop(0, hexA(mkCol(), 0.28 * p)); gr.addColorStop(1, hexA(mkCol(), 0.1 * p));
@@ -1727,7 +1790,7 @@ async function mkFastConvert(t, prog) {
   await venc.flush(); venc.close();
   if (vErr) throw vErr;
   if (!avcC) throw mkUnsup();
-  freeList(bg); freeCv(cv);
+  freeList(bg); freeCv(cv); if (moTmp) { moTmp.forEach(freeCv); moTmp = null; }
   prog(0.98, 'ghép MP4');
   return {dur, blob: muxMP4({video: {w: W, h: H, avcC, chunks: vChunks, durMs: Math.round(dur * 1000), frameMs: 1000 / fps}, audio: {sr, ch, chunks: aChunks}})};
 }
@@ -2042,8 +2105,8 @@ window._ngam = () => { if (!want || cur < 0) return toast('Chưa phát bài nào
 renderTabs(); renderList();
 }
 </script>
-<label id="am" class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.3a8 8 0 0 1 0 11.4"/></svg><input id="amt" type="range" min="0" max="1" step="any" value="0" aria-label="Âm lượng"></label>
-<label id="sg" class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><input id="sgt" type="range" min="0" max="1" step="any" value="0.5" aria-label="Độ sáng"></label>
+<label id="am" class="thk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.3a8 8 0 0 1 0 11.4"/></svg><input id="amt" type="range" min="0" max="1" step="any" value="0" aria-label="Âm lượng"></label>
+<label id="sg" class="thk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><input id="sgt" type="range" min="0" max="1" step="any" value="0.5" aria-label="Độ sáng"></label>
 <div id="toi" aria-hidden="true"></div>
 <button id="nutThoat" type="button" aria-label="Thoát hẳn" onclick="thoatHan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg></button>
 <script>{
@@ -2051,8 +2114,10 @@ renderTabs(); renderList();
   const doc = (k, m) => { try { const v = parseFloat(localStorage.getItem(k)); return v >= 0 && v <= 1 ? v : m; } catch (e) { return m; } };
   const ghi = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const ve = x => x.style.setProperty('--p', 'calc(10px + (100% - 20px) * ' + x.value + ')');
-  const thu = document.createElement('audio'); thu.volume = 0.5;
-  if (thu.volume !== 0.5) document.documentElement.classList.add('ip');
+  // iPhone đời mới nhận số rồi lặng lẽ trả về như cũ, nên hỏi thẳng :volume-locked và nhận cả tên máy
+  let khoa = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  try { khoa = khoa || au.matches(':volume-locked'); } catch (e) {}
+  if (khoa) document.documentElement.classList.add('ip');
   o.oninput = () => { au.volume = +o.value; ve(o); ghi('rx_am', o.value); };
   // Trang web không chỉnh được đèn màn hình: phủ lớp tối lên trang, tối nhất vẫn còn thấy nút
   const toi = () => { document.getElementById('toi').style.opacity = (1 - g.value) * 0.85; ve(g); };
