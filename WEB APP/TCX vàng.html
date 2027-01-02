@@ -199,11 +199,6 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
   // ── chụp: vẽ lại bản chụp #anh (hoặc hàng trong hộp Đã xoá) thành ảnh PNG, cỡ như app (gấp 3, dài nhất 4000 điểm)
   var anh = {}, soAnh = 0;
   function oTron(g, x, y, w, h, b) { g.beginPath(); g.moveTo(x + b, y); g.arcTo(x + w, y, x + w, y + h, b); g.arcTo(x + w, y + h, x, y + h, b); g.arcTo(x, y + h, x, y, b); g.arcTo(x, y, x + w, y, b); g.closePath(); }
-  // ảnh gửi khách: cắt bốn góc thành trong suốt, viền xanh chạy theo góc tròn (Boss 02/01 22:17)
-  function boGoc(c, b, z) {
-    var k = document.createElement('canvas'), g = k.getContext('2d'), w = k.width = c.width, h = k.height = c.height; b = Math.min(b, h / 3);
-    oTron(g, 0, 0, w, h, b); g.save(); g.clip(); g.drawImage(c, 0, 0); g.restore(); oTron(g, z / 2, z / 2, w - z, h - z, b - z / 2); g.lineWidth = z; g.strokeStyle = '#3F9A50'; g.stroke(); return k;
-  }
   // ảnh đăng story: khung đứng 1080 × 1920, thẻ bo góc ở giữa, chừa 270 điểm trên và 350 điểm dưới cho nút của story (Boss 02/01 22:18)
   function khungStory(c, b) {
     var k = document.createElement('canvas'), g = k.getContext('2d'), n, x, y; k.width = 1080; k.height = 1920;
@@ -216,8 +211,8 @@ document.documentElement.classList.add('mo');setTimeout(function(){document.docu
     var a0 = document, a = $('anh'), xh = !a && document.querySelector('.pop.xh .xhA'); a = a || xh || document.getElementById('chiAnh') || (($('nhen') || {}).shadowRoot || a0).querySelector('.nanh'); if (!a) return Promise.reject(Loi('Không chụp được'));
     var the = a.id === 'chiAnh' ? a.firstElementChild : a.classList.contains('nanh') ? a : null; if (the) a = the;   // thẻ Chi tiêu, Nhịn ăn: ảnh story 9:16
     var w = a.offsetWidth, h = a.offsetHeight; if (w <= 1 || h <= 1) return Promise.reject(Loi('Vùng chụp trống'));
-    var z = the ? Math.min(900 / w, 1300 / h) : Math.min(3, Math.max(1, 4000 / Math.max(w, h)));
-    var p = modernScreenshot.domToCanvas(a, { width: w, height: h, scale: z, backgroundColor: the ? '#EFF8F1' : '#fff', style: { transform: 'none', position: 'static', left: '0', top: '0', margin: '0', boxShadow: 'none', borderRadius: '0' } }).then(function (c) { return the ? khungStory(c, 13 * z) : boGoc(c, (xh ? 7 : 10) * z, z); }).then(function (c) { return new Promise(function (ok) { c.toBlob(ok, 'image/png'); }); }), so = ++soAnh, chep = chepBlob(p);
+    var z = Math.min(900 / w, 1300 / h);
+    var p = !the ? modernScreenshot.domToBlob(a, { width: w, height: h, scale: Math.min(3, Math.max(1, 4000 / Math.max(w, h))), backgroundColor: '#fff', type: 'image/png', style: { transform: 'none', position: 'static', left: '0', top: '0', margin: '0' } }) : modernScreenshot.domToCanvas(a, { width: w, height: h, scale: z, backgroundColor: '#EFF8F1', style: { transform: 'none', position: 'static', left: '0', top: '0', margin: '0', boxShadow: 'none', borderRadius: '0' } }).then(function (c) { return new Promise(function (ok) { khungStory(c, 13 * z).toBlob(ok, 'image/png'); }); }), so = ++soAnh, chep = chepBlob(p);
     return Promise.all([p, chep.then(function () { return 1; }, function () { return 0; })]).then(function (k) { if (!k[0]) throw Loi('Không chụp được'); anh = {}; anh[so] = k[0]; window.__daChep = k[1]; return so; });
   }
   function chepBlob(b) { try { return navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); } catch (e) { return Promise.reject(e); } }
