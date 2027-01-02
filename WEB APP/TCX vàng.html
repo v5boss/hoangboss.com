@@ -2551,13 +2551,15 @@ function loiXl(b){return function(e){mo(b,'<div class="t">'+esc(loi(e))+'</div>'
 /// màu của khách r cho file Excel, lấy từ chỗ bảng đang dùng: nền và chữ loại K, ô hẹn quá, đúng, chưa tới ngày
 function mauXl(r){function m(x){x=x.slice(1).toUpperCase();return x.length===3?x.replace(/./g,'$&$&'):x}var k=K[loai(r)]||K.K1,h={' hq':['F9E8E9','B82B35'],' hb':['E3F0FD','2461D7'],' ht':['EEF0F3','4B5261']}[lopHen(r)]||['','1F2923'];return{n:m(k[0]),t:m(k[1]),h:kn(r)>3&&!laK0(r)?[h[0],'78857C']:h}}
 /// thứ tự trong file: loại K1 đến K6, trong mỗi loại tên A đến Z theo chữ tiếng Việt, Lan2 trước Lan10, trùng tên thì theo ngày vay (Boss 29/12) · thứ tự trong app giữ nguyên
-function xepXl(){var c=new Intl.Collator('vi',{numeric:true});return H.slice().sort(function(a,b){return c.compare(a.C||'K9',b.C||'K9')||c.compare(String(a.D||'').trim(),String(b.D||'').trim())||(doc(a.B)||0)-(doc(b.B)||0)||a.id-b.id})}
-function xuatXl(b){luuNgay().then(function(){return goi('xlGhi',{b64:v5xl.b64(v5xl.xuat(xepXl(),mauXl))})}).catch(loiXl(b))}
-function nhapXl(b){goi('xlDoc').then(function(t){return v5xl.docFile(v5xl.tuB64(t),doc)}).then(function(f){var k=v5xl.soSanh(H,f,doc),n=k.sua.length,m=k.them.length,l=k.sai?'<div class="p">'+k.sai+' chỗ thiếu tên, tiền hoặc ngày vay, hay ghi sai ngày, app bỏ qua.</div>':'';
+function xepXl(){var c=new Intl.Collator('vi',{numeric:true});return H.slice().sort(function(a,b){return c.compare(loai(a)||'K9',loai(b)||'K9')||c.compare(String(a.D||'').trim(),String(b.D||'').trim())||(doc(a.B)||0)-(doc(b.B)||0)||a.id-b.id})}
+function xlC(r){return Object.assign({},r,{C:loai(r),goc:r})}
+function xlSo(f){var k=v5xl.soSanh(H.map(xlC),f,doc);k.sua=k.sua.filter(function(d){var r=H.filter(function(q){return q.ma===d.ma})[0];if(r&&r.vang&&d.o.C===r.C)delete d.o.C;return Object.keys(d.o).length});return k}
+function xuatXl(b){luuNgay().then(function(){return goi('xlGhi',{b64:v5xl.b64(v5xl.xuat(xepXl().map(xlC),function(r){return mauXl(r.goc)}))})}).catch(loiXl(b))}
+function nhapXl(b){goi('xlDoc').then(function(t){return v5xl.docFile(v5xl.tuB64(t),doc)}).then(function(f){var k=xlSo(f),n=k.sua.length,m=k.them.length,l=k.sai?'<div class="p">'+k.sai+' chỗ thiếu tên, tiền hoặc ngày vay, hay ghi sai ngày, app bỏ qua.</div>':'';
   if(!n&&!m)return mo(b,'<div class="t">Excel không có gì mới'+l+'</div>',tat);if(H.length+m>MAX)return mo(b,'<div class="t">Quá '+MAX+' hàng, chưa nhập</div>',tat);
   hoi(b,'Nhập từ Excel: '+[n?'sửa '+n+' khách':'',m?'thêm '+m+' khách':''].filter(Boolean).join(', ')+l,[['Nhập','c'],['Huỷ']],function(q){if(!q)goi('xlCat').then(function(){napXl(k)}).catch(loiXl(b))})}).catch(loiXl(b))}
-function napXl(k){nho();k.sua.forEach(function(d){var r=H.filter(function(q){return q.ma===d.ma})[0];if(!r)return;if(d.o.D!=null)doiTen(r,d.o.D);Object.keys(d.o).forEach(function(c){r[c]=d.o[c]})});
- k.them.forEach(function(d){H.push(Object.assign({id:++dem,A:'',M:0,x:{},fb:'',gop:[]},d,{ma:d.ma||maMoi()}))});LT={};st.vung=null;ve();luu()}
+function napXl(k){nho();k.sua.forEach(function(d){var r=H.filter(function(q){return q.ma===d.ma})[0];if(!r)return;if(d.o.D!=null)doiTen(r,d.o.D);Object.keys(d.o).forEach(function(c){if(c==='C')datK(r,d.o.C);else r[c]=d.o[c]})});
+ k.them.forEach(function(d){H.push(Object.assign({id:++dem,A:'',M:0,x:{},fb:'',gop:[]},d,{ma:d.ma||maMoi()}));var m=H[H.length-1];datK(m,m.C)});LT={};st.vung=null;ve();luu()}
 // ── đồng bộ khách với web (Sources/DongBoWeb.swift) · nút gạt = bật / tắt, tắt thì app và web không liên quan nhau · Đổi = dán địa chỉ web mới, nơi cũ để nguyên
 //   mật khẩu Boss gõ một lần, app nhớ trong TCX_DuLieu/TCX_Khoa.dat, khoá theo máy này
 var hgWeb;
@@ -2802,7 +2804,7 @@ var v5xl = (function () {
           c = c[0]; if (c === 'ma' || x[c] === undefined) return;
           var v = x[c]; if (g && g[c] !== undefined && g[c] === v) return;
           if (!v && !TRONG[c]) return;
-          if (c === 'C' && !/^K[1-6]$/.test(v) || (c === 'B' || c === 'F') && raSo(v) == null) { sai++; return; }
+          if (c === 'C' && !/^K[0-6]$/.test(v) || (c === 'B' || c === 'F') && raSo(v) == null) { sai++; return; }
           if (v !== chuan(c, r[c], doc)) { o[c] = v; n++; }
         });
         if (n) sua.push({ ma: r.ma, o: o }); return;
@@ -2812,7 +2814,7 @@ var v5xl = (function () {
       day[khoaDay(x, doc)] = 1;
       var m = { ma: /^[2-9A-HJKMNP-Z]{8}$/.test(x.ma || '') && !gap[x.ma] ? x.ma : '' }; if (m.ma) gap[m.ma] = 1;
       COT.forEach(function (c) { c = c[0]; if (c !== 'ma') m[c] = x[c] == null ? (c === 'E' || c === 'J' ? 0 : '') : x[c]; });
-      if (!/^K[1-6]$/.test(m.C)) m.C = 'K1'; if (raSo(m.F) == null) m.F = m.B; them.push(m);
+      if (!/^K[0-6]$/.test(m.C)) m.C = 'K1'; if (raSo(m.F) == null) m.F = m.B; them.push(m);
     });
     return { sua: sua, them: them, sai: sai };
   }
